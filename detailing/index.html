@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДетейПро — детейлинг и химчистка авто в Москве</title>
+<meta name="description" content="Профессиональный детейлинг: химчистка салона, полировка, керамическое покрытие. Гарантия 6 месяцев. Москва.">
+<meta property="og:title" content="ДетейПро — детейлинг и химчистка авто в Москве">
+<meta property="og:description" content="Химчистка салона, полировка, керамическое покрытие. Гарантия 6 месяцев.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#010409">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z' fill='%2306b6d4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: {50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490'},
+        ink: {50:'#f6f8fa',100:'#e6edf3',200:'#c9d1d9',300:'#8b949e',400:'#9aa4b2',500:'#484f58',600:'#30363d',700:'#21262d',800:'#161b22',900:'#0d1117',950:'#010409'}
+      },
+      fontFamily: {
+        display: ['"Space Grotesk"','sans-serif'],
+        body: ['Manrope','sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Manrope, sans-serif; }
+  .faq-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .toast-in { animation: toastIn .3s ease; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  ::selection { background: #22d3ee; color: #010409; }
+</style>
+</head>
+<body class="bg-ink-950 text-ink-100 font-body antialiased">
+
+<!-- ===== HEADER ===== -->
+<header class="sticky top-0 z-40 bg-ink-950/85 backdrop-blur border-b border-white/10" id="top">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-lg bg-brand-500 flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#010409" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.6 4.3 6 7.6 6 10.8a6 6 0 0 1-12 0c0-3.2 2.4-6.5 6-10.8z"/></svg>
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight">Детей<span class="text-brand-400">Про</span></span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink-300">
+        <a href="#services" class="hover:text-brand-300 transition py-2">Услуги</a>
+        <a href="#calculator" class="hover:text-brand-300 transition py-2">Калькулятор</a>
+        <a href="#cases" class="hover:text-brand-300 transition py-2">Работы</a>
+        <a href="#steps" class="hover:text-brand-300 transition py-2">Как работаем</a>
+        <a href="#faq" class="hover:text-brand-300 transition py-2">Вопросы</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="tel:+74950000000" class="hidden md:block text-sm font-bold hover:text-brand-300 transition py-2">+7 (495) 000-00-00</a>
+        <button onclick="openModal()" class="hidden sm:block bg-brand-500 hover:bg-brand-400 text-ink-950 text-sm font-bold px-5 py-2.5 rounded-lg transition">Оставить заявку</button>
+        <button onclick="toggleMenu()" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/15" aria-label="Меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-ink-950">
+    <nav class="px-4 py-4 flex flex-col gap-1 text-sm font-medium">
+      <a href="#services" onclick="closeMenu()" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Услуги</a>
+      <a href="#calculator" onclick="closeMenu()" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Калькулятор</a>
+      <a href="#cases" onclick="closeMenu()" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Работы</a>
+      <a href="#steps" onclick="closeMenu()" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Как работаем</a>
+      <a href="#faq" onclick="closeMenu()" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Вопросы</a>
+      <a href="tel:+74950000000" class="px-3 py-2.5 font-bold text-brand-300">+7 (495) 000-00-00</a>
+      <button onclick="closeMenu();openModal()" class="mt-2 bg-brand-500 text-ink-950 font-bold py-3 rounded-lg">Оставить заявку</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-brand-500/10 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-40 w-80 h-80 rounded-full bg-brand-700/10 blur-3xl"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+        <p class="font-display text-xs font-semibold tracking-[0.25em] uppercase text-brand-400">Студия детейлинга · Москва</p>
+        <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+          Авто как из салона —<br><span class="text-brand-400">за 1–3 дня</span>, с гарантией 6 месяцев
+        </h1>
+        <p class="mt-6 text-ink-300 text-base sm:text-lg max-w-xl leading-relaxed">
+          Химчистка салона, полировка и керамическое покрытие. Цена фиксируется в договоре до начала работ, оплата — только после вашей приёмки.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <button onclick="scrollToCalc()" class="bg-brand-500 hover:bg-brand-400 text-ink-950 font-bold px-7 py-4 rounded-xl transition text-center">Рассчитать стоимость</button>
+          <button onclick="openModal()" class="border border-white/20 hover:border-brand-400 hover:text-brand-300 font-semibold px-7 py-4 rounded-xl transition text-center">Записаться в студию</button>
+        </div>
+        <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-md">
+          <div><p class="font-display text-2xl sm:text-3xl font-bold text-brand-300">1 200+</p><p class="mt-1 text-xs text-ink-400">выполненных работ</p></div>
+          <div><p class="font-display text-2xl sm:text-3xl font-bold text-brand-300">6 мес</p><p class="mt-1 text-xs text-ink-400">гарантия на работы</p></div>
+          <div><p class="font-display text-2xl sm:text-3xl font-bold text-brand-300">4.9</p><p class="mt-1 text-xs text-ink-400">рейтинг студии</p></div>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="relative bg-ink-900 border border-white/10 rounded-2xl p-6 sm:p-8">
+          <div class="absolute -top-3 right-6 bg-brand-500 text-ink-950 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">Прайс-лист</div>
+          <h2 class="font-display font-bold text-lg">Базовые пакеты</h2>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li class="flex items-baseline justify-between gap-3">
+              <span class="text-ink-200">Экспресс — мойка + химчистка</span>
+              <span class="flex-1 border-b border-dotted border-ink-600"></span>
+              <span class="font-bold text-brand-300 whitespace-nowrap">от 4 500 ₽</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-3">
+              <span class="text-ink-200">Стандарт — комплексная химчистка</span>
+              <span class="flex-1 border-b border-dotted border-ink-600"></span>
+              <span class="font-bold text-brand-300 whitespace-nowrap">от 9 000 ₽</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-3">
+              <span class="text-ink-200">Премиум — полный детейлинг</span>
+              <span class="flex-1 border-b border-dotted border-ink-600"></span>
+              <span class="font-bold text-brand-300 whitespace-nowrap">от 16 000 ₽</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-3">
+              <span class="text-ink-200">Керамическое покрытие</span>
+              <span class="flex-1 border-b border-dotted border-ink-600"></span>
+              <span class="font-bold text-brand-300 whitespace-nowrap">от 18 000 ₽</span>
+            </li>
+          </ul>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-start gap-3">
+            <svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <p class="text-xs text-ink-400 leading-relaxed">Точная цена зависит от состояния авто и фиксируется после бесплатного осмотра мастера.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== УСЛУГИ ===== -->
+<section id="services" class="py-14 lg:py-20 border-t border-white/10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4 flex-wrap">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Услуги</h2>
+      <p class="text-sm text-ink-400">Цены указаны за автомобиль класса «седан»</p>
+    </div>
+    <div class="mt-8 border-t border-white/10">
+      <a href="#calculator" class="group flex items-center gap-4 sm:gap-6 py-5 border-b border-white/10 hover:bg-white/5 transition px-2 sm:px-4 rounded-lg">
+        <span class="font-display text-sm font-bold text-brand-400 w-8">01</span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-semibold">Химчистка салона</span>
+          <span class="hidden sm:block text-sm text-ink-400 mt-0.5">Сиденья, потолок, двери, багажник — удаление пятен и запахов</span>
+        </span>
+        <span class="font-bold text-brand-300 whitespace-nowrap text-sm sm:text-base">от 4 500 ₽</span>
+        <svg class="shrink-0 text-ink-400 group-hover:text-brand-400 group-hover:translate-x-1 transition" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#calculator" class="group flex items-center gap-4 sm:gap-6 py-5 border-b border-white/10 hover:bg-white/5 transition px-2 sm:px-4 rounded-lg">
+        <span class="font-display text-sm font-bold text-brand-400 w-8">02</span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-semibold">Комплексная химчистка</span>
+          <span class="hidden sm:block text-sm text-ink-400 mt-0.5">Глубокая Extraction-мойка с принудительной сушкой</span>
+        </span>
+        <span class="font-bold text-brand-300 whitespace-nowrap text-sm sm:text-base">от 9 000 ₽</span>
+        <svg class="shrink-0 text-ink-400 group-hover:text-brand-400 group-hover:translate-x-1 transition" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#calculator" class="group flex items-center gap-4 sm:gap-6 py-5 border-b border-white/10 hover:bg-white/5 transition px-2 sm:px-4 rounded-lg">
+        <span class="font-display text-sm font-bold text-brand-400 w-8">03</span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-semibold">Полировка кузова</span>
+          <span class="hidden sm:block text-sm text-ink-400 mt-0.5">Удаление царапин, восстановление блеска лака</span>
+        </span>
+        <span class="font-bold text-brand-300 whitespace-nowrap text-sm sm:text-base">от 7 000 ₽</span>
+        <svg class="shrink-0 text-ink-400 group-hover:text-brand-400 group-hover:translate-x-1 transition" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#calculator" class="group flex items-center gap-4 sm:gap-6 py-5 border-b border-white/10 hover:bg-white/5 transition px-2 sm:px-4 rounded-lg">
+        <span class="font-display text-sm font-bold text-brand-400 w-8">04</span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-semibold">Керамическое покрытие</span>
+          <span class="hidden sm:block text-sm text-ink-400 mt-0.5">Защита кузова на 2–3 года, hydrophobic-эффект</span>
+        </span>
+        <span class="font-bold text-brand-300 whitespace-nowrap text-sm sm:text-base">от 18 000 ₽</span>
+        <svg class="shrink-0 text-ink-400 group-hover:text-brand-400 group-hover:translate-x-1 transition" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#calculator" class="group flex items-center gap-4 sm:gap-6 py-5 border-b border-white/10 hover:bg-white/5 transition px-2 sm:px-4 rounded-lg">
+        <span class="font-display text-sm font-bold text-brand-400 w-8">05</span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-semibold">Чистка двигателя</span>
+          <span class="hidden sm:block text-sm text-ink-400 mt-0.5">Безопасная мойка моторного отсека с сушкой</span>
+        </span>
+        <span class="font-bold text-brand-300 whitespace-nowrap text-sm sm:text-base">от 2 500 ₽</span>
+        <svg class="shrink-0 text-ink-400 group-hover:text-brand-400 group-hover:translate-x-1 transition" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#calculator" class="group flex items-center gap-4 sm:gap-6 py-5 border-b border-white/10 hover:bg-white/5 transition px-2 sm:px-4 rounded-lg">
+        <span class="font-display text-sm font-bold text-brand-400 w-8">06</span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-semibold">Уход за кожей + озонирование</span>
+          <span class="hidden sm:block text-sm text-ink-400 mt-0.5">Кондиционирование кожи, удаление запахов из салона</span>
+        </span>
+        <span class="font-bold text-brand-300 whitespace-nowrap text-sm sm:text-base">от 3 000 ₽</span>
+        <svg class="shrink-0 text-ink-400 group-hover:text-brand-400 group-hover:translate-x-1 transition" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- ===== КАЛЬКУЛЯТОР ===== -->
+<section id="calculator" class="py-14 lg:py-20 border-t border-white/10 bg-ink-900/40">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="font-display text-xs font-semibold tracking-[0.25em] uppercase text-brand-400">Онлайн-расчёт</p>
+      <h2 class="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight">Сколько будет стоить ваша химчистка?</h2>
+      <p class="mt-3 text-ink-400">Отметьте параметры — цена и срок пересчитаются мгновенно. Точную стоимость мастер подтвердит после бесплатного осмотра.</p>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-12 gap-6">
+      <!-- параметры -->
+      <div class="lg:col-span-7 bg-ink-900 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8">
+        <div>
+          <h3 class="text-sm font-bold text-ink-300 uppercase tracking-wide">Класс автомобиля</h3>
+          <div class="mt-3 flex flex-wrap gap-2" id="classBtns">
+            <button data-cls="sedan" onclick="setClass('sedan')" class="cls-btn px-5 py-2.5 rounded-full border text-sm font-semibold transition">Седан <span class="opacity-60">×1.0</span></button>
+            <button data-cls="crossover" onclick="setClass('crossover')" class="cls-btn px-5 py-2.5 rounded-full border text-sm font-semibold transition">Кроссовер <span class="opacity-60">×1.15</span></button>
+            <button data-cls="minivan" onclick="setClass('minivan')" class="cls-btn px-5 py-2.5 rounded-full border text-sm font-semibold transition">Минивэн <span class="opacity-60">×1.3</span></button>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-ink-300 uppercase tracking-wide">Пакет работ</h3>
+          <div class="mt-3 space-y-2" id="pkgBtns">
+            <button data-pkg="express" onclick="setPkg('express')" class="pkg-btn w-full flex items-center gap-4 text-left px-5 py-4 rounded-xl border transition">
+              <span class="pkg-dot w-4 h-4 rounded-full border-2 shrink-0 transition"></span>
+              <span class="flex-1 min-w-0">
+                <span class="block font-semibold text-sm sm:text-base">Экспресс</span>
+                <span class="block text-xs sm:text-sm text-ink-400 mt-0.5">Мойка + химчистка салона · 1 день</span>
+              </span>
+              <span class="font-bold text-brand-300 whitespace-nowrap">от 4 500 ₽</span>
+            </button>
+            <button data-pkg="standard" onclick="setPkg('standard')" class="pkg-btn w-full flex items-center gap-4 text-left px-5 py-4 rounded-xl border transition">
+              <span class="pkg-dot w-4 h-4 rounded-full border-2 shrink-0 transition"></span>
+              <span class="flex-1 min-w-0">
+                <span class="block font-semibold text-sm sm:text-base">Стандарт</span>
+                <span class="block text-xs sm:text-sm text-ink-400 mt-0.5">Комплексная химчистка · 2 дня</span>
+              </span>
+              <span class="font-bold text-brand-300 whitespace-nowrap">от 9 000 ₽</span>
+            </button>
+            <button data-pkg="premium" onclick="setPkg('premium')" class="pkg-btn w-full flex items-center gap-4 text-left px-5 py-4 rounded-xl border transition">
+              <span class="pkg-dot w-4 h-4 rounded-full border-2 shrink-0 transition"></span>
+              <span class="flex-1 min-w-0">
+                <span class="block font-semibold text-sm sm:text-base">Премиум</span>
+                <span class="block text-xs sm:text-sm text-ink-400 mt-0.5">Полный детейлинг с защитой · 3 дня</span>
+              </span>
+              <span class="font-bold text-brand-300 whitespace-nowrap">от 16 000 ₽</span>
+            </button>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-ink-300 uppercase tracking-wide">Дополнительно</h3>
+          <div class="mt-3 grid sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-3 px-4 py-3.5 rounded-xl border border-white/10 cursor-pointer hover:border-brand-500/50 transition has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
+              <input type="checkbox" class="opt-cb w-[18px] h-[18px] accent-brand-500 shrink-0" data-price="2500">
+              <span class="text-sm flex-1">Чистка двигателя</span>
+              <span class="text-sm font-bold text-ink-400">+2 500 ₽</span>
+            </label>
+            <label class="flex items-center gap-3 px-4 py-3.5 rounded-xl border border-white/10 cursor-pointer hover:border-brand-500/50 transition has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
+              <input type="checkbox" class="opt-cb w-[18px] h-[18px] accent-brand-500 shrink-0" data-price="3000">
+              <span class="text-sm flex-1">Полировка фар</span>
+              <span class="text-sm font-bold text-ink-400">+3 000 ₽</span>
+            </label>
+            <label class="flex items-center gap-3 px-4 py-3.5 rounded-xl border border-white/10 cursor-pointer hover:border-brand-500/50 transition has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
+              <input type="checkbox" class="opt-cb w-[18px] h-[18px] accent-brand-500 shrink-0" data-price="4000">
+              <span class="text-sm flex-1">Уход за кожей</span>
+              <span class="text-sm font-bold text-ink-400">+4 000 ₽</span>
+            </label>
+            <label class="flex items-center gap-3 px-4 py-3.5 rounded-xl border border-white/10 cursor-pointer hover:border-brand-500/50 transition has-[:checked]:border-brand-500 has-[:checked]:bg-brand-500/10">
+              <input type="checkbox" class="opt-cb w-[18px] h-[18px] accent-brand-500 shrink-0" data-price="18000">
+              <span class="text-sm flex-1">Керамика</span>
+              <span class="text-sm font-bold text-ink-400">+18 000 ₽</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- результат -->
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-24 bg-ink-900 border border-brand-500/30 rounded-2xl p-6 sm:p-8">
+          <p class="text-sm font-bold text-ink-300 uppercase tracking-wide">Итого ориентировочно</p>
+          <p id="calcPrice" class="mt-3 font-display text-4xl sm:text-5xl font-bold text-brand-300 tracking-tight">9 000 ₽</p>
+          <div class="mt-4 inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Срок: <b id="calcDays">2 дня</b>
+          </div>
+          <form class="mt-6" onsubmit="return submitCalcForm(event)">
+            <input id="calcPhone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" class="w-full bg-ink-950 border border-white/15 rounded-xl px-4 py-3.5 text-sm placeholder-ink-500 focus:outline-none focus:border-brand-400 transition">
+            <button type="submit" class="mt-3 w-full bg-brand-500 hover:bg-brand-400 text-ink-950 font-bold py-3.5 rounded-xl transition">Записаться по этой цене</button>
+          </form>
+          <p class="mt-3 text-[11px] text-ink-400 text-center">Демонстрационный режим — заявки никуда не уходят</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПРИМЕРЫ РАБОТ ===== -->
+<section id="cases" class="py-14 lg:py-20 border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4 flex-wrap">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Свежие работы</h2>
+      <p class="text-sm text-ink-400">Названия клиентов скрыты по просьбе владельцев</p>
+    </div>
+    <div class="mt-8 grid md:grid-cols-3 gap-4">
+      <article class="bg-ink-900 border border-white/10 rounded-2xl p-6 hover:border-brand-500/40 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-ink-400">Седан</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 2-1.5h10a2 2 0 0 1 2 1.5l2 5"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/></svg>
+        </div>
+        <p class="mt-4 font-display text-3xl font-bold">12 400 ₽</p>
+        <p class="mt-1 text-sm font-semibold text-ink-200">После зимней трассы</p>
+        <ul class="mt-4 space-y-2 text-sm text-ink-400">
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Химчистка салона и потолка</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Озонирование от запахов</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Чистка кондиционера</li>
+        </ul>
+        <p class="mt-5 pt-4 border-t border-white/10 text-xs text-ink-400">Срок работ — <b class="text-ink-200">2 дня</b></p>
+      </article>
+      <article class="bg-ink-900 border border-white/10 rounded-2xl p-6 hover:border-brand-500/40 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-ink-400">Кроссовер</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 2-1.5h10a2 2 0 0 1 2 1.5l2 5"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/></svg>
+        </div>
+        <p class="mt-4 font-display text-3xl font-bold">38 900 ₽</p>
+        <p class="mt-1 text-sm font-semibold text-ink-200">Химчистка + керамика</p>
+        <ul class="mt-4 space-y-2 text-sm text-ink-400">
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Глубокая химчистка салона</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Керамическое покрытие кузова</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Полировка фар</li>
+        </ul>
+        <p class="mt-5 pt-4 border-t border-white/10 text-xs text-ink-400">Срок работ — <b class="text-ink-200">3 дня</b></p>
+      </article>
+      <article class="bg-ink-900 border border-white/10 rounded-2xl p-6 hover:border-brand-500/40 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-ink-400">Минивэн</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 2-1.5h10a2 2 0 0 1 2 1.5l2 5"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4z"/></svg>
+        </div>
+        <p class="mt-4 font-display text-3xl font-bold">45 600 ₽</p>
+        <p class="mt-1 text-sm font-semibold text-ink-200">Полный детейлинг</p>
+        <ul class="mt-4 space-y-2 text-sm text-ink-400">
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Химчистка всех 7 мест</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Уход за кожей + озон</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Чистка двигателя</li>
+        </ul>
+        <p class="mt-5 pt-4 border-t border-white/10 text-xs text-ink-400">Срок работ — <b class="text-ink-200">4 дня</b></p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===== КАК МЫ РАБОТАЕМ ===== -->
+<section id="steps" class="py-14 lg:py-20 border-t border-white/10">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Как проходит работа</h2>
+    <ol class="mt-10 relative border-l border-white/15 ml-3 space-y-10">
+      <li class="pl-8 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-ink-950"></span>
+        <p class="font-display text-xs font-bold text-brand-400">ШАГ 01</p>
+        <h3 class="mt-1 font-bold text-lg">Заявка</h3>
+        <p class="mt-1.5 text-sm text-ink-400 leading-relaxed">Звоните или оставляете телефон в калькуляторе. Перезваниваем в течение 15 минут и подбираем удобное время.</p>
+      </li>
+      <li class="pl-8 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-ink-950"></span>
+        <p class="font-display text-xs font-bold text-brand-400">ШАГ 02</p>
+        <h3 class="mt-1 font-bold text-lg">Осмотр и точная цена</h3>
+        <p class="mt-1.5 text-sm text-ink-400 leading-relaxed">Мастер бесплатно оценивает авто и фиксирует стоимость в договоре. Никаких «сюрпризов» в процессе.</p>
+      </li>
+      <li class="pl-8 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-ink-950"></span>
+        <p class="font-display text-xs font-bold text-brand-400">ШАГ 03</p>
+        <h3 class="mt-1 font-bold text-lg">Работы 1–3 дня</h3>
+        <p class="mt-1.5 text-sm text-ink-400 leading-relaxed">Выполняем по регламенту и присылаем фотоотчёт в Telegram на каждом этапе.</p>
+      </li>
+      <li class="pl-8 relative">
+        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-ink-950"></span>
+        <p class="font-display text-xs font-bold text-brand-400">ШАГ 04</p>
+        <h3 class="mt-1 font-bold text-lg">Приёмка</h3>
+        <p class="mt-1.5 text-sm text-ink-400 leading-relaxed">Принимаете результат по фотоотчёту «до и после». Оплата — после вашего «ок», гарантия 6 месяцев в договоре.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="py-14 lg:py-20 border-t border-white/10">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Частые вопросы</h2>
+    <div class="mt-8" id="faqList">
+      <div class="faq-item border-t border-white/10">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 py-5 text-left group">
+          <span class="font-semibold text-sm sm:text-base group-hover:text-brand-300 transition">Сколько времени занимает полный детейлинг?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300 text-brand-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body"><p class="pb-5 text-sm text-ink-400 leading-relaxed">Экспресс — 1 день, стандарт — 2 дня, премиум с керамикой — 3 дня. Точный срок мастер назовёт после осмотра: он зависит от состояния салона и кузова.</p></div>
+      </div>
+      <div class="faq-item border-t border-white/10">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 py-5 text-left group">
+          <span class="font-semibold text-sm sm:text-base group-hover:text-brand-300 transition">Салон будет мокрым? Можно сразу ездить?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300 text-brand-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body"><p class="pb-5 text-sm text-ink-400 leading-relaxed">Используем экстракторную мойку с принудительной сушкой: салон остаётся влажным 3–6 часов, к вечеру того же дня машина полностью суха и пригодна для поездок.</p></div>
+      </div>
+      <div class="faq-item border-t border-white/10">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 py-5 text-left group">
+          <span class="font-semibold text-sm sm:text-base group-hover:text-brand-300 transition">Сколько держится керамическое покрытие?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300 text-brand-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body"><p class="pb-5 text-sm text-ink-400 leading-relaxed">При правильном уходе — 2–3 года: вода скатывается каплями, грязь не прилипает, мойка занимает в 2 раза меньше времени. На покрытие действует отдельная гарантия.</p></div>
+      </div>
+      <div class="faq-item border-t border-white/10">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 py-5 text-left group">
+          <span class="font-semibold text-sm sm:text-base group-hover:text-brand-300 transition">Нужна ли запись и есть ли выезд к клиенту?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300 text-brand-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body"><p class="pb-5 text-sm text-ink-400 leading-relaxed">Запись обязательна: принимаем не более 3 авто в день, чтобы не спешить с работой. Выезд мастера на осмотр и точную цену — бесплатно в пределах МКАД.</p></div>
+      </div>
+      <div class="border-t border-white/10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA-ПОЛОСА ===== -->
+<section class="py-14 lg:py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden bg-gradient-to-r from-brand-600 to-brand-500 rounded-3xl px-6 sm:px-12 py-12 text-center">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-950 tracking-tight">Запишитесь на бесплатный осмотр</h2>
+      <p class="mt-3 text-ink-900/80 max-w-xl mx-auto">Мастер приедет к вам, оценит работу и назовёт точную цену. Без обязательств и навязанных услуг.</p>
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="openModal()" class="bg-ink-950 hover:bg-ink-800 text-white font-bold px-7 py-3.5 rounded-xl transition">Оставить заявку</button>
+        <a href="tel:+74950000000" class="bg-white/90 hover:bg-white text-ink-950 font-bold px-7 py-3.5 rounded-xl transition">+7 (495) 000-00-00</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#010409" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.6 4.3 6 7.6 6 10.8a6 6 0 0 1-12 0c0-3.2 2.4-6.5 6-10.8z"/></svg>
+        </span>
+        <div>
+          <p class="font-display font-bold">Детей<span class="text-brand-400">Про</span></p>
+          <p class="text-xs text-ink-400">Демонстрационный сайт-пример</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-400">
+        <a href="#services" class="hover:text-brand-300 transition py-2">Услуги</a>
+        <a href="#calculator" class="hover:text-brand-300 transition py-2">Калькулятор</a>
+        <a href="#cases" class="hover:text-brand-300 transition py-2">Работы</a>
+        <a href="#faq" class="hover:text-brand-300 transition py-2">Вопросы</a>
+      </nav>
+      <a href="tel:+74950000000" class="font-bold hover:text-brand-300 transition">+7 (495) 000-00-00</a>
+    </div>
+    <p class="mt-8 pt-6 border-t border-white/10 text-xs text-ink-400">© 2026 ДетейПро · Москва, Пятницкое шоссе, 18 · Ежедневно 9:00–21:00</p>
+  </div>
+</footer>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-ink-950/70 backdrop-blur-sm" onclick="closeModal()"></div>
+  <div class="relative bg-ink-900 border border-white/10 rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8">
+    <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full text-ink-400 hover:text-white hover:bg-white/10 transition" aria-label="Закрыть">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 class="font-display text-xl font-bold tracking-tight">Запись в студию</h3>
+    <p class="mt-2 text-sm text-ink-400">Оставьте телефон — мастер перезвонит в течение 15 минут и ответит на вопросы.</p>
+    <form class="mt-6" onsubmit="return submitModalForm(event)">
+      <input id="modalName" type="text" placeholder="Ваше имя" class="w-full bg-ink-950 border border-white/15 rounded-xl px-4 py-3 text-sm placeholder-ink-500 focus:outline-none focus:border-brand-400 transition">
+      <input id="modalPhone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" class="mt-3 w-full bg-ink-950 border border-white/15 rounded-xl px-4 py-3 text-sm placeholder-ink-500 focus:outline-none focus:border-brand-400 transition">
+      <button type="submit" class="mt-4 w-full bg-brand-500 hover:bg-brand-400 text-ink-950 font-bold py-3.5 rounded-xl transition">Отправить заявку</button>
+    </form>
+    <p class="mt-3 text-[11px] text-ink-400 text-center">Демонстрационный режим — заявки никуда не уходят</p>
+  </div>
+</div>
+
+<!-- ===== ТОСТ ===== -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden w-[calc(100%-2rem)] max-w-md">
+  <div class="toast-in bg-emerald-500 text-ink-950 text-sm font-semibold px-5 py-4 rounded-xl shadow-2xl flex items-start gap-3">
+    <svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+    <span id="toastText"></span>
+  </div>
+</div>
+
+<script>
+// ===== ДАННЫЕ КАЛЬКУЛЯТОРА =====
+const CLS = { sedan: 1.0, crossover: 1.15, minivan: 1.3 };
+const PKG = {
+  express:  { price: 4500,  days: 1 },
+  standard: { price: 9000,  days: 2 },
+  premium:  { price: 16000, days: 3 }
+};
+let curClass = 'sedan';
+let curPkg = 'standard';
+
+// ===== УТИЛИТЫ =====
+function formatMoney(n) {
+  return n.toLocaleString('ru-RU') + ' ₽';
+}
+function pluralDays(n) {
+  const mod10 = n % 10, mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return n + ' день';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' дня';
+  return n + ' дней';
+}
+function phoneIsValid(v) {
+  return (v.match(/\d/g) || []).length >= 10;
+}
+
+// ===== НАВИГАЦИЯ =====
+function scrollToCalc() {
+  document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+}
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.add('hidden');
+}
+
+// ===== КАЛЬКУЛЯТОР =====
+const CLS_ON = ['bg-brand-500', 'text-ink-950', 'border-brand-500'];
+const CLS_OFF = ['border-white/15', 'text-ink-300', 'hover:border-brand-500/60'];
+const PKG_ON = ['border-brand-500', 'bg-brand-500/10'];
+const PKG_OFF = ['border-white/10', 'hover:border-brand-500/50'];
+const DOT_ON = ['bg-brand-500', 'border-brand-500'];
+const DOT_OFF = ['border-ink-500'];
+
+function setClass(c) {
+  curClass = c;
+  document.querySelectorAll('.cls-btn').forEach(btn => {
+    const on = btn.dataset.cls === c;
+    CLS_ON.forEach(cl => btn.classList.toggle(cl, on));
+    CLS_OFF.forEach(cl => btn.classList.toggle(cl, !on));
+  });
+  calc();
+}
+function setPkg(p) {
+  curPkg = p;
+  document.querySelectorAll('.pkg-btn').forEach(btn => {
+    const on = btn.dataset.pkg === p;
+    PKG_ON.forEach(cl => btn.classList.toggle(cl, on));
+    PKG_OFF.forEach(cl => btn.classList.toggle(cl, !on));
+    const dot = btn.querySelector('.pkg-dot');
+    DOT_ON.forEach(cl => dot.classList.toggle(cl, on));
+    DOT_OFF.forEach(cl => dot.classList.toggle(cl, !on));
+  });
+  calc();
+}
+function calc() {
+  let price = PKG[curPkg].price * CLS[curClass];
+  let days = PKG[curPkg].days;
+  document.querySelectorAll('.opt-cb').forEach(cb => {
+    if (cb.checked) price += Number(cb.dataset.price);
+  });
+  if (curClass === 'minivan') days += 1;
+  price = Math.round(price / 100) * 100;
+  document.getElementById('calcPrice').textContent = formatMoney(price);
+  document.getElementById('calcDays').textContent = pluralDays(days);
+}
+document.querySelectorAll('.opt-cb').forEach(cb => cb.addEventListener('change', calc));
+
+// ===== FAQ-АККОРДЕОН =====
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const body = item.querySelector('.faq-body');
+  const arrow = btn.querySelector('.faq-arrow');
+  const isOpen = body.style.maxHeight && body.style.maxHeight !== '0px';
+  document.querySelectorAll('.faq-body').forEach(b => { b.style.maxHeight = '0px'; });
+  document.querySelectorAll('.faq-arrow').forEach(a => { a.style.transform = 'rotate(0deg)'; });
+  if (!isOpen) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    arrow.style.transform = 'rotate(135deg)';
+  }
+}
+
+// ===== МОДАЛЬНОЕ ОКНО =====
+const modal = document.getElementById('modal');
+function openModal() {
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ===== ТОСТ =====
+let toastTimer = null;
+function showToast(text) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastText').textContent = text;
+  toast.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add('hidden'), 6000);
+}
+
+// ===== ОТПРАВКА ФОРМ =====
+function submitCalcForm(e) {
+  e.preventDefault();
+  const phone = document.getElementById('calcPhone');
+  if (!phoneIsValid(phone.value)) {
+    showToast('Пожалуйста, укажите корректный номер телефона (минимум 10 цифр)');
+    phone.focus();
+    return false;
+  }
+  const sum = document.getElementById('calcPrice').textContent;
+  showToast('Спасибо! Заявка на расчёт (' + sum + ') успешно отправлена — это демонстрационный режим, реальные заявки приходят владельцу в Telegram');
+  phone.value = '';
+  return false;
+}
+function submitModalForm(e) {
+  e.preventDefault();
+  const phone = document.getElementById('modalPhone');
+  if (!phoneIsValid(phone.value)) {
+    showToast('Пожалуйста, укажите корректный номер телефона (минимум 10 цифр)');
+    phone.focus();
+    return false;
+  }
+  showToast('Спасибо! Заявка на запись успешно отправлена — это демонстрационный режим, реальные заявки приходят владельцу в Telegram');
+  document.getElementById('modalName').value = '';
+  phone.value = '';
+  closeModal();
+  return false;
+}
+
+// ===== ИНИЦИАЛИЗАЦИЯ =====
+setClass('sedan');
+setPkg('standard');
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бьюти-салон «Шёлк» в Москве — волосы, ногти, брови | Демонстрационный сайт</title>
+<meta name="description" content="Бьюти-салон «Шёлк» в центре Москвы: стрижки и окрашивание, маникюр и педикюр, дизайн бровей. Запишитесь онлайн или подарите сертификат — демо-версия сайта.">
+<meta property="og:title" content="Бьюти-салон «Шёлк» в Москве">
+<meta property="og:description" content="Волосы, ногти и брови в одном месте. Уютный салон в центре Москвы, подарочные сертификаты. Демо-сайт.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf6f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf6f1'/%3E%3Cpath d='M32 12c8 10 14 16 14 26a14 14 0 1 1-28 0c0-10 6-16 14-26z' fill='%23be123c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#faf6f1',
+        sand: '#f1e9df',
+        linen: '#e7dccd',
+        rosegold: '#be123c',
+        roseink: '#8f0d2d',
+        ink: '#3a2e2a',
+        mutegray: '#6f625c'
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        body: ['"Nunito Sans"', 'Arial', 'sans-serif']
+      },
+      letterSpacing: {
+        widest2: '0.28em'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #faf6f1; }
+  .thin-rule { border-color: rgba(58,46,42,.16); }
+  .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .faq-body.open { grid-template-rows: 1fr; }
+  .faq-body > div { overflow: hidden; }
+  .tab-btn[aria-selected="true"] { background: #3a2e2a; color: #faf6f1; }
+  .toast-in { animation: toastIn .35s ease both; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-up.vis { opacity: 1; transform: none; }
+  .branch-leaf { transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; transition: none; }
+    .faq-body { transition: none; }
+  }
+</style>
+</head>
+<body class="font-body text-ink antialiased">
+
+<!-- Липкая шапка -->
+<header id="site-header" class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b thin-rule">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-3 min-h-[44px]">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c9 11 15 17.5 15 27.5a15 15 0 1 1-30 0C17 27.5 23 21 32 10z" fill="none" stroke="#be123c" stroke-width="3"/><path d="M32 22c4 5.5 7 9 7 14a7 7 0 1 1-14 0c0-5 3-8.5 7-14z" fill="#be123c"/></svg>
+      <span class="font-display text-xl md:text-2xl font-semibold tracking-wide">Шёлк</span>
+      <span class="hidden lg:inline text-xs uppercase tracking-widest2 text-mutegray mt-1">бьюти-салон · Москва</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold" aria-label="Основная навигация">
+      <a href="#services" class="hover:text-rosegold transition-colors py-2">Услуги</a>
+      <a href="#masters" class="hover:text-rosegold transition-colors py-2">Мастера</a>
+      <a href="#gift" class="hover:text-rosegold transition-colors py-2">Сертификаты</a>
+      <a href="#faq" class="hover:text-rosegold transition-colors py-2">Вопросы</a>
+      <a href="#gift" class="inline-flex items-center justify-center min-h-[44px] px-6 bg-rosegold text-cream font-bold hover:bg-roseink transition-colors">Записаться</a>
+    </nav>
+    <button id="burger-btn" class="md:hidden inline-flex items-center justify-center w-11 h-11 border thin-rule" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+      <svg id="burger-icon-open" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="#3a2e2a" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg id="burger-icon-close" class="hidden" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18" stroke="#3a2e2a" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="hidden md:hidden border-t thin-rule bg-cream" aria-label="Мобильная навигация">
+    <div class="px-5 py-4 flex flex-col text-base font-semibold">
+      <a href="#services" class="mobile-link py-3 border-b thin-rule">Услуги и цены</a>
+      <a href="#masters" class="mobile-link py-3 border-b thin-rule">Наши мастера</a>
+      <a href="#steps" class="mobile-link py-3 border-b thin-rule">Как мы работаем</a>
+      <a href="#gift" class="mobile-link py-3 border-b thin-rule">Подарочный сертификат</a>
+      <a href="#faq" class="mobile-link py-3 border-b thin-rule">Частые вопросы</a>
+      <a href="#gift" class="mobile-link mt-4 inline-flex items-center justify-center min-h-[48px] bg-rosegold text-cream font-bold">Записаться</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ГЕРОЙ: асимметричный editorial -->
+<section id="hero" class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-12 gap-8 items-center">
+    <div class="md:col-span-7 relative z-10 fade-up">
+      <p class="text-xs uppercase tracking-widest2 text-rosegold font-bold mb-5">Салон красоты в переулке Каменщиков · с 2016 года</p>
+      <h1 class="font-display font-semibold leading-[1.05] text-[2.6rem] sm:text-6xl lg:text-7xl">
+        Красота,<br>которую <em class="text-rosegold not-italic font-display italic">чувствуют</em><br>кончиками пальцев
+      </h1>
+      <p class="mt-6 max-w-md text-lg text-mutegray leading-relaxed">Волосы, ногти и брови — у трёх мастеров, которым вы доверитесь. Никаких очередей и шаблонных стрижек: только запись, кофе и ваш личный стиль.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#gift" class="inline-flex items-center justify-center min-h-[52px] px-8 bg-ink text-cream font-bold hover:bg-rosegold transition-colors">Выбрать сертификат</a>
+        <a href="#services" class="inline-flex items-center justify-center min-h-[52px] px-8 border border-ink font-bold hover:border-rosegold hover:text-rosegold transition-colors">Смотреть прайс</a>
+      </div>
+      <div class="mt-10 flex gap-8 md:gap-12">
+        <div><p class="font-display text-3xl font-semibold">9 лет</p><p class="text-sm text-mutegray mt-1">в Москве</p></div>
+        <div><p class="font-display text-3xl font-semibold">4 800+</p><p class="text-sm text-mutegray mt-1">довольных гостей</p></div>
+        <div><p class="font-display text-3xl font-semibold">4,9</p><p class="text-sm text-mutegray mt-1">рейтинг салона</p></div>
+      </div>
+    </div>
+    <div class="md:col-span-5 relative fade-up">
+      <div class="absolute -top-6 -right-6 w-56 h-56 md:w-72 md:h-72 rounded-full bg-sand" aria-hidden="true"></div>
+      <div class="relative border thin-rule bg-cream p-6 md:p-8">
+        <svg viewBox="0 0 320 380" class="w-full h-auto" role="img" aria-label="Иллюстрация: ветка с листьями">
+          <path d="M40 360 C 90 280, 120 200, 150 120 S 220 40, 290 20" fill="none" stroke="#3a2e2a" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="none" stroke="#be123c" stroke-width="2">
+            <path d="M150 120 c -30 -8 -48 6 -52 34 c 26 6 46 -8 52 -34z" fill="#be123c" opacity=".9"/>
+            <path d="M186 84 c 4 -30 26 -42 54 -40 c -2 28 -22 44 -54 40z" fill="#f1e9df"/>
+            <path d="M112 196 c -32 -2 -50 14 -52 42 c 28 2 48 -16 52 -42z" fill="none"/>
+            <path d="M210 150 c 26 -14 34 -36 28 -62 c -26 8 -38 32 -28 62z" fill="#be123c" opacity=".75"/>
+            <path d="M78 288 c -28 4 -42 22 -42 48 c 26 -2 42 -20 42 -48z" fill="#f1e9df"/>
+            <path d="M244 226 c 30 -6 44 -24 44 -50 c -28 0 -46 18 -44 50z" fill="none"/>
+          </g>
+          <circle cx="290" cy="20" r="5" fill="#be123c"/>
+          <circle cx="150" cy="120" r="3.5" fill="#3a2e2a"/>
+          <circle cx="78" cy="288" r="3.5" fill="#3a2e2a"/>
+        </svg>
+        <div class="mt-4 flex items-baseline justify-between border-t thin-rule pt-4">
+          <span class="text-xs uppercase tracking-widest2 text-mutegray">Каменщиков пер., 8</span>
+          <span class="font-display italic text-rosegold">м. Бауманская</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-y thin-rule bg-sand/60">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-3 flex flex-wrap gap-x-10 gap-y-1 text-sm text-mutegray justify-center md:justify-between">
+      <span>Ежедневно 10:00–22:00</span><span>Запись только онлайн — так удобнее вам</span><span>Первый визит −15%</span>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ: табы -->
+<section id="services" class="py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-6 items-end mb-10">
+      <div class="md:col-span-8">
+        <p class="text-xs uppercase tracking-widest2 text-rosegold font-bold mb-3">Прайс</p>
+        <h2 class="font-display font-semibold text-4xl md:text-5xl leading-tight">Три направления —<br>три ваших повода вернуться</h2>
+      </div>
+      <p class="md:col-span-4 text-mutegray leading-relaxed">Стоимость зависит от длины волос и категории мастера. Точную цену назовут на консультации перед процедурой — бесплатно.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Категории услуг">
+      <button id="tab-hair" class="tab-btn inline-flex items-center gap-2 min-h-[48px] px-6 border border-ink font-bold text-sm transition-colors" role="tab" aria-selected="true" aria-controls="panel-hair">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c3 4 6 6.5 6 10a6 6 0 1 1-12 0c0-3.5 3-6 6-10z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        Волосы
+      </button>
+      <button id="tab-nails" class="tab-btn inline-flex items-center gap-2 min-h-[48px] px-6 border border-ink font-bold text-sm transition-colors" role="tab" aria-selected="false" aria-controls="panel-nails">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="2.5" width="10" height="15" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Ногти
+      </button>
+      <button id="tab-brows" class="tab-btn inline-flex items-center gap-2 min-h-[48px] px-6 border border-ink font-bold text-sm transition-colors" role="tab" aria-selected="false" aria-controls="panel-brows">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 13c4-6 12-6 16 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 15c3.5-4 8.5-4 12 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>
+        Брови
+      </button>
+    </div>
+
+    <div id="panel-hair" role="tabpanel" aria-labelledby="tab-hair">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-linen border thin-rule">
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Женская стрижка</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Диагностика, мытьё, стрижка, укладка. Форма подбирается по типу лица.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 2 900 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Окрашивание в один тон</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Безаммиачная краска, уход после окрашивания, тонирование прядей у лица.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 4 500 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Сложное окрашивание</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Аируч, балаяж, шатуш. Работаем на светлой базе, бережное обесцвечивание.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 9 800 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Мужская стрижка</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Стрижка машинкой и ножницами, борода, укладка. Без записи «ждите».</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 1 800 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Кератиновое выпрямление</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Гладкость до 5 месяцев. Составы с Formaldehyde-free, подбираем по волосам.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 7 200 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Укладка или вечер</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Локоны, голливудская волна, гладкие волосы. Подходит для мероприятия.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 2 200 ₽</p></article>
+      </div>
+    </div>
+
+    <div id="panel-nails" role="tabpanel" aria-labelledby="tab-nails" class="hidden">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-linen border thin-rule">
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Маникюр с покрытием</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Аппаратный маникюр, гель-лак, опил и идеальная форма. Держится 3–4 недели.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 2 600 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Педикюр с покрытием</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Обработка стоп, пластины, покрытие гель-лаком. Комфортные кресла и тапочки.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 3 400 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Наращивание ногтей</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Гель или полигель, любая длина. Коррекция формы под ваш образ жизни.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 4 900 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Дизайн ногтей</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Слайдеры, ручная роспись, втирка, фольга. От минимализма до вычурности.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 300 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Снятие чужого покрытия</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Бережное снятие чужого гель-лака и наращивания без вреда для ваших ногтей.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 500 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">SPA-уход для рук</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Пилинг, маска, тёплые компрессы и массаж. Возвращает коже мягкость.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 1 900 ₽</p></article>
+      </div>
+    </div>
+
+    <div id="panel-brows" role="tabpanel" aria-labelledby="tab-brows" class="hidden">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-linen border thin-rule">
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Коррекция бровей</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Классическая пинцетом или нитью. Форма согласуется по золотому сечению.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 900 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Окрашение бровей</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Хна или краска. Держится до 10 дней на коже и окрашивает волоски.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 1 100 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Ламинирование бровей</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Укладка и фиксация волосков на 6–8 недель. Эффект густых и послушных.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 2 400 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Долговременная укладка ресниц</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Ламинирование с окрашиванием. Подъём без наращивания и туши.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 2 800 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Коррекция ресниц пшеницей</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Укрепление собственных ресниц маслом. Подходит чувствительным глазам.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 1 300 ₽</p></article>
+        <article class="bg-cream p-7"><p class="font-display text-xl font-semibold">Брови + ресницы комплекс</p><p class="text-sm text-mutegray mt-2 leading-relaxed">Коррекция, окрашивание и ламинирование за один визит со скидкой 10%.</p><p class="mt-4 font-display text-2xl text-rosegold font-semibold">от 3 900 ₽</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- МАСТЕРА -->
+<section id="masters" class="py-16 md:py-24 bg-sand/50 border-y thin-rule">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs uppercase tracking-widest2 text-rosegold font-bold mb-3">Команда</p>
+        <h2 class="font-display font-semibold text-4xl md:text-5xl">Мастера, а не исполнители</h2>
+      </div>
+      <p class="max-w-sm text-mutegray leading-relaxed">У каждого — портфолио, категория и годовой поток постоянных клиентов. Записаться можно к любому на сайте ниже.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="bg-cream border thin-rule p-7 flex flex-col">
+        <div class="w-16 h-16 rounded-full bg-linen flex items-center justify-center mb-5" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="11" r="5.5" fill="none" stroke="#be123c" stroke-width="1.8"/><path d="M5 26c1.5-6 5-8.5 10-8.5S23.5 20 25 26" fill="none" stroke="#be123c" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold">Марина Соколова</h3>
+        <p class="text-rosegold font-bold text-sm mt-1">Топ-колорист · опыт 11 лет</p>
+        <p class="text-mutegray text-sm leading-relaxed mt-3 flex-1">Специалист по сложным окрашиваниям. Обучалась в Milano, использует безаммиачные составы.</p>
+        <p class="mt-4 pt-4 border-t thin-rule text-sm">Стрижка + окрашивание — <span class="font-bold">от 7 400 ₽</span></p>
+      </article>
+      <article class="bg-cream border thin-rule p-7 flex flex-col">
+        <div class="w-16 h-16 rounded-full bg-linen flex items-center justify-center mb-5" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="11" r="5.5" fill="none" stroke="#be123c" stroke-width="1.8"/><path d="M5 26c1.5-6 5-8.5 10-8.5S23.5 20 25 26" fill="none" stroke="#be123c" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold">Алина Веерна</h3>
+        <p class="text-rosegold font-bold text-sm mt-1">Мастер nail-дизайна · опыт 7 лет</p>
+        <p class="text-mutegray text-sm leading-relaxed mt-3 flex-1">Делает аппаратный маникюр «под ноль» и авторский дизайн. Призёр чемпионата «Ногти Москвы» 2023.</p>
+        <p class="mt-4 pt-4 border-t thin-rule text-sm">Маникюр с дизайном — <span class="font-bold">от 3 400 ₽</span></p>
+      </article>
+      <article class="bg-cream border thin-rule p-7 flex flex-col">
+        <div class="w-16 h-16 rounded-full bg-linen flex items-center justify-center mb-5" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="11" r="5.5" fill="none" stroke="#be123c" stroke-width="1.8"/><path d="M5 26c1.5-6 5-8.5 10-8.5S23.5 20 25 26" fill="none" stroke="#be123c" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold">Ксения Гросс</h3>
+        <p class="text-rosegold font-bold text-sm mt-1">Бровист-визажист · опыт 6 лет</p>
+        <p class="text-mutegray text-sm leading-relaxed mt-3 flex-1">Строит брови по форме лица, работает с хной. Сертифицированный визажист-консультант.</p>
+        <p class="mt-4 pt-4 border-t thin-rule text-sm">Брови + ламинирование — <span class="font-bold">от 2 900 ₽</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ЭТАПЫ -->
+<section id="steps" class="py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <p class="text-xs uppercase tracking-widest2 text-rosegold font-bold mb-3">Путь гостя</p>
+    <h2 class="font-display font-semibold text-4xl md:text-5xl mb-12">Как проходит визит</h2>
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-linen border thin-rule">
+      <li class="bg-cream p-7"><span class="font-display text-5xl text-rosegold/25 font-semibold">01</span><h3 class="font-display text-xl font-semibold mt-3">Запись онлайн</h3><p class="text-sm text-mutegray mt-2 leading-relaxed">Выбираете мастера и время, получаете подтверждение в тот же день.</p></li>
+      <li class="bg-cream p-7"><span class="font-display text-5xl text-rosegold/25 font-semibold">02</span><h3 class="font-display text-xl font-semibold mt-3">Консультация</h3><p class="text-sm text-mutegray mt-2 leading-relaxed">10 минут на разговор: чего хотите и что подходит именно вам.</p></li>
+      <li class="bg-cream p-7"><span class="font-display text-5xl text-rosegold/25 font-semibold">03</span><h3 class="font-display text-xl font-semibold mt-3">Процедура</h3><p class="text-sm text-mutegray mt-2 leading-relaxed">Кофе, музыка и спокойный темп. Без спешки и очередей.</p></li>
+      <li class="bg-cream p-7"><span class="font-display text-5xl text-rosegold/25 font-semibold">04</span><h3 class="font-display text-xl font-semibold mt-3">Забота после</h3><p class="text-sm text-mutegray mt-2 leading-relaxed">Через 3 дня напишем, всё ли в порядке, и напомним о следующей записи.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section id="reviews" class="py-16 md:py-24 bg-ink text-cream">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <p class="text-xs uppercase tracking-widest2 text-cream/60 font-bold mb-3">Отзывы</p>
+    <h2 class="font-display font-semibold text-4xl md:text-5xl mb-12">Говорят наши гости</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <figure class="border border-cream/20 p-7">
+        <svg width="26" height="20" viewBox="0 0 26 20" class="mb-4" aria-hidden="true"><path d="M0 20V12C0 5 4 1 10 0v4C6 5 5 7 5 9h5v11H0zm15 0v-8C15 5 19 1 25 0v4c-4 1-5 3-5 5h5v11h-10z" fill="#be123c"/></svg>
+        <blockquote class="leading-relaxed text-cream/90">Ходила к Марине два года — это единственное место, где я не боюсь сказать «короче, но чуть-чуть». Аируч держится идеально.</blockquote>
+        <figcaption class="mt-5 text-sm text-cream/60">Ольга, Басманный</figcaption>
+      </figure>
+      <figure class="border border-cream/20 p-7">
+        <svg width="26" height="20" viewBox="0 0 26 20" class="mb-4" aria-hidden="true"><path d="M0 20V12C0 5 4 1 10 0v4C6 5 5 7 5 9h5v11H0zm15 0v-8C15 5 19 1 25 0v4c-4 1-5 3-5 5h5v11h-10z" fill="#be123c"/></svg>
+        <blockquote class="leading-relaxed text-cream/90">Алина делает маникюр, который носится месяц без сколов. Записалась к ней через знакомых — теперь сама привожу подруг.</blockquote>
+        <figcaption class="mt-5 text-sm text-cream/60">Виктория, Сокол</figcaption>
+      </figure>
+      <figure class="border border-cream/20 p-7">
+        <svg width="26" height="20" viewBox="0 0 26 20" class="mb-4" aria-hidden="true"><path d="M0 20V12C0 5 4 1 10 0v4C6 5 5 7 5 9h5v11H0zm15 0v-8C15 5 19 1 25 0v4c-4 1-5 3-5 5h5v11h-10z" fill="#be123c"/></svg>
+        <blockquote class="leading-relaxed text-cream/90">Дарил жене сертификат на комплекс брови и ресницы. Оформили красиво, записали в тот же вечер. Жена довольна до сих пор.</blockquote>
+        <figcaption class="mt-5 text-sm text-cream/60">Дмитрий, Марьино</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- СЕРТИФИКАТ: форма -->
+<section id="gift" class="py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-5 fade-up">
+      <p class="text-xs uppercase tracking-widest2 text-rosegold font-bold mb-3">Подарок</p>
+      <h2 class="font-display font-semibold text-4xl md:text-5xl leading-tight">Подарочный сертификат салона «Шёлк»</h2>
+      <p class="mt-5 text-mutegray leading-relaxed">Номинал — на выбор, срок действия — 6 месяцев. Красивое оформление в конверете из плотного картона или электронная версия за 10 минут.</p>
+      <ul class="mt-6 space-y-3 text-sm">
+        <li class="flex gap-3 items-start"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Номиналы от 3 000 до 30 000 ₽</li>
+        <li class="flex gap-3 items-start"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Можно на любую услугу из прайса</li>
+        <li class="flex gap-3 items-start"><svg class="mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Доставка по Москве в день заказа</li>
+      </ul>
+      <svg viewBox="0 0 300 170" class="mt-10 w-full max-w-sm border thin-rule bg-sand/60 p-4" role="img" aria-label="Эскиз подарочного сертификата">
+        <rect x="6" y="6" width="288" height="158" fill="none" stroke="#3a2e2a" stroke-width="1.5"/>
+        <rect x="14" y="14" width="272" height="142" fill="none" stroke="#be123c" stroke-width="1" stroke-dasharray="4 5"/>
+        <text x="150" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#3a2e2a" font-style="italic">Шёлк</text>
+        <text x="150" y="90" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="4" fill="#6f625c">ПОДАРОЧНЫЙ СЕРТИФИКАТ</text>
+        <path d="M60 118 h180" stroke="#be123c" stroke-width="1.5"/>
+        <text x="150" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#be123c">10 000 ₽</text>
+      </svg>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="gift-form" class="bg-cream border thin-rule p-6 md:p-10" novalidate>
+        <h3 class="font-display text-2xl md:text-3xl font-semibold">Заказать сертификат</h3>
+        <p class="text-sm text-mutegray mt-2">Заполните форму — мастер салона свяжется с вами и подтвердит детали. Это демонстрационная форма.</p>
+        <div class="grid sm:grid-cols-2 gap-5 mt-7">
+          <div>
+            <label for="gift-name" class="block text-sm font-bold mb-2">Ваше имя</label>
+            <input id="gift-name" name="name" type="text" autocomplete="name" class="w-full min-h-[48px] px-4 bg-cream border thin-rule focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold" placeholder="Анна">
+            <p class="err-msg hidden text-rosegold text-xs mt-1.5" data-err-for="gift-name">Пожалуйста, укажите имя.</p>
+          </div>
+          <div>
+            <label for="gift-phone" class="block text-sm font-bold mb-2">Телефон</label>
+            <input id="gift-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="w-full min-h-[48px] px-4 bg-cream border thin-rule focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold" placeholder="+7 (___) ___-__-__">
+            <p class="err-msg hidden text-rosegold text-xs mt-1.5" data-err-for="gift-phone">Укажите телефон: не менее 10 цифр.</p>
+          </div>
+          <div>
+            <label for="gift-amount" class="block text-sm font-bold mb-2">Номинал сертификата</label>
+            <select id="gift-amount" name="amount" class="w-full min-h-[48px] px-4 bg-cream border thin-rule focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold">
+              <option value="3000">3 000 ₽ — маникюр</option>
+              <option value="5000">5 000 ₽ — уход или брови</option>
+              <option value="10000" selected>10 000 ₽ — окрашивание</option>
+              <option value="15000">15 000 ₽ — комплексная услуга</option>
+              <option value="30000">30 000 ₽ — большой подарок</option>
+            </select>
+          </div>
+          <div>
+            <label for="gift-format" class="block text-sm font-bold mb-2">Формат</label>
+            <select id="gift-format" name="format" class="w-full min-h-[48px] px-4 bg-cream border thin-rule focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold">
+              <option value="paper">Бумажный, с доставкой по Москве</option>
+              <option value="email">Электронный на e-mail</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="gift-comment" class="block text-sm font-bold mb-2">Комментарий <span class="font-normal text-mutegray">(по желанию)</span></label>
+            <textarea id="gift-comment" name="comment" rows="3" class="w-full px-4 py-3 bg-cream border thin-rule focus:border-rosegold focus:outline-none focus:ring-1 focus:ring-rosegold resize-y" placeholder="Например: к 8 Марта, нужно к 5-му числу"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="mt-7 w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-10 bg-rosegold text-cream font-bold hover:bg-roseink transition-colors">Заказать сертификат</button>
+        <p class="mt-3 text-xs text-mutegray">Нажимая кнопку, вы соглашаетесь на обработку персональных данных в демонстрационном режиме.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-16 md:py-24 bg-sand/50 border-y thin-rule">
+  <div class="max-w-4xl mx-auto px-5 md:px-8">
+    <p class="text-xs uppercase tracking-widest2 text-rosegold font-bold mb-3">Спрашивают чаще всего</p>
+    <h2 class="font-display font-semibold text-4xl md:text-5xl mb-10">Частые вопросы</h2>
+    <div class="space-y-px bg-linen border thin-rule">
+      <div class="bg-cream">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 min-h-[56px] font-bold hover:text-rosegold transition-colors" aria-expanded="false" aria-controls="faq-a1">
+          <span class="font-display text-lg">Нужно ли записываться заранее?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-a1" class="faq-body"><div><p class="px-6 pb-5 text-mutegray leading-relaxed">Да. Салон работает по записи: так мы гарантируем, что мастер уделит вам всё время, а вы не ждёте в холле. Ближайшие свободные окна обычно на 2–4 дня вперёд.</p></div></div>
+      </div>
+      <div class="bg-cream">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 min-h-[56px] font-bold hover:text-rosegold transition-colors" aria-expanded="false" aria-controls="faq-a2">
+          <span class="font-display text-lg">Можно ли использовать сертификат на несколько услуг?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-a2" class="faq-body"><div><p class="px-6 pb-5 text-mutegray leading-relaxed">Сертификат оплачивается разово любой картой или наличными. Использовать его можно на несколько услуг, пока не израсходуете номинал — остаток сохранится до конца срока действия.</p></div></div>
+      </div>
+      <div class="bg-cream">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 min-h-[56px] font-bold hover:text-rosegold transition-colors" aria-expanded="false" aria-controls="faq-a3">
+          <span class="font-display text-lg">Что делать, если я опаздываю?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-a3" class="faq-body"><div><p class="px-6 pb-5 text-mutegray leading-relaxed">Предупредите мастера в мессенджере — подождём 10–15 минут. Если опоздание больше, честно перенесём вас на ближайшее свободное время, чтобы не задерживать следующих гостей.</p></div></div>
+      </div>
+      <div class="bg-cream">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 min-h-[56px] font-bold hover:text-rosegold transition-colors" aria-expanded="false" aria-controls="faq-a4">
+          <span class="font-display text-lg">Какие материалы вы используете?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-a4" class="faq-body"><div><p class="px-6 pb-5 text-mutegray leading-relaxed">Профессиональная косметика с сертификатами: безаммиачные краски для волос, гипоаллергенные покрытия для ногтей, хна для бровей. Если у вас аллергия — скажите заранее, подберём состав.</p></div></div>
+      </div>
+      <div class="bg-cream">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 min-h-[56px] font-bold hover:text-rosegold transition-colors" aria-expanded="false" aria-controls="faq-a5">
+          <span class="font-display text-lg">Где вы находитесь и есть ли парковка?</span>
+          <svg class="faq-arrow shrink-0 transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-a5" class="faq-body"><div><p class="px-6 pb-5 text-mutegray leading-relaxed">Каменщиков переулок, 8, в двух минутах от метро Бауманская. Рядом платная парковка Business Park, для гостей — первый час бесплатно по номерку администратора.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA-баннер -->
+<section class="py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="relative overflow-hidden border thin-rule bg-rosegold text-cream p-8 md:p-14 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-8 relative z-10">
+        <h2 class="font-display font-semibold text-3xl md:text-5xl leading-tight">Первый визит — со скидкой 15%</h2>
+        <p class="mt-4 text-cream/85 max-w-xl leading-relaxed">Оставьте заявку на сертификат или напишите нам — подберём удобное время и мастера. Кофе и разговор по душам включены.</p>
+        <a href="#gift" class="mt-7 inline-flex items-center justify-center min-h-[52px] px-10 bg-cream text-rosegold font-bold hover:bg-sand transition-colors">Записаться в «Шёлк»</a>
+      </div>
+      <div class="md:col-span-4 relative z-10 hidden md:block" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="w-full h-auto opacity-30">
+          <path d="M20 190 C 60 140, 80 90, 100 40 S 160 -10, 195 -20" fill="none" stroke="#faf6f1" stroke-width="2"/>
+          <path d="M100 40 c -22 -6 -36 4 -39 25 c 19 4 34 -6 39 -25z" fill="#faf6f1"/>
+          <path d="M140 10 c 3 -22 19 -31 40 -29 c -2 20 -16 32 -40 29z" fill="#faf6f1" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="absolute inset-0 opacity-[0.07]" aria-hidden="true" style="background-image:radial-gradient(#faf6f1 1.5px, transparent 1.5px);background-size:22px 22px;"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ФУТЕР -->
+<footer class="border-t thin-rule bg-cream">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-12 grid md:grid-cols-12 gap-8">
+    <div class="md:col-span-5">
+      <div class="flex items-center gap-3">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c9 11 15 17.5 15 27.5a15 15 0 1 1-30 0C17 27.5 23 21 32 10z" fill="none" stroke="#be123c" stroke-width="3"/><path d="M32 22c4 5.5 7 9 7 14a7 7 0 1 1-14 0c0-5 3-8.5 7-14z" fill="#be123c"/></svg>
+        <span class="font-display text-2xl font-semibold">Шёлк</span>
+      </div>
+      <p class="mt-4 text-sm text-mutegray leading-relaxed max-w-sm">Бьюти-салон в Басманном районе Москвы. Волосы, ногти и брови — три мастера, один уютный зал и забота после каждого визита.</p>
+    </div>
+    <div class="md:col-span-3 text-sm">
+      <p class="font-bold uppercase tracking-widest2 text-xs mb-4">Контакты</p>
+      <ul class="space-y-2 text-mutegray">
+        <li>Москва, Каменщиков пер., 8</li>
+        <li><a href="tel:+74951234567" class="hover:text-rosegold transition-colors">+7 (495) 123-45-67</a></li>
+        <li>Ежедневно 10:00–22:00</li>
+      </ul>
+    </div>
+    <div class="md:col-span-4 text-sm">
+      <p class="font-bold uppercase tracking-widest2 text-xs mb-4">Разделы</p>
+      <ul class="space-y-2 text-mutegray">
+        <li><a href="#services" class="hover:text-rosegold transition-colors">Услуги и прайс</a></li>
+        <li><a href="#masters" class="hover:text-rosegold transition-colors">Мастера</a></li>
+        <li><a href="#gift" class="hover:text-rosegold transition-colors">Подарочные сертификаты</a></li>
+        <li><a href="#faq" class="hover:text-rosegold transition-colors">Вопросы и ответы</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t thin-rule">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-5 flex flex-wrap gap-3 justify-between text-xs text-mutegray">
+      <span>Демонстрационный сайт-пример. Все данные вымышленные.</span>
+      <span>© 2026 Бьюти-салон «Шёлк» · Москва</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Тост -->
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md" role="status" aria-live="polite">
+  <div class="toast-in bg-ink text-cream px-5 py-4 shadow-lg flex items-start gap-3">
+    <svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#be123c" stroke-width="2"/><path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#faf6f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="text-sm leading-relaxed">Демонстрационный режим: реальная заявка уйдёт владельцу студии</p>
+    <button id="toast-close" class="ml-auto shrink-0 w-6 h-6 flex items-center justify-center text-cream/70 hover:text-cream" aria-label="Закрыть уведомление">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Бургер-меню */
+  var burgerBtn = document.getElementById('burger-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var iconOpen = document.getElementById('burger-icon-open');
+  var iconClose = document.getElementById('burger-icon-close');
+
+  function toggleMenu(force) {
+    var isOpen = typeof force === 'boolean' ? force : mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden', !isOpen);
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+    burgerBtn.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    iconOpen.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  }
+  burgerBtn.addEventListener('click', function () { toggleMenu(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.mobile-link'), function (link) {
+    link.addEventListener('click', function () { toggleMenu(false); });
+  });
+
+  /* Табы услуг */
+  var tabs = [
+    { btn: document.getElementById('tab-hair'), panel: document.getElementById('panel-hair') },
+    { btn: document.getElementById('tab-nails'), panel: document.getElementById('panel-nails') },
+    { btn: document.getElementById('tab-brows'), panel: document.getElementById('panel-brows') }
+  ];
+  function selectTab(active) {
+    tabs.forEach(function (t) {
+      var isActive = t.btn === active;
+      t.btn.setAttribute('aria-selected', String(isActive));
+      t.panel.classList.toggle('hidden', !isActive);
+    });
+  }
+  tabs.forEach(function (t) {
+    t.btn.addEventListener('click', function () { selectTab(t.btn); });
+  });
+
+  /* FAQ-аккордеон */
+  var faqButtons = document.querySelectorAll('.faq-btn');
+  Array.prototype.forEach.call(faqButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      Array.prototype.forEach.call(faqButtons, function (other) {
+        other.setAttribute('aria-expanded', 'false');
+        var body = document.getElementById(other.getAttribute('aria-controls'));
+        if (body) body.classList.remove('open');
+        var arrow = other.querySelector('.faq-arrow');
+        if (arrow) arrow.style.transform = '';
+      });
+      if (!expanded) {
+        btn.setAttribute('aria-expanded', 'true');
+        var body = document.getElementById(btn.getAttribute('aria-controls'));
+        if (body) body.classList.add('open');
+        var arrow = btn.querySelector('.faq-arrow');
+        if (arrow) arrow.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+
+  /* Тост */
+  var toast = document.getElementById('toast');
+  var toastClose = document.getElementById('toast-close');
+  var toastTimer = null;
+  function showToast() {
+    toast.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  function hideToast() {
+    toast.classList.add('hidden');
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+  }
+  toastClose.addEventListener('click', hideToast);
+
+  /* Форма сертификата */
+  var giftForm = document.getElementById('gift-form');
+  var nameField = document.getElementById('gift-name');
+  var phoneField = document.getElementById('gift-phone');
+
+  function setFieldError(field, show) {
+    var msg = document.querySelector('[data-err-for="' + field.id + '"]');
+    if (msg) msg.classList.toggle('hidden', !show);
+    field.classList.toggle('border-rosegold', show);
+    field.setAttribute('aria-invalid', show ? 'true' : 'false');
+  }
+
+  function validateName() {
+    var ok = nameField.value.trim().length >= 2;
+    setFieldError(nameField, !ok);
+    return ok;
+  }
+
+  function phoneDigits() {
+    return (phoneField.value.match(/\d/g) || []).length;
+  }
+
+  function validatePhone() {
+    var ok = phoneDigits() >= 10;
+    setFieldError(phoneField, !ok);
+    return ok;
+  }
+
+  nameField.addEventListener('input', function () { if (nameField.value.trim().length >= 2) setFieldError(nameField, false); });
+  phoneField.addEventListener('input', function () { if (phoneDigits() >= 10) setFieldError(phoneField, false); });
+
+  giftForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var okName = validateName();
+    var okPhone = validatePhone();
+    if (!okName) { nameField.focus(); return; }
+    if (!okPhone) { phoneField.focus(); return; }
+    showToast();
+    giftForm.reset();
+    setFieldError(nameField, false);
+    setFieldError(phoneField, false);
+  });
+
+  /* Появление секций */
+  var faders = document.querySelectorAll('.fade-up');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('vis');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(faders, function (el) { observer.observe(el); });
+  } else {
+    Array.prototype.forEach.call(faders, function (el) { el.classList.add('vis'); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Репетиторы в Москве — Центр репетиторов «Эксперт»: подготовка к экзаменам с первого занятия</title>
+<meta name="description" content="Центр репетиторов «Эксперт» в Москве: занятия по математике, русскому языку, английскому и другим предметам. Репетители с опытом от 8 лет, первый пробный урок бесплатно. Запишитесь онлайн.">
+<meta property="og:title" content="Центр репетиторов «Эксперт» — репетиторы в Москве">
+<meta property="og:description" content="Индивидуальные занятия с сильными репетиторами: ЕГЭ, ОГЭ, школьная программа. Пробное занятие бесплатно — запишитесь в Москве онлайн.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M8 10h7v12H8zM17 10h7v12h-7z' fill='%23fafaf9' opacity='.92'/%3E%3Cpath d='M16 10v12' stroke='%234f46e5' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        paper: '#fafaf9',
+        ink: '#1c1917',
+        muted: '#57534e',
+        indigo: { DEFAULT: '#4f46e5', deep: '#3730a3', soft: '#eef2ff', line: '#c7d2fe' },
+        accent: '#b45309'
+      },
+      fontFamily: {
+        head: ['"Golos Text"', 'sans-serif'],
+        body: ['Inter', 'sans-serif']
+      },
+      boxShadow: {
+        card: '0 1px 0 0 rgba(28,25,23,.06), 0 10px 30px -18px rgba(55,48,163,.25)',
+        lift: '0 2px 0 0 rgba(28,25,23,.08), 0 18px 40px -18px rgba(55,48,163,.35)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, sans-serif; }
+  .u-line { position: relative; white-space: nowrap; }
+  .u-line svg { position: absolute; left: 0; right: 0; bottom: -.28em; width: 100%; height: .42em; }
+  .rule-grid {
+    background-image: linear-gradient(to right, rgba(79,70,229,.07) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(79,70,229,.07) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+  .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+  .acc-body > div { overflow: hidden; }
+  .acc-open .acc-body { grid-template-rows: 1fr; }
+  .acc-open .acc-icon { transform: rotate(45deg); }
+  .acc-icon { transition: transform .25s ease; }
+  .lvl input:checked + span { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .lvl input:focus-visible + span { outline: 2px solid #4f46e5; outline-offset: 2px; }
+  .subj-card[aria-pressed="true"] { border-color: #4f46e5; box-shadow: 0 2px 0 0 rgba(79,70,229,.15), 0 14px 34px -18px rgba(55,48,163,.4); }
+  .subj-card[aria-pressed="true"] .subj-check { opacity: 1; }
+  .subj-check { opacity: 0; transition: opacity .2s; }
+  #toast { transition: transform .3s ease, opacity .3s ease; }
+  .field-err { display: none; }
+  .field-error .field-err { display: block; }
+  .field-error input, .field-error select { border-color: #b91c1c !important; }
+</style>
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+
+<!-- ======= Шапка ======= -->
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-ink/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="#top" class="flex items-center gap-2.5 min-h-[44px]">
+        <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><path d="M8 10h7v12H8zM17 10h7v12h-7z" fill="#fafaf9" opacity=".92"/><path d="M16 10v12" stroke="#4f46e5" stroke-width="1.6"/></svg>
+        <span class="font-head font-700 text-lg leading-tight">Центр репетиторов<br class="sm:hidden"><span class="text-indigo"> «Эксперт»</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-[15px]" aria-label="Основная навигация">
+        <a class="px-3 py-2 rounded-lg hover:bg-indigo-soft hover:text-indigo-deep min-h-[44px] inline-flex items-center" href="#subjects">Предметы</a>
+        <a class="px-3 py-2 rounded-lg hover:bg-indigo-soft hover:text-indigo-deep min-h-[44px] inline-flex items-center" href="#tutors">Репетиторы</a>
+        <a class="px-3 py-2 rounded-lg hover:bg-indigo-soft hover:text-indigo-deep min-h-[44px] inline-flex items-center" href="#steps">Как учим</a>
+        <a class="px-3 py-2 rounded-lg hover:bg-indigo-soft hover:text-indigo-deep min-h-[44px] inline-flex items-center" href="#faq">Вопросы</a>
+        <a href="#trial" class="ml-2 inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-indigo text-white font-600 hover:bg-indigo-deep transition-colors">Пробное бесплатно</a>
+      </nav>
+      <button id="burgerBtn" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-ink/15 hover:bg-indigo-soft" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path id="burgerIcon" d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-ink/10 bg-paper">
+    <nav class="px-4 py-3 flex flex-col text-[15px]" aria-label="Мобильная навигация">
+      <a class="px-3 py-3 rounded-lg hover:bg-indigo-soft" href="#subjects">Предметы</a>
+      <a class="px-3 py-3 rounded-lg hover:bg-indigo-soft" href="#tutors">Репетиторы</a>
+      <a class="px-3 py-3 rounded-lg hover:bg-indigo-soft" href="#steps">Как учим</a>
+      <a class="px-3 py-3 rounded-lg hover:bg-indigo-soft" href="#faq">Вопросы</a>
+      <a class="mt-2 inline-flex items-center justify-center min-h-[48px] px-5 rounded-xl bg-indigo text-white font-600" href="#trial">Пробное бесплатно</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======= Герой ======= -->
+<section class="relative overflow-hidden rule-grid">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 lg:pt-20 lg:pb-20 grid lg:grid-cols-[1.15fr_.85fr] gap-10 lg:gap-14 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 text-[13px] font-600 uppercase tracking-widest text-indigo-deep bg-indigo-soft border border-indigo-line rounded-full px-3.5 py-1.5">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.7L13 5.3l-3.1 3 .7 4.2L7 10.5l-3.6 2 .7-4.2-3.1-3 4.2-.6z" fill="#4f46e5"/></svg>
+        Москва · с 2012 года
+      </p>
+      <h1 class="mt-5 font-head font-800 text-[34px] leading-[1.12] sm:text-5xl lg:text-[56px]">
+        Репетиторы, которые
+        <span class="u-line text-indigo">вытягивают оценку<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 50 2 100 6 T 198 4" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg></span>
+        и любят предмет
+      </h1>
+      <p class="mt-6 text-muted text-[17px] leading-relaxed max-w-xl">
+        Индивидуальные занятия по школьной программе, подготовке к ОГЭ и ЕГЭ.
+        Подбираем репетитора под ребёнка за 24 часа, первое
+        <span class="u-line font-600 text-ink">пробное занятие — бесплатно<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 60 9 110 4 T 198 6" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg></span>.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#trial" class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-xl bg-indigo text-white font-head font-700 text-[16px] hover:bg-indigo-deep transition-colors shadow-card">Записаться на пробное</a>
+        <a href="#subjects" class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-xl border-2 border-ink/15 text-ink font-head font-600 hover:border-indigo hover:text-indigo transition-colors">Посмотреть предметы</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+        <div class="border-l-2 border-indigo pl-3">
+          <dt class="text-[13px] text-muted order-last">лет работаем</dt>
+          <dd class="font-head font-800 text-2xl">13</dd>
+        </div>
+        <div class="border-l-2 border-indigo pl-3">
+          <dt class="text-[13px] text-muted order-last">учеников сдали</dt>
+          <dd class="font-head font-800 text-2xl">2 400+</dd>
+        </div>
+        <div class="border-l-2 border-indigo pl-3">
+          <dt class="text-[13px] text-muted order-last">средний балл ЕГЭ</dt>
+          <dd class="font-head font-800 text-2xl">82</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Академическая иллюстрация -->
+    <div class="hidden lg:block" aria-hidden="true">
+      <svg viewBox="0 0 420 420" class="w-full h-auto">
+        <rect x="20" y="20" width="380" height="380" rx="20" fill="#fff" stroke="#e7e5e4"/>
+        <g stroke="#c7d2fe" stroke-width="1"><path d="M40 90h340M40 160h340M40 230h340M40 300h340"/></g>
+        <!-- открытая книга -->
+        <g transform="translate(210 215)">
+          <path d="M-120 20 Q-60 -8 0 14 Q60 -8 120 20 L120 60 Q60 34 0 56 Q-60 34 -120 60 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M0 14 V56" stroke="#4f46e5" stroke-width="3"/>
+          <path d="M-100 28 Q-55 8 -12 24 M12 24 Q55 8 100 28" fill="none" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M-100 42 Q-55 22 -12 38 M12 38 Q55 22 100 42" fill="none" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <!-- циркуль -->
+        <g transform="translate(110 105) rotate(-18)" stroke="#1c1917" stroke-width="3.5" fill="none" stroke-linecap="round">
+          <circle cx="0" cy="-38" r="7" fill="#4f46e5" stroke="none"/>
+          <path d="M-3 -32 L-24 40 M3 -32 L24 40"/>
+          <path d="M-24 40 l-4 10 M24 40 l4 10"/>
+          <path d="M-13 8 h26" stroke="#b45309"/>
+        </g>
+        <!-- формулы -->
+        <g font-family="Golos Text, sans-serif" fill="#57534e">
+          <text x="255" y="90" font-size="20">E = mc²</text>
+          <text x="60" y="330" font-size="20">a² + b² = c²</text>
+          <text x="262" y="330" font-size="18" fill="#4f46e5">∫ f(x)dx</text>
+        </g>
+        <!-- яблоко -->
+        <g transform="translate(320 130)">
+          <path d="M0 6 C-16 -8 -30 6 -26 22 C-22 40 -8 48 0 44 C8 48 22 40 26 22 C30 6 16 -8 0 6Z" fill="#b45309" opacity=".9"/>
+          <path d="M0 4 q2 -12 10 -14" fill="none" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- линейка -->
+        <g transform="translate(60 250) rotate(-8)">
+          <rect x="0" y="0" width="120" height="26" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+          <path d="M15 0v10M30 0v14M45 0v10M60 0v14M75 0v10M90 0v14M105 0v10" stroke="#4f46e5" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ======= Предметы ======= -->
+<section id="subjects" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
+  <div class="max-w-2xl">
+    <p class="text-[13px] font-600 uppercase tracking-widest text-indigo">01 · Расписание и цены</p>
+    <h2 class="mt-3 font-head font-800 text-3xl sm:text-4xl">Предметы и стоимость занятий</h2>
+    <p class="mt-4 text-muted text-[16px] leading-relaxed">Нажмите на карточку предмета — он подставится в форму записи на пробное занятие. Цена указана за индивидуальное занятие длительностью 60 минут.</p>
+  </div>
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjectGrid">
+    <!-- карточки генерируются из разметки ниже -->
+    <button type="button" class="subj-card group text-left bg-white border-2 border-ink/10 rounded-[18px] rounded-tl-[4px] p-5 shadow-card hover:shadow-lift hover:-translate-y-0.5 transition-all" data-subject="Математика" aria-pressed="false">
+      <div class="flex items-start justify-between">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#eef2ff"/><path d="M12 26l6-12h4l-6 12zM22 20h8M26 16v8" stroke="#4f46e5" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <span class="subj-check inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo text-white"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h3 class="mt-4 font-head font-700 text-lg">Математика</h3>
+      <p class="mt-1 text-[14px] text-muted leading-relaxed">От дралей до параметров: разбор тем и олимпиадные задачи.</p>
+      <div class="mt-4 flex items-end justify-between border-t border-dashed border-ink/15 pt-3">
+        <span class="text-[13px] text-muted">от <b class="text-ink font-700">1 600 ₽</b>/занятие</span>
+        <span class="text-[12px] font-600 text-indigo-deep">5–11 класс</span>
+      </div>
+    </button>
+
+    <button type="button" class="subj-card group text-left bg-white border-2 border-ink/10 rounded-[18px] rounded-tl-[4px] p-5 shadow-card hover:shadow-lift hover:-translate-y-0.5 transition-all" data-subject="Русский язык" aria-pressed="false">
+      <div class="flex items-start justify-between">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#eef2ff"/><path d="M12 12h6l2 14 2-14h6M13 20h5M23 20h5" stroke="#4f46e5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="subj-check inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo text-white"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h3 class="mt-4 font-head font-700 text-lg">Русский язык</h3>
+      <p class="mt-1 text-[14px] text-muted leading-relaxed">Сочинение, тестовая часть, устное собеседование без паники.</p>
+      <div class="mt-4 flex items-end justify-between border-t border-dashed border-ink/15 pt-3">
+        <span class="text-[13px] text-muted">от <b class="text-ink font-700">1 500 ₽</b>/занятие</span>
+        <span class="text-[12px] font-600 text-indigo-deep">1–11 класс</span>
+      </div>
+    </button>
+
+    <button type="button" class="subj-card group text-left bg-white border-2 border-ink/10 rounded-[18px] rounded-tl-[4px] p-5 shadow-card hover:shadow-lift hover:-translate-y-0.5 transition-all" data-subject="Английский язык" aria-pressed="false">
+      <div class="flex items-start justify-between">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#eef2ff"/><path d="M11 15h8M15 12v3c0 5-2 8-5 10M20 27c3-2 6-6 7-12M23 15h7" stroke="#4f46e5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="subj-check inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo text-white"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h3 class="mt-4 font-head font-700 text-lg">Английский язык</h3>
+      <p class="mt-1 text-[14px] text-muted leading-relaxed">Разговорная практика, грамматика, подготовка к IELTS и ОГЭ.</p>
+      <div class="mt-4 flex items-end justify-between border-t border-dashed border-ink/15 pt-3">
+        <span class="text-[13px] text-muted">от <b class="text-ink font-700">1 700 ₽</b>/занятие</span>
+        <span class="text-[12px] font-600 text-indigo-deep">2–11 класс</span>
+      </div>
+    </button>
+
+    <button type="button" class="subj-card group text-left bg-white border-2 border-ink/10 rounded-[18px] rounded-tl-[4px] p-5 shadow-card hover:shadow-lift hover:-translate-y-0.5 transition-all" data-subject="Физика" aria-pressed="false">
+      <div class="flex items-start justify-between">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#eef2ff"/><ellipse cx="20" cy="20" rx="11" ry="4.5" fill="none" stroke="#4f46e5" stroke-width="2.2" transform="rotate(-24 20 20)"/><ellipse cx="20" cy="20" rx="11" ry="4.5" fill="none" stroke="#4f46e5" stroke-width="2.2" transform="rotate(24 20 20)"/><circle cx="20" cy="20" r="2.2" fill="#4f46e5"/></svg>
+        <span class="subj-check inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo text-white"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h3 class="mt-4 font-head font-700 text-lg">Физика</h3>
+      <p class="mt-1 text-[14px] text-muted leading-relaxed">Механика, электричество, оптика — задачи, которые видно «руками».</p>
+      <div class="mt-4 flex items-end justify-between border-t border-dashed border-ink/15 pt-3">
+        <span class="text-[13px] text-muted">от <b class="text-ink font-700">1 800 ₽</b>/занятие</span>
+        <span class="text-[12px] font-600 text-indigo-deep">7–11 класс</span>
+      </div>
+    </button>
+
+    <button type="button" class="subj-card group text-left bg-white border-2 border-ink/10 rounded-[18px] rounded-tl-[4px] p-5 shadow-card hover:shadow-lift hover:-translate-y-0.5 transition-all" data-subject="Химия" aria-pressed="false">
+      <div class="flex items-start justify-between">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#eef2ff"/><path d="M17 10v7l-6 10a2.4 2.4 0 002 3.6h14a2.4 2.4 0 002-3.6l-6-10v-7M15 10h10M14 24h12" stroke="#4f46e5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="subj-check inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo text-white"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h3 class="mt-4 font-head font-700 text-lg">Химия</h3>
+      <p class="mt-1 text-[14px] text-muted leading-relaxed">Органика и неорганика с логикой, а не с зубрёжкой формул.</p>
+      <div class="mt-4 flex items-end justify-between border-t border-dashed border-ink/15 pt-3">
+        <span class="text-[13px] text-muted">от <b class="text-ink font-700">1 800 ₽</b>/занятие</span>
+        <span class="text-[12px] font-600 text-indigo-deep">8–11 класс</span>
+      </div>
+    </button>
+
+    <button type="button" class="subj-card group text-left bg-white border-2 border-ink/10 rounded-[18px] rounded-tl-[4px] p-5 shadow-card hover:shadow-lift hover:-translate-y-0.5 transition-all" data-subject="Подготовка к ЕГЭ" aria-pressed="false">
+      <div class="flex items-start justify-between">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#eef2ff"/><path d="M12 26V14l8-4 8 4v12M12 26h16M20 10v16M16 30h8" stroke="#4f46e5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="subj-check inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo text-white"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <h3 class="mt-4 font-head font-700 text-lg">ЕГЭ и ОГЭ</h3>
+      <p class="mt-1 text-[14px] text-muted leading-relaxed">Интенсив по любому предмету: план, пробники, разбор критериев.</p>
+      <div class="mt-4 flex items-end justify-between border-t border-dashed border-ink/15 pt-3">
+        <span class="text-[13px] text-muted">от <b class="text-ink font-700">1 900 ₽</b>/занятие</span>
+        <span class="text-[12px] font-600 text-indigo-deep">9 и 11 класс</span>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- ======= Репетиторы ======= -->
+<section id="tutors" class="bg-white border-y border-ink/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-xl">
+        <p class="text-[13px] font-600 uppercase tracking-widest text-indigo">02 · Команда</p>
+        <h2 class="mt-3 font-head font-800 text-3xl sm:text-4xl">Наши репетиторы</h2>
+        <p class="mt-4 text-muted text-[16px] leading-relaxed">Каждый репетитор проходит двухэтапное собеседование и стажировку. Ниже — четыре специалиста, к которым чаще всего записываются в этом семестре.</p>
+      </div>
+      <a href="#trial" class="inline-flex items-center min-h-[48px] px-5 rounded-xl border-2 border-indigo text-indigo font-head font-600 hover:bg-indigo hover:text-white transition-colors">Подобрать репетитора</a>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <article class="bg-paper border border-ink/10 rounded-[18px] rounded-tr-[40px] p-5 shadow-card">
+        <svg viewBox="0 0 64 64" class="w-16 h-16" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#eef2ff"/><circle cx="32" cy="25" r="10" fill="#4f46e5"/><path d="M12 56c3-12 11-17 20-17s17 5 20 17" fill="#4f46e5" opacity=".85"/></svg>
+        <h3 class="mt-4 font-head font-700 text-lg">Анна Ковалёва</h3>
+        <p class="text-[13px] text-indigo-deep font-600 mt-0.5">Математика · ЕГЭ/ОГЭ</p>
+        <p class="mt-2 text-[14px] text-muted leading-relaxed">МФТИ, 12 лет преподавания. Средний балл её выпускников — 87.</p>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[14px]">
+          <span class="font-700">1 800 ₽/час</span>
+          <button type="button" class="pick-tutor min-h-[44px] px-3.5 rounded-lg text-indigo font-600 hover:bg-indigo-soft" data-tutor="Анна Ковалёва">Записаться</button>
+        </div>
+      </article>
+      <article class="bg-paper border border-ink/10 rounded-[18px] rounded-tr-[40px] p-5 shadow-card">
+        <svg viewBox="0 0 64 64" class="w-16 h-16" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff7ed"/><circle cx="32" cy="25" r="10" fill="#b45309"/><path d="M12 56c3-12 11-17 20-17s17 5 20 17" fill="#b45309" opacity=".8"/></svg>
+        <h3 class="mt-4 font-head font-700 text-lg">Дмитрий Орлов</h3>
+        <p class="text-[13px] text-indigo-deep font-600 mt-0.5">Физика · математика</p>
+        <p class="mt-2 text-[14px] text-muted leading-relaxed">МФТИ, кандидат физ.-мат. наук. Готовит призеров олимпиад.</p>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[14px]">
+          <span class="font-700">2 000 ₽/час</span>
+          <button type="button" class="pick-tutor min-h-[44px] px-3.5 rounded-lg text-indigo font-600 hover:bg-indigo-soft" data-tutor="Дмитрий Орлов">Записаться</button>
+        </div>
+      </article>
+      <article class="bg-paper border border-ink/10 rounded-[18px] rounded-tr-[40px] p-5 shadow-card">
+        <svg viewBox="0 0 64 64" class="w-16 h-16" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#eef2ff"/><circle cx="32" cy="25" r="10" fill="#3730a3"/><path d="M12 56c3-12 11-17 20-17s17 5 20 17" fill="#3730a3" opacity=".85"/></svg>
+        <h3 class="mt-4 font-head font-700 text-lg">Мария Гуськова</h3>
+        <p class="text-[13px] text-indigo-deep font-600 mt-0.5">Русский язык · литература</p>
+        <p class="mt-2 text-[14px] text-muted leading-relaxed">МПГУ, 9 лет опыта. Эксперт ОГЭ, разбирает сочинения по критериям.</p>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[14px]">
+          <span class="font-700">1 600 ₽/час</span>
+          <button type="button" class="pick-tutor min-h-[44px] px-3.5 rounded-lg text-indigo font-600 hover:bg-indigo-soft" data-tutor="Мария Гуськова">Записаться</button>
+        </div>
+      </article>
+      <article class="bg-paper border border-ink/10 rounded-[18px] rounded-tr-[40px] p-5 shadow-card">
+        <svg viewBox="0 0 64 64" class="w-16 h-16" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff7ed"/><circle cx="32" cy="25" r="10" fill="#4f46e5"/><path d="M12 56c3-12 11-17 20-17s17 5 20 17" fill="#4f46e5" opacity=".7"/></svg>
+        <h3 class="mt-4 font-head font-700 text-lg">Игорь Савельев</h3>
+        <p class="text-[13px] text-indigo-deep font-600 mt-0.5">Английский · IELTS</p>
+        <p class="mt-2 text-[14px] text-muted leading-relaxed">МГЛУ, CELTA. Ставит произношение и тянет на 7.0+ IELTS.</p>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[14px]">
+          <span class="font-700">1 900 ₽/час</span>
+          <button type="button" class="pick-tutor min-h-[44px] px-3.5 rounded-lg text-indigo font-600 hover:bg-indigo-soft" data-tutor="Игорь Савельев">Записаться</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= Этапы ======= -->
+<section id="steps" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
+  <p class="text-[13px] font-600 uppercase tracking-widest text-indigo">03 · Как проходит обучение</p>
+  <h2 class="mt-3 font-head font-800 text-3xl sm:text-4xl max-w-2xl">От заявки до первой пятёрки — четыре шага</h2>
+  <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <li class="relative bg-white border border-ink/10 rounded-2xl p-5 shadow-card">
+      <span class="font-head font-800 text-4xl text-indigo-line">1</span>
+      <h3 class="mt-2 font-head font-700">Заявка</h3>
+      <p class="mt-2 text-[14px] text-muted leading-relaxed">Оставляете контакты и предмет — куратор звонит в течение дня.</p>
+    </li>
+    <li class="relative bg-white border border-ink/10 rounded-2xl p-5 shadow-card">
+      <span class="font-head font-800 text-4xl text-indigo-line">2</span>
+      <h3 class="mt-2 font-head font-700">Диагностика</h3>
+      <p class="mt-2 text-[14px] text-muted leading-relaxed">Бесплатное пробное: определяем пробелы и цель по баллам.</p>
+    </li>
+    <li class="relative bg-white border border-ink/10 rounded-2xl p-5 shadow-card">
+      <span class="font-head font-800 text-4xl text-indigo-line">3</span>
+      <h3 class="mt-2 font-head font-700">План</h3>
+      <p class="mt-2 text-[14px] text-muted leading-relaxed">Составляем индивидуальный маршрут и закрепляем за репетитором.</p>
+    </li>
+    <li class="relative bg-white border border-ink/10 rounded-2xl p-5 shadow-card">
+      <span class="font-head font-800 text-4xl text-indigo-line">4</span>
+      <h3 class="mt-2 font-head font-700">Результат</h3>
+      <p class="mt-2 text-[14px] text-muted leading-relaxed">Ежемесячный отчёт родителям: темы, баллы, динамика оценок.</p>
+    </li>
+  </ol>
+  <div class="mt-8 flex flex-wrap gap-2.5" aria-label="Регалии центра">
+    <span class="inline-flex items-center gap-2 bg-indigo-soft text-indigo-deep text-[13px] font-600 px-3.5 py-2 rounded-full border border-indigo-line"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.8 7l1.6 1.6L9.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Лицензия на образовательную деятельность</span>
+    <span class="inline-flex items-center gap-2 bg-indigo-soft text-indigo-deep text-[13px] font-600 px-3.5 py-2 rounded-full border border-indigo-line"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 7l2 2 3.2-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Договор и возврат средств</span>
+    <span class="inline-flex items-center gap-2 bg-indigo-soft text-indigo-deep text-[13px] font-600 px-3.5 py-2 rounded-full border border-indigo-line"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 11V4l5-2.5L12 4v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 11V7.5h3V11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Офисы у м. Кропоткинская и м. Академическая</span>
+  </div>
+</section>
+
+<!-- ======= Форма пробного ======= -->
+<section id="trial" class="bg-indigo-deep">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="text-white">
+      <p class="text-[13px] font-600 uppercase tracking-widest text-indigo-line">04 · Запись</p>
+      <h2 class="mt-3 font-head font-800 text-3xl sm:text-4xl leading-tight">Пробное занятие — бесплатно и без обязательств</h2>
+      <p class="mt-4 text-indigo-soft/90 text-[16px] leading-relaxed">Заполните форму, и куратор перезвонит в течение 30 минут в рабочее время (ежедневно с 9:00 до 21:00). На пробном репетитор проведёт диагностику и покажет план занятий на семестр.</p>
+      <ul class="mt-6 space-y-3 text-[15px] text-indigo-soft">
+        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#c7d2fe" stroke-width="1.6"/><path d="M5.5 9.2l2.3 2.3 4.7-5" fill="none" stroke="#c7d2fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Онлайн или очно в офисе в Москве</li>
+        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#c7d2fe" stroke-width="1.6"/><path d="M5.5 9.2l2.3 2.3 4.7-5" fill="none" stroke="#c7d2fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Первый урок ведёт профильный специалист</li>
+        <li class="flex gap-3"><svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#c7d2fe" stroke-width="1.6"/><path d="M5.5 9.2l2.3 2.3 4.7-5" fill="none" stroke="#c7d2fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>После урока — рекомендация по формату занятий</li>
+      </ul>
+    </div>
+
+    <form id="trialForm" class="bg-white rounded-[22px] rounded-br-[56px] p-6 sm:p-8 shadow-lift" novalidate>
+      <h3 class="font-head font-700 text-xl">Записаться на пробное</h3>
+      <div class="mt-5">
+        <label for="fName" class="block text-[14px] font-600 mb-1.5">Имя ученика или родителя</label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="Например, Ольга" class="w-full min-h-[48px] rounded-xl border-2 border-ink/15 px-4 text-[15px] focus:border-indigo focus:outline-none">
+        <p class="field-err text-[13px] text-red-700 mt-1">Пожалуйста, укажите имя.</p>
+      </div>
+      <div class="mt-4" id="phoneField">
+        <label for="fPhone" class="block text-[14px] font-600 mb-1.5">Телефон для связи</label>
+        <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" class="w-full min-h-[48px] rounded-xl border-2 border-ink/15 px-4 text-[15px] focus:border-indigo focus:outline-none">
+        <p class="field-err text-[13px] text-red-700 mt-1">Введите телефон не короче 10 цифр.</p>
+      </div>
+      <div class="mt-4">
+        <label for="fSubject" class="block text-[14px] font-600 mb-1.5">Предмет</label>
+        <select id="fSubject" name="subject" class="w-full min-h-[48px] rounded-xl border-2 border-ink/15 px-3.5 text-[15px] bg-white focus:border-indigo focus:outline-none">
+          <option>Математика</option>
+          <option>Русский язык</option>
+          <option>Английский язык</option>
+          <option>Физика</option>
+          <option>Химия</option>
+          <option>Подготовка к ЕГЭ</option>
+          <option>Другой предмет</option>
+        </select>
+      </div>
+      <fieldset class="mt-5">
+        <legend class="text-[14px] font-600 mb-2">Уровень ученика</legend>
+        <div class="flex flex-wrap gap-2" id="levelGroup">
+          <label class="lvl cursor-pointer"><input type="radio" name="level" value="Начальная школа" class="sr-only" checked><span class="inline-flex items-center min-h-[44px] px-4 rounded-full border-2 border-ink/15 text-[14px] font-600 hover:border-indigo transition-colors">Начальная школа</span></label>
+          <label class="lvl cursor-pointer"><input type="radio" name="level" value="5–7 класс" class="sr-only"><span class="inline-flex items-center min-h-[44px] px-4 rounded-full border-2 border-ink/15 text-[14px] font-600 hover:border-indigo transition-colors">5–7 класс</span></label>
+          <label class="lvl cursor-pointer"><input type="radio" name="level" value="8–9 класс (ОГЭ)" class="sr-only"><span class="inline-flex items-center min-h-[44px] px-4 rounded-full border-2 border-ink/15 text-[14px] font-600 hover:border-indigo transition-colors">8–9 класс · ОГЭ</span></label>
+          <label class="lvl cursor-pointer"><input type="radio" name="level" value="10–11 класс (ЕГЭ)" class="sr-only"><span class="inline-flex items-center min-h-[44px] px-4 rounded-full border-2 border-ink/15 text-[14px] font-600 hover:border-indigo transition-colors">10–11 класс · ЕГЭ</span></label>
+          <label class="lvl cursor-pointer"><input type="radio" name="level" value="Взрослый" class="sr-only"><span class="inline-flex items-center min-h-[44px] px-4 rounded-full border-2 border-ink/15 text-[14px] font-600 hover:border-indigo transition-colors">Взрослый</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="mt-6 w-full min-h-[52px] rounded-xl bg-indigo text-white font-head font-700 text-[16px] hover:bg-indigo-deep transition-colors shadow-card">Записаться бесплатно</button>
+      <p class="mt-3 text-[12px] text-muted leading-relaxed">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Это демонстрационная форма — данные никуда не отправляются.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
+  <p class="text-[13px] font-600 uppercase tracking-widest text-indigo">05 · Частые вопросы</p>
+  <h2 class="mt-3 font-head font-800 text-3xl sm:text-4xl">Спрашивают родители</h2>
+  <div class="mt-8 space-y-3" id="faqList">
+    <div class="acc bg-white border border-ink/10 rounded-2xl shadow-card">
+      <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 text-left px-5 py-4 min-h-[56px]" aria-expanded="false" aria-controls="faq1">
+        <span class="font-head font-600 text-[16px]">Чем онлайн-занятия отличаются от офлайн?</span>
+        <svg class="acc-icon shrink-0 text-indigo" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="faq1"><div><p class="px-5 pb-5 text-[15px] text-muted leading-relaxed">По методике — ничем: те же репетиторы, те же материалы и интерактивная доска. Онлайн экономит 40–60 минут в день на дороге и подходит школьникам из любой точки Москвы и области.</p></div></div>
+    </div>
+    <div class="acc bg-white border border-ink/10 rounded-2xl shadow-card">
+      <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 text-left px-5 py-4 min-h-[56px]" aria-expanded="false" aria-controls="faq2">
+        <span class="font-head font-600 text-[16px]">Как быстро можно начать заниматься?</span>
+        <svg class="acc-icon shrink-0 text-indigo" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="faq2"><div><p class="px-5 pb-5 text-[15px] text-muted leading-relaxed">Обычно первое занятие проходит в течение 2–3 дней после заявки. В преддверии ЕГЭ и ОГЭ расписание заполняется быстро — в этом случае предложим ближайшее окно или замену репетитора из смежной специализации.</p></div></div>
+    </div>
+    <div class="acc bg-white border border-ink/10 rounded-2xl shadow-card">
+      <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 text-left px-5 py-4 min-h-[56px]" aria-expanded="false" aria-controls="faq3">
+        <span class="font-head font-600 text-[16px]">Что если репетитор не подойдёт?</span>
+        <svg class="acc-icon shrink-0 text-indigo" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="faq3"><div><p class="px-5 pb-5 text-[15px] text-muted leading-relaxed">После пробного занятия мы спрашиваем обратную связь. Если формат не подошёл — бесплатно подберём другого специалиста. Неоплаченные занятия при смене репетитора не сгорают.</p></div></div>
+    </div>
+    <div class="acc bg-white border border-ink/10 rounded-2xl shadow-card">
+      <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 text-left px-5 py-4 min-h-[56px]" aria-expanded="false" aria-controls="faq4">
+        <span class="font-head font-600 text-[16px]">Можно ли заниматься группой из двух учеников?</span>
+        <svg class="acc-icon shrink-0 text-indigo" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="faq4"><div><p class="px-5 pb-5 text-[15px] text-muted leading-relaxed">Да, мини-группы до трёх человек стоят дешевле индивидуального формата: от 1 100 ₽ с ученика за занятие. Обычно так занимаются siblings и классmates, которым близок один темп подготовки.</p></div></div>
+    </div>
+    <div class="acc bg-white border border-ink/10 rounded-2xl shadow-card">
+      <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 text-left px-5 py-4 min-h-[56px]" aria-expanded="false" aria-controls="faq5">
+        <span class="font-head font-600 text-[16px]">Как оплачиваются занятия и есть ли документы?</span>
+        <svg class="acc-icon shrink-0 text-indigo" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="acc-body" id="faq5"><div><p class="px-5 pb-5 text-[15px] text-muted leading-relaxed">Оплата помесечно, по договору с лицензией. Мы выдаём чеки и подробный отчёт прогресса раз в месяц; при отказе от курса неиспользованные занятия возвращаются полностью.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA-баннер ======= -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 lg:pb-20">
+  <div class="relative overflow-hidden bg-indigo text-white rounded-[26px] p-7 sm:p-10 lg:p-12">
+    <svg class="absolute -right-10 -top-10 w-56 h-56 opacity-15" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 70 Q50 50 80 70 L80 85 Q50 65 20 85 Z" fill="#fff"/><path d="M20 30 Q50 10 80 30 L80 45 Q50 25 20 45 Z" fill="#fff" opacity=".6"/></svg>
+    <div class="relative max-w-2xl">
+      <h2 class="font-head font-800 text-2xl sm:text-3xl leading-tight">Семестр только начинается — начните с бесплатного пробного</h2>
+      <p class="mt-3 text-indigo-soft/90 text-[15px] leading-relaxed">Мест на удобное время в будни вечером остаётся немного. Оставьте заявку — подберём репетитора и расписание под ваш график.</p>
+      <a href="#trial" class="mt-6 inline-flex items-center justify-center min-h-[52px] px-7 rounded-xl bg-white text-indigo-deep font-head font-700 hover:bg-indigo-soft transition-colors">Записаться на пробное</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======= Футер ======= -->
+<footer class="border-t border-ink/10 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8 text-[14px]">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4f46e5"/><path d="M8 10h7v12H8zM17 10h7v12h-7z" fill="#fafaf9" opacity=".92"/><path d="M16 10v12" stroke="#4f46e5" stroke-width="1.6"/></svg>
+        <span class="font-head font-700">Центр репетиторов «Эксперт»</span>
+      </div>
+      <p class="mt-3 text-muted leading-relaxed">Индивидуальные занятия в Москве и онлайн. Лицензия № Л035-01298-77/00615432 (демо).</p>
+    </div>
+    <div>
+      <p class="font-600 mb-2.5">Разделы</p>
+      <ul class="space-y-1.5 text-muted">
+        <li><a class="hover:text-indigo inline-flex min-h-[28px] items-center" href="#subjects">Предметы и цены</a></li>
+        <li><a class="hover:text-indigo inline-flex min-h-[28px] items-center" href="#tutors">Репетиторы</a></li>
+        <li><a class="hover:text-indigo inline-flex min-h-[28px] items-center" href="#faq">Частые вопросы</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-600 mb-2.5">Контакты</p>
+      <ul class="space-y-1.5 text-muted">
+        <li>м. Кропоткинская, ул. Солянка, 9</li>
+        <li><a class="hover:text-indigo" href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+        <li>Ежедневно 9:00–21:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ink/10">
+    <p class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-[12px] text-muted">Демонстрационный сайт-пример. Все данные вымышленные. © 2026</p>
+  </div>
+</footer>
+
+<!-- ======= Тост ======= -->
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-[60] w-[calc(100%-2rem)] max-w-md bg-ink text-white text-[14px] leading-snug rounded-xl px-5 py-4 shadow-lift flex items-start gap-3">
+  <svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#a5b4fc" stroke-width="1.6"/><path d="M5.5 9.2l2.3 2.3 4.7-5" fill="none" stroke="#a5b4fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span id="toastText">Демонстрационный режим: реальная заявка уйдёт владельцу студии</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ----- Бургер-меню ----- */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var burgerIcon = document.getElementById('burgerIcon');
+
+  function closeMenu() {
+    mobileMenu.classList.add('hidden');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+    burgerBtn.setAttribute('aria-label', 'Открыть меню');
+    burgerIcon.setAttribute('d', 'M3 6h16M3 11h16M3 16h16');
+  }
+  burgerBtn.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('hidden') === false;
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burgerIcon.setAttribute('d', open ? 'M5 5l12 12M17 5L5 17' : 'M3 6h16M3 11h16M3 16h16');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
+
+  /* ----- Тост ----- */
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 4200);
+  }
+
+  /* ----- Карточки предметов: выбор предмета ----- */
+  var subjectCards = Array.prototype.slice.call(document.querySelectorAll('.subj-card'));
+  var fSubject = document.getElementById('fSubject');
+  subjectCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      subjectCards.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      card.setAttribute('aria-pressed', 'true');
+      var subject = card.getAttribute('data-subject');
+      for (var i = 0; i < fSubject.options.length; i++) {
+        if (fSubject.options[i].text === subject) { fSubject.selectedIndex = i; break; }
+      }
+      showToast('Предмет «' + subject + '» выбран — осталось указать телефон');
+      document.getElementById('trial').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ----- Кнопки «Записаться» у репетиторов ----- */
+  document.querySelectorAll('.pick-tutor').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('trial').scrollIntoView({ behavior: 'smooth' });
+      showToast('Заявка на занятие с репетитором ' + btn.getAttribute('data-tutor'));
+    });
+  });
+
+  /* ----- FAQ-аккордеон ----- */
+  document.querySelectorAll('.acc-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var acc = btn.closest('.acc');
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.acc-btn').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        b.closest('.acc').classList.remove('acc-open');
+      });
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        acc.classList.add('acc-open');
+      }
+    });
+  });
+
+  /* ----- Форма пробного занятия ----- */
+  var form = document.getElementById('trialForm');
+  var nameInput = document.getElementById('fName');
+  var phoneInput = document.getElementById('fPhone');
+  var phoneField = document.getElementById('phoneField');
+  var nameField = nameInput.closest('div');
+
+  function digitsCount(v) { return (v.match(/\d/g) || []).length; }
+  function phoneValid() { return digitsCount(phoneInput.value) >= 10; }
+  function nameValid() { return nameInput.value.trim().length >= 2; }
+
+  phoneInput.addEventListener('input', function () {
+    if (phoneValid()) phoneField.classList.remove('field-error');
+  });
+  nameInput.addEventListener('input', function () {
+    if (nameValid()) nameField.classList.remove('field-error');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    if (!nameValid()) { nameField.classList.add('field-error'); ok = false; }
+    if (!phoneValid()) { phoneField.classList.add('field-error'); ok = false; }
+    if (!ok) {
+      var firstErr = form.querySelector('.field-error input');
+      if (firstErr) firstErr.focus();
+      return;
+    }
+    showToast('Демонстрационный режим: реальная заявка уйдёт владельцу студии');
+    form.reset();
+    var checked = form.querySelector('input[name="level"][value="Начальная школа"]');
+    if (checked) checked.checked = true;
+    nameField.classList.remove('field-error');
+    phoneField.classList.remove('field-error');
+  });
+})();
+</script>
+</body>
+</html>

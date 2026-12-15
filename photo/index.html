@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фотостудия «Кадр» в Москве — аренда зала и съёмка под ключ от 3 500 ₽</title>
+<meta name="description" content="Фотостудия «Кадр» в центре Москвы: 4 зала, свет под ключ, съёмки портрет, love story и предметки. Бронируйте дату и время онлайн — свободные слоты каждый день.">
+<meta property="og:title" content="Фотостудия «Кадр» — Москва, съёмка под ключ">
+<meta property="og:description" content="4 зала, студийный свет, фотографы от 3 500 ₽. Онлайн-бронирование даты и времени.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230a0a0a'/><circle cx='32' cy='32' r='17' fill='none' stroke='%23f59e0b' stroke-width='5'/><circle cx='32' cy='32' r='5' fill='%23f59e0b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#0a0a0a',
+        coal: '#141414',
+        smoke: '#1e1e1e',
+        ash: '#2a2a2a',
+        bone: '#f4f2ee',
+        fog: '#a3a09a',
+        amber: '#f59e0b',
+        amberdark: '#b45309'
+      },
+      fontFamily: {
+        head: ['Spectral', 'Georgia', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif']
+      },
+      maxWidth: { page: '1200px' }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .font-head { font-family: 'Spectral', Georgia, serif; }
+  .acc-panel { overflow: hidden; max-height: 0; transition: max-height .35s ease; }
+  .acc-panel.open { max-height: 600px; }
+  .toast-in { transform: translateY(0); opacity: 1; }
+  #toast { transition: transform .3s ease, opacity .3s ease; transform: translateY(120%); opacity: 0; }
+  .photo-card:hover .photo-frame { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+  .photo-frame { transition: transform .3s ease, box-shadow .3s ease; }
+  .filmstrip { background-image: repeating-linear-gradient(90deg, #2a2a2a 0 10px, transparent 10px 26px); height: 8px; }
+</style>
+</head>
+<body class="bg-ink text-bone antialiased">
+
+<!-- ХЕДЕР -->
+<header class="sticky top-0 z-50 bg-ink/95 backdrop-blur border-b border-ash">
+  <div class="max-w-page mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="#f59e0b" stroke-width="5"/><circle cx="32" cy="32" r="8" fill="#f59e0b"/><path d="M32 8v14M32 42v14M8 32h14M42 32h14" stroke="#f59e0b" stroke-width="4"/></svg>
+      <span class="font-head text-xl tracking-wide">Фотостудия <span class="text-amber">«Кадр»</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm text-fog" aria-label="Основная навигация">
+      <a href="#services" class="hover:text-bone transition-colors">Услуги</a>
+      <a href="#portfolio" class="hover:text-bone transition-colors">Портфолио</a>
+      <a href="#pricing" class="hover:text-bone transition-colors">Цены</a>
+      <a href="#faq" class="hover:text-bone transition-colors">Вопросы</a>
+      <a href="tel:+7495000000" class="hover:text-bone transition-colors py-2 font-semibold text-bone">+7 (495) 000-00-00</a>
+      <a href="#booking" class="bg-amber text-ink font-semibold px-5 py-2.5 min-h-[44px] inline-flex items-center hover:bg-bone transition-colors">Забронировать</a>
+    </nav>
+    <button id="menu-btn" class="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+      <svg id="menu-icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f4f2ee" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg id="menu-icon-close" class="hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f4f2ee" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-menu" class="hidden md:hidden border-t border-ash bg-coal" aria-label="Мобильная навигация">
+    <div class="px-5 py-4 flex flex-col gap-1 text-fog">
+      <a href="#services" class="mobile-link py-3 border-b border-ash/60 hover:text-amber">Услуги</a>
+      <a href="#portfolio" class="mobile-link py-3 border-b border-ash/60 hover:text-amber">Портфолио</a>
+      <a href="#pricing" class="mobile-link py-3 border-b border-ash/60 hover:text-amber">Цены</a>
+      <a href="#faq" class="mobile-link py-3 border-b border-ash/60 hover:text-amber">Вопросы</a>
+      <a href="tel:+7495000000" class="mobile-link py-3 border-b border-ash/60 font-semibold text-bone">+7 (495) 000-00-00</a>
+      <a href="#booking" class="mobile-link py-3 text-amber font-semibold">Забронировать съёмку</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="relative overflow-hidden border-b border-ash">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-28 grid md:grid-cols-[1.15fr_.85fr] gap-10 items-center">
+    <div>
+      <p class="text-amber text-xs font-semibold tracking-[.25em] uppercase mb-5">Москва · Пятницкая, 32 · с 2016 года</p>
+      <h1 class="font-head text-4xl md:text-6xl leading-tight font-semibold">
+        Свет, в котором<br>вы <span class="text-amber">получаетесь</span><br>лучше
+      </h1>
+      <p class="mt-6 text-fog text-base md:text-lg max-w-xl leading-relaxed">
+        Студия «Кадр» — четыре зала, профессиональный свет и фотографы, которые умеют раскрепостить.
+        Ретушь в подарок к каждому пакету, готовность — от 2 дней.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#booking" class="bg-amber text-ink font-semibold px-7 py-3.5 min-h-[48px] inline-flex items-center hover:bg-bone transition-colors">Выбрать дату и время</a>
+        <a href="#portfolio" class="border border-fog/50 px-7 py-3.5 min-h-[48px] inline-flex items-center hover:border-amber hover:text-amber transition-colors">Смотреть работы</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md text-center md:text-left">
+        <div><dt class="sr-only">Съёмок в год</dt><dd class="font-head text-2xl md:text-3xl text-amber">2 400+</dd><dd class="text-xs text-fog mt-1">съёмок в год</dd></div>
+        <div><dt class="sr-only">Залов</dt><dd class="font-head text-2xl md:text-3xl text-amber">4</dd><dd class="text-xs text-fog mt-1">разных зала</dd></div>
+        <div><dt class="sr-only">Рейтинг</dt><dd class="font-head text-2xl md:text-3xl text-amber">4,9</dd><dd class="text-xs text-fog mt-1">рейтинг на Яндекс</dd></div>
+      </dl>
+    </div>
+    <svg viewBox="0 0 400 480" class="w-full max-w-sm mx-auto hidden sm:block" role="img" aria-label="Иллюстрация: студийный свет и фотоаппарат">
+      <rect width="400" height="480" fill="#141414"/>
+      <rect x="0" y="0" width="400" height="480" fill="url(#heroGlow)"/>
+      <defs>
+        <radialGradient id="heroGlow" cx="72%" cy="24%" r="60%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity=".28"/>
+          <stop offset="55%" stop-color="#f59e0b" stop-opacity=".06"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="288" cy="112" r="46" fill="none" stroke="#f59e0b" stroke-width="3"/>
+      <path d="M288 66v-30M288 188v-30M232 112h-30M374 112h-30M248 72l-20-20M328 152l20 20M248 152l-20 20M328 72l20-20" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      <rect x="60" y="250" width="180" height="120" rx="10" fill="#0a0a0a" stroke="#3a3a3a" stroke-width="2"/>
+      <circle cx="150" cy="310" r="38" fill="#141414" stroke="#555" stroke-width="3"/>
+      <circle cx="150" cy="310" r="20" fill="#0a0a0a" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="163" cy="299" r="5" fill="#f59e0b" opacity=".8"/>
+      <rect x="205" y="238" width="26" height="12" rx="2" fill="#2a2a2a"/>
+      <rect x="70" y="392" width="230" height="6" fill="#2a2a2a"/>
+      <path d="M40 440h320" stroke="#2a2a2a" stroke-width="2"/>
+      <rect x="250" y="330" width="10" height="60" fill="#2a2a2a"/>
+      <circle cx="255" cy="322" r="16" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services" class="border-b border-ash">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-24">
+    <p class="text-amber text-xs font-semibold tracking-[.25em] uppercase mb-3">Что снимаем</p>
+    <h2 class="font-head text-3xl md:text-5xl font-semibold mb-12">Услуги студии</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-ash">
+      <article class="bg-ink p-7 group hover:bg-coal transition-colors">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="14" r="8" stroke="#f59e0b" stroke-width="2.5"/><path d="M6 36c2-8 7.5-12 14-12s12 4 14 12" stroke="#f59e0b" stroke-width="2.5"/></svg>
+        <h3 class="font-head text-xl mt-5 mb-2">Портрет и бизнес-фото</h3>
+        <p class="text-fog text-sm leading-relaxed">Индивидуальные и командные портреты для сайта, соцсетей и прессы. От 45 минут.</p>
+      </article>
+      <article class="bg-ink p-7 group hover:bg-coal transition-colors">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 34S6 25 6 15a7.5 7.5 0 0 1 14-3.6A7.5 7.5 0 0 1 34 15c0 10-14 19-14 19z" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <h3 class="font-head text-xl mt-5 mb-2">Love story и пары</h3>
+        <p class="text-fog text-sm leading-relaxed">Прогулки по центру и тёплые залы студии. Ловим живые эмоции без постановочности.</p>
+      </article>
+      <article class="bg-ink p-7 group hover:bg-coal transition-colors">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M16 4h8v6l6 22a3 3 0 0 1-3 4H13a3 3 0 0 1-3-4l6-22V4z" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 26h16" stroke="#f59e0b" stroke-width="2.5"/></svg>
+        <h3 class="font-head text-xl mt-5 mb-2">Предметная съёмка</h3>
+        <p class="text-fog text-sm leading-relaxed">Маркетплейсы, каталоги, карточки товаров. White-cyclorama и стилизованные фоны.</p>
+      </article>
+      <article class="bg-ink p-7 group hover:bg-coal transition-colors">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="10" width="32" height="22" rx="3" stroke="#f59e0b" stroke-width="2.5"/><path d="M4 18h32M12 10V6h16v4" stroke="#f59e0b" stroke-width="2.5"/></svg>
+        <h3 class="font-head text-xl mt-5 mb-2">Аренда зала</h3>
+        <p class="text-fog text-sm leading-relaxed">Почасовая аренда с оборудованием: импульсный свет, модификаторы, фонотека.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ПОРТФОЛИО -->
+<section id="portfolio" class="border-b border-ash bg-coal/40">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-24">
+    <p class="text-amber text-xs font-semibold tracking-[.25em] uppercase mb-3">Из архива студии</p>
+    <h2 class="font-head text-3xl md:text-5xl font-semibold mb-12">Портфолио</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+      <figure class="photo-card">
+        <div class="photo-frame border border-ash bg-ink overflow-hidden">
+          <svg viewBox="0 0 400 500" class="w-full block" role="img" aria-label="Кадр: деловой портрет в боковом свете">
+            <rect width="400" height="500" fill="#161616"/>
+            <rect x="0" y="0" width="150" height="500" fill="#0d0d0d"/>
+            <circle cx="200" cy="170" r="62" fill="#d8d4cc"/>
+            <path d="M200 232c-70 0-110 48-118 120h236c-8-72-48-120-118-120z" fill="#d8d4cc"/>
+            <rect x="238" y="130" width="10" height="230" fill="#f59e0b" opacity=".85"/>
+            <path d="M238 100l14 22-14 8z" fill="#f59e0b" opacity=".85"/>
+          </svg>
+        </div>
+        <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+          <span class="font-head text-lg">Деловой портрет</span>
+          <span class="text-fog text-xs">зал «Куба» · 2025</span>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <div class="photo-frame border border-ash bg-ink overflow-hidden">
+          <svg viewBox="0 0 400 500" class="w-full block" role="img" aria-label="Кадр: love story на фоне окна">
+            <rect width="400" height="500" fill="#101010"/>
+            <rect x="60" y="50" width="280" height="330" fill="#1c1c1c" stroke="#333" stroke-width="3"/>
+            <path d="M200 50v330M60 215h280" stroke="#333" stroke-width="3"/>
+            <rect x="60" y="50" width="280" height="330" fill="url(#winGlow)"/>
+            <defs><radialGradient id="winGlow" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#f59e0b" stop-opacity=".18"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="165" cy="300" r="34" fill="#c9c5bd"/>
+            <circle cx="245" cy="315" r="30" fill="#c9c5bd"/>
+            <path d="M165 334c-40 0-62 30-66 70h132c-4-40-26-70-66-70z" fill="#c9c5bd" opacity=".9"/>
+            <path d="M245 345c-32 0-52 26-56 59h112c-4-33-24-59-56-59z" fill="#b8b4ac" opacity=".9"/>
+            <circle cx="205" cy="368" r="7" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+          <span class="font-head text-lg">Love story у окна</span>
+          <span class="text-fog text-xs">зал «Скандинавия» · 2025</span>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <div class="photo-frame border border-ash bg-ink overflow-hidden">
+          <svg viewBox="0 0 400 500" class="w-full block" role="img" aria-label="Кадр: предметная съёмка флакона">
+            <rect width="400" height="500" fill="#e8e5df"/>
+            <rect x="0" y="330" width="400" height="170" fill="#cfcac1"/>
+            <rect x="160" y="180" width="80" height="160" rx="8" fill="#1a1a1a"/>
+            <rect x="182" y="140" width="36" height="44" fill="#1a1a1a"/>
+            <rect x="176" y="128" width="48" height="16" rx="3" fill="#f59e0b"/>
+            <rect x="170" y="220" width="60" height="80" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <ellipse cx="200" cy="352" rx="95" ry="14" fill="#8f8b83" opacity=".5"/>
+          </svg>
+        </div>
+        <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+          <span class="font-head text-lg">Каталог косметики</span>
+          <span class="text-fog text-xs">циклорама · 2024</span>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <div class="photo-frame border border-ash bg-ink overflow-hidden">
+          <svg viewBox="0 0 400 500" class="w-full block" role="img" aria-label="Кадр: newborn-съёмка, мягкие формы">
+            <rect width="400" height="500" fill="#191919"/>
+            <ellipse cx="200" cy="330" rx="150" ry="90" fill="#242424"/>
+            <path d="M80 330c0-60 55-95 120-95s120 35 120 95" fill="none" stroke="#4a4a4a" stroke-width="3"/>
+            <circle cx="200" cy="290" r="44" fill="#dedad2"/>
+            <path d="M182 286c4 5 12 5 16 0M210 286c4 5 12 5 16 0" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M193 308c5 4 10 4 14 0" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M120 380c30 22 130 22 160 0" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+          <span class="font-head text-lg">Newborn «Соня»</span>
+          <span class="text-fog text-xs">зал «Тёплый» · 2025</span>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <div class="photo-frame border border-ash bg-ink overflow-hidden">
+          <svg viewBox="0 0 400 500" class="w-full block" role="img" aria-label="Кадр: семейная съёмка, три силуэта">
+            <rect width="400" height="500" fill="#121212"/>
+            <circle cx="200" cy="120" r="70" fill="#f59e0b" opacity=".16"/>
+            <circle cx="130" cy="210" r="34" fill="#b5b1a9"/>
+            <circle cx="205" cy="185" r="40" fill="#c9c5bd"/>
+            <circle cx="285" cy="215" r="30" fill="#b5b1a9"/>
+            <path d="M130 244c-38 0-58 32-62 76h124c-4-44-24-76-62-76z" fill="#b5b1a9"/>
+            <path d="M205 225c-46 0-70 40-74 95h148c-4-55-28-95-74-95z" fill="#c9c5bd"/>
+            <path d="M285 245c-34 0-52 30-56 72h112c-4-42-22-72-56-72z" fill="#a29e96"/>
+            <rect x="0" y="340" width="400" height="160" fill="#0c0c0c"/>
+          </svg>
+        </div>
+        <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+          <span class="font-head text-lg">Семейный выходной</span>
+          <span class="text-fog text-xs">зал «Куба» · 2024</span>
+        </figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <div class="photo-frame border border-ash bg-ink overflow-hidden">
+          <svg viewBox="0 0 400 500" class="w-full block" role="img" aria-label="Кадр: редакторский портрет, геометрия света">
+            <rect width="400" height="500" fill="#0f0f0f"/>
+            <rect x="70" y="70" width="260" height="360" fill="none" stroke="#2e2e2e" stroke-width="2"/>
+            <circle cx="200" cy="200" r="58" fill="#e3dfD7"/>
+            <rect x="200" y="142" width="58" height="116" fill="#0f0f0f"/>
+            <path d="M142 200h-52M310 200h-52" stroke="#f59e0b" stroke-width="3"/>
+            <path d="M150 300l50 60 50-60" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="120" y="392" width="160" height="4" fill="#2e2e2e"/>
+          </svg>
+        </div>
+        <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+          <span class="font-head text-lg">Редакционный кадр</span>
+          <span class="text-fog text-xs">студия «Кадр» · 2025</span>
+        </figcaption>
+      </figure>
+
+    </div>
+    <p class="mt-10 text-fog text-sm">Кадры в галерее — стилизованные превью. На реальной съёмке работает ваш фотограф: покажем полный портфолио-архив при бронировании.</p>
+  </div>
+</section>
+
+<!-- ТАРИФЫ-АККОРДЕОН -->
+<section id="pricing" class="border-b border-ash">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-24">
+    <p class="text-amber text-xs font-semibold tracking-[.25em] uppercase mb-3">Пакеты и цены</p>
+    <h2 class="font-head text-3xl md:text-5xl font-semibold mb-4">Тарифы съёмки</h2>
+    <p class="text-fog max-w-xl mb-10">Нажмите на пакет, чтобы раскрыть состав. Все цены — за съёмку с фотографом, ретушь включена.</p>
+    <div class="max-w-3xl border border-ash divide-y divide-ash" id="pricing-accordion">
+
+      <div class="bg-ink">
+        <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="price-1">
+          <span><span class="font-head text-lg md:text-xl block">Экспресс</span><span class="text-fog text-sm">быстрый портрет на пробы и соцсети</span></span>
+          <span class="flex items-center gap-4 shrink-0">
+            <span class="text-amber font-semibold">3 500 ₽</span>
+            <svg class="acc-icon transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div id="price-1" class="acc-panel" role="region">
+          <div class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">
+            <ul class="space-y-2">
+              <li>— 40 минут в зале на выбор, 1 образ;</li>
+              <li>— 7 обработанных кадров, все исходники;</li>
+              <li>— готовность — 2 дня.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-ink">
+        <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="price-2">
+          <span><span class="font-head text-lg md:text-xl block">Классический</span><span class="text-fog text-sm">самый частый выбор для портрета и пар</span></span>
+          <span class="flex items-center gap-4 shrink-0">
+            <span class="text-amber font-semibold">7 900 ₽</span>
+            <svg class="acc-icon transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div id="price-2" class="acc-panel" role="region">
+          <div class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">
+            <ul class="space-y-2">
+              <li>— час съёмки, 2–3 образа, стилист-помощник в пакете;</li>
+              <li>— 20 кадров в ретуши + все исходники;</li>
+              <li>— подбор локации и референсов заранее;</li>
+              <li>— готовность — 3 дня.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-ink">
+        <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="price-3">
+          <span><span class="font-head text-lg md:text-xl block">История</span><span class="text-fog text-sm">love story, семейные и newborn-сценарии</span></span>
+          <span class="flex items-center gap-4 shrink-0">
+            <span class="text-amber font-semibold">12 500 ₽</span>
+            <svg class="acc-icon transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div id="price-3" class="acc-panel" role="region">
+          <div class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">
+            <ul class="space-y-2">
+              <li>— 1,5 часа, два зала или локация в центре Москвы;</li>
+              <li>— 35 кадров в ретуши, авторская верстка галереи;</li>
+              <li>— печать 10 постеров 30×40 в подарок;</li>
+              <li>— готовность — 5 дней.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-ink">
+        <button type="button" class="acc-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="price-4">
+          <span><span class="font-head text-lg md:text-xl block">Бренд и товар</span><span class="text-fog text-sm">предметка, имидж команды, контент на месяц</span></span>
+          <span class="flex items-center gap-4 shrink-0">
+            <span class="text-amber font-semibold">от 18 000 ₽</span>
+            <svg class="acc-icon transition-transform duration-300" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <div id="price-4" class="acc-panel" role="region">
+          <div class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">
+            <ul class="space-y-2">
+              <li>— съёмочный день (до 8 часов), режиссура кадра;</li>
+              <li>— арт-директор и стилист в команде;</li>
+              <li>— до 60 обработанных кадров под маркетплейсы и соцсети;</li>
+              <li>— договор, закрывающие документы, NDA по запросу.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- БРОНИРОВАНИЕ -->
+<section id="booking" class="border-b border-ash bg-coal/40">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-24 grid lg:grid-cols-[.9fr_1.1fr] gap-12">
+    <div>
+      <p class="text-amber text-xs font-semibold tracking-[.25em] uppercase mb-3">Онлайн-бронь</p>
+      <h2 class="font-head text-3xl md:text-5xl font-semibold mb-6">Займите слот в календаре студии</h2>
+      <p class="text-fog leading-relaxed mb-6">Выберите дату и удобное время — администратор подтвердит бронь в течение часа в рабочее время (ежедневно с 9:00 до 22:00).</p>
+      <ul class="space-y-3 text-sm text-fog">
+        <li class="flex gap-3"><svg width="18" height="18" viewBox="0 0 18 18" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M3 9l4 4 8-9" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Перенос брони бесплатно за 24 часа</li>
+        <li class="flex gap-3"><svg width="18" height="18" viewBox="0 0 18 18" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M3 9l4 4 8-9" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Предоплата 30%, остальное — на съёмке</li>
+        <li class="flex gap-3"><svg width="18" height="18" viewBox="0 0 18 18" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M3 9l4 4 8-9" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Парковка для клиентов — во дворе studios-квартала</li>
+      </ul>
+    </div>
+    <form id="booking-form" class="bg-ink border border-ash p-6 md:p-8" novalidate>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="sm:col-span-2">
+          <label for="bk-name" class="block text-sm font-medium mb-2">Как вас зовут</label>
+          <input id="bk-name" name="name" type="text" required class="w-full bg-coal border border-ash px-4 py-3 min-h-[48px] text-bone placeholder-fog focus:outline-none focus:border-amber transition-colors" placeholder="Анна">
+          <p class="err-msg hidden text-amber text-xs mt-1.5" data-err-for="bk-name">Укажите, как к вам обращаться.</p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="bk-phone" class="block text-sm font-medium mb-2">Телефон</label>
+          <input id="bk-phone" name="phone" type="tel" inputmode="tel" required class="w-full bg-coal border border-ash px-4 py-3 min-h-[48px] text-bone placeholder-fog focus:outline-none focus:border-amber transition-colors" placeholder="+7 (___) ___-__-__">
+          <p id="bk-phone-err" data-err-for="bk-phone" class="hidden text-amber text-xs mt-1.5">Введите телефон минимум из 10 цифр.</p>
+        </div>
+        <div>
+          <label for="bk-date" class="block text-sm font-medium mb-2">Дата</label>
+          <input id="bk-date" name="date" type="date" required class="w-full bg-coal border border-ash px-4 py-3 min-h-[48px] text-bone focus:outline-none focus:border-amber transition-colors [color-scheme:dark]">
+          <p class="err-msg hidden text-amber text-xs mt-1.5" data-err-for="bk-date">Выберите дату съёмки.</p>
+        </div>
+        <div>
+          <label for="bk-time" class="block text-sm font-medium mb-2">Время</label>
+          <select id="bk-time" name="time" required class="w-full bg-coal border border-ash px-4 py-3 min-h-[48px] text-bone focus:outline-none focus:border-amber transition-colors">
+            <option value="">Выберите слот</option>
+            <option>10:00</option><option>12:00</option><option>14:00</option>
+            <option>16:00</option><option>18:00</option><option>20:00</option>
+          </select>
+          <p class="err-msg hidden text-amber text-xs mt-1.5" data-err-for="bk-time">Выберите удобное время.</p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="bk-service" class="block text-sm font-medium mb-2">Пакет</label>
+          <select id="bk-service" name="service" class="w-full bg-coal border border-ash px-4 py-3 min-h-[48px] text-bone focus:outline-none focus:border-amber transition-colors">
+            <option>Экспресс — 3 500 ₽</option>
+            <option selected>Классический — 7 900 ₽</option>
+            <option>История — 12 500 ₽</option>
+            <option>Бренд и товар — от 18 000 ₽</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="mt-6 w-full bg-amber text-ink font-semibold px-6 py-3.5 min-h-[48px] hover:bg-bone transition-colors">Отправить заявку на бронь</button>
+      <p class="mt-3 text-xs text-fog">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это демо-форма: данные никуда не отправляются.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ЭТАПЫ -->
+<section class="border-b border-ash">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-24">
+    <p class="text-amber text-xs font-semibold tracking-[.25em] uppercase mb-3">Как проходит съёмка</p>
+    <h2 class="font-head text-3xl md:text-5xl font-semibold mb-12">Четыре шага до готового кадра</h2>
+    <ol class="grid md:grid-cols-4 gap-px bg-ash">
+      <li class="bg-ink p-6">
+        <span class="font-head text-4xl text-amber">01</span>
+        <h3 class="font-head text-lg mt-4 mb-2">Бронь</h3>
+        <p class="text-fog text-sm leading-relaxed">Выбираете слот и пакет, администратор подтверждает и присылает памятку.</p>
+      </li>
+      <li class="bg-ink p-6">
+        <span class="font-head text-4xl text-amber">02</span>
+        <h3 class="font-head text-lg mt-4 mb-2">Подготовка</h3>
+        <p class="text-fog text-sm leading-relaxed">Созваниваемся за 2–3 дня: образы, референсы, список локаций студии.</p>
+      </li>
+      <li class="bg-ink p-6">
+        <span class="font-head text-4xl text-amber">03</span>
+        <h3 class="font-head text-lg mt-4 mb-2">Съёмка</h3>
+        <p class="text-fog text-sm leading-relaxed">Комфортный темп, просмотр кадров на месте, правки по ходу дела.</p>
+      </li>
+      <li class="bg-ink p-6">
+        <span class="font-head text-4xl text-amber">04</span>
+        <h3 class="font-head text-lg mt-4 mb-2">Галерея</h3>
+        <p class="text-fog text-sm leading-relaxed">Приватная онлайн-галерея со ссылками, исходники — облаком на 6 месяцев.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="border-b border-ash bg-coal/40">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-24">
+    <p class="text-amber text-xs font-semibold tracking-[.25em] uppercase mb-3">Частые вопросы</p>
+    <h2 class="font-head text-3xl md:text-5xl font-semibold mb-12">FAQ</h2>
+    <div class="max-w-3xl border border-ash divide-y divide-ash">
+
+      <div class="bg-ink">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="faq-1">
+          <span class="font-head text-base md:text-lg">Нужно ли уметь позировать?</span>
+          <svg class="acc-icon transition-transform duration-300 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="faq-1" class="acc-panel" role="region">
+          <p class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">Нет. Фотографы «Кадр» специализируются на людях, которые «не умеют фотогенично получаться»: даём позы, показываем примеры, подсказываем руки и взгляд. За съёмку позировали уже более двух тысяч москвичей, и почти все говорят то же самое — «я расслабился где-то на пятой минуте».</p>
+        </div>
+      </div>
+
+      <div class="bg-ink">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="faq-2">
+          <span class="font-head text-base md:text-lg">Можно ли прийти со своим фотографом?</span>
+          <svg class="acc-icon transition-transform duration-300 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="faq-2" class="acc-panel" role="region">
+          <p class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">Конечно. Почасовая аренда зала — от 1 500 ₽/час, свет и модификаторы включены. Своего фотографа пустим с любым оборудованием, кроме импульсных систем чужого бренда из соображений совместимости синхронизации.</p>
+        </div>
+      </div>
+
+      <div class="bg-ink">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="faq-3">
+          <span class="font-head text-base md:text-lg">Как быстро будет готов результат?</span>
+          <svg class="acc-icon transition-transform duration-300 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="faq-3" class="acc-panel" role="region">
+          <p class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">От 2 дней для пакета «Экспресс» до 5 дней для «Истории». Срочная ретушь за 24 часа — бесплатно к любому пакету при бронировании через форму на сайте.</p>
+        </div>
+      </div>
+
+      <div class="bg-ink">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="faq-4">
+          <span class="font-head text-base md:text-lg">Где вы находитесь и как добраться?</span>
+          <svg class="acc-icon transition-transform duration-300 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="faq-4" class="acc-panel" role="region">
+          <p class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">Пятницкая, 32, корпус творческого кластера — 7 минут пешком от метро «Третьяковская». Со двора вход со стороны арки, лифт до 4 этажа, студия навстречу.</p>
+        </div>
+      </div>
+
+      <div class="bg-ink">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 md:px-7 py-5 text-left min-h-[56px] hover:bg-coal transition-colors" aria-expanded="false" aria-controls="faq-5">
+          <span class="font-head text-base md:text-lg">Что взять с собой на съёмку?</span>
+          <svg class="acc-icon transition-transform duration-300 shrink-0" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6l6 6 6-6" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="faq-5" class="acc-panel" role="region">
+          <p class="px-5 md:px-7 pb-6 text-sm text-fog leading-relaxed">Хорошие настроение и 2–3 комплекта одежды. В студии есть утюг с паром, отпариватель, базовый гардероб аксессуаров и зеркальная зона — если что-то забыли, это не проблема.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA-БАННЕР -->
+<section class="border-b border-ash">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-16 md:py-20">
+    <div class="border border-amber/60 bg-ink p-8 md:p-14 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+      <div>
+        <h2 class="font-head text-2xl md:text-4xl font-semibold leading-snug">Декабрь — месяц предновогодних портретов.<br class="hidden md:block"> Слоты разбирают до 20-х чисел.</h2>
+        <p class="text-fog mt-4 text-sm md:text-base">Забронируйте дату сейчас — перенос за 24 часа бесплатно, предоплата всего 30%.</p>
+      </div>
+      <a href="#booking" class="bg-amber text-ink font-semibold px-8 py-4 min-h-[48px] inline-flex items-center justify-center hover:bg-bone transition-colors whitespace-nowrap">Забронировать слот</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer class="bg-coal">
+  <div class="max-w-page mx-auto px-5 md:px-8 py-12 grid sm:grid-cols-3 gap-8 text-sm">
+    <div>
+      <p class="font-head text-lg mb-3">Фотостудия <span class="text-amber">«Кадр»</span></p>
+      <p class="text-fog leading-relaxed">Москва, ул. Пятницкая, 32<br>Ежедневно 9:00–22:00</p>
+    </div>
+    <div>
+      <p class="text-fog uppercase tracking-widest text-xs mb-3">Контакты</p>
+      <p class="text-fog leading-relaxed">+7 (495) 123-45-67<br>hello@kadr-studio.ru</p>
+    </div>
+    <div>
+      <p class="text-fog uppercase tracking-widest text-xs mb-3">Разделы</p>
+      <nav class="flex flex-col gap-2" aria-label="Навигация в футере">
+        <a href="#services" class="text-fog hover:text-amber transition-colors">Услуги</a>
+        <a href="#pricing" class="text-fog hover:text-amber transition-colors">Цены</a>
+        <a href="#booking" class="text-fog hover:text-amber transition-colors">Бронирование</a>
+        <a href="#faq" class="text-fog hover:text-amber transition-colors">FAQ</a>
+      </nav>
+    </div>
+  </div>
+  <div class="border-t border-ash">
+    <p class="max-w-page mx-auto px-5 md:px-8 py-5 text-xs text-fog">© 2016–2026 Фотостудия «Кадр». Демонстрационный сайт-пример. Все данные вымышленные.</p>
+  </div>
+</footer>
+
+<!-- ТОСТ -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2.5rem)] max-w-md bg-amber text-ink text-sm font-medium px-5 py-4 shadow-2xl" role="status" aria-live="polite">
+  Демонстрационный режим: реальная заявка уйдёт владельцу студии
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Мобильное бургер-меню
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var iconOpen = document.getElementById('menu-icon-open');
+  var iconClose = document.getElementById('menu-icon-close');
+
+  function setMenu(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+
+  menuBtn.addEventListener('click', function () {
+    setMenu(mobileMenu.classList.contains('hidden'));
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.mobile-link'), function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+
+  // Аккордеоны: тарифы и FAQ
+  function bindAccordion(selector) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), function (btn) {
+      btn.addEventListener('click', function () {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        var icon = btn.querySelector('.acc-icon');
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        panel.classList.toggle('open', !isOpen);
+        if (icon) { icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)'; }
+      });
+    });
+  }
+  bindAccordion('.acc-btn');
+  bindAccordion('.faq-btn');
+
+  // Форма брони
+  var form = document.getElementById('booking-form');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showError(fieldId, show) {
+    var err = document.querySelector('[data-err-for="' + fieldId + '"]');
+    if (err) { err.classList.toggle('hidden', !show); }
+    var field = document.getElementById(fieldId);
+    if (field) { field.classList.toggle('border-amber', show); field.classList.toggle('border-ash', !show); }
+  }
+
+  function phoneDigitsValid(value) {
+    return (value.match(/\d/g) || []).length >= 10;
+  }
+
+  function showToast() {
+    toast.classList.add('toast-in');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { toast.classList.remove('toast-in'); }, 4200);
+  }
+
+  var phoneField = document.getElementById('bk-phone');
+  phoneField.addEventListener('input', function () {
+    if (phoneDigitsValid(phoneField.value)) { showError('bk-phone', false); }
+  });
+
+  Array.prototype.forEach.call(form.querySelectorAll('.err-msg'), function (err) {
+    var fieldId = err.getAttribute('data-err-for');
+    var field = document.getElementById(fieldId);
+    if (field) {
+      field.addEventListener('input', function () { showError(fieldId, false); });
+      field.addEventListener('change', function () { showError(fieldId, false); });
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+
+    var name = document.getElementById('bk-name');
+    var nameOk = name.value.trim().length >= 2;
+    showError('bk-name', !nameOk);
+    if (!nameOk) { valid = false; }
+
+    var phoneOk = phoneDigitsValid(phoneField.value);
+    showError('bk-phone', !phoneOk);
+    if (!phoneOk) { valid = false; }
+
+    var date = document.getElementById('bk-date');
+    var dateOk = date.value !== '';
+    showError('bk-date', !dateOk);
+    if (!dateOk) { valid = false; }
+
+    var time = document.getElementById('bk-time');
+    var timeOk = time.value !== '';
+    showError('bk-time', !timeOk);
+    if (!timeOk) { valid = false; }
+
+    if (!valid) { return; }
+
+    showToast();
+    form.reset();
+    showError('bk-name', false);
+    showError('bk-phone', false);
+    showError('bk-date', false);
+    showError('bk-time', false);
+  });
+})();
+</script>
+</body>
+</html>

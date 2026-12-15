@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Эвакуатор «Трал 24» — круглосуточный эвакуатор в Москве, подача от 20 минут</title>
+<meta name="description" content="Эвакуатор «Трал 24» в Москве: подача от 20 минут, 24/7, эвакуация легковых и внедорожников, платформа и частичная погрузка. Расчёт цены онлайн, вызов в один клик.">
+<meta property="og:title" content="Эвакуатор «Трал 24» — Москва, круглосуточно">
+<meta property="og:description" content="Подача эвакуатора от 20 минут по Москве и МО. Легковые и внедорожники, платформа, полная и частичная погрузка. Цена — онлайн за 10 секунд.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#18181b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Crect x='8' y='42' width='48' height='6' rx='3' fill='%23f97316'/%3E%3Cpath d='M14 38v-8h18v8M32 30h10l8 8v0' stroke='%23fafafa' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='40' r='4' fill='%23f97316'/%3E%3Ccircle cx='46' cy='40' r='4' fill='%23f97316'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        asphalt: { 950:'#0e0e10', 900:'#18181b', 800:'#232327', 700:'#303036', 500:'#5a5a63' },
+        cone: { DEFAULT:'#f97316', dark:'#c2570c', soft:'#ffb26b', pale:'#fff3e8' },
+        line: '#fafafa'
+      },
+      fontFamily: {
+        head: ['Oswald','sans-serif'],
+        body: ['Inter','sans-serif']
+      },
+      boxShadow: {
+        cone: '0 12px 32px -12px rgba(249,115,22,.45)',
+        card: '0 8px 24px -14px rgba(0,0,0,.55)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior:smooth; }
+  body { font-family:'Inter',sans-serif; }
+  .font-head { letter-spacing:.01em; }
+  /* дорожная разметка-разделитель */
+  .road-dashes { height:8px; background:repeating-linear-gradient(90deg,#f97316 0 34px,transparent 34px 62px); border-radius:4px; }
+  .hazard-tape { background:repeating-linear-gradient(-45deg,#f97316 0 14px,#18181b 14px 28px); }
+  .card-cut { clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%); }
+  .btn-cone { transition:transform .15s ease, box-shadow .15s ease; }
+  .btn-cone:hover { transform:translateY(-2px); box-shadow:0 12px 32px -12px rgba(249,115,22,.45); }
+  .faq-body { display:grid; grid-template-rows:0fr; transition:grid-template-rows .28s ease; }
+  .faq-item.open .faq-body { grid-template-rows:1fr; }
+  .faq-body > div { overflow:hidden; }
+  .faq-item.open .faq-chev { transform:rotate(180deg); }
+  .faq-chev { transition:transform .28s ease; }
+  input[type=range] { accent-color:#f97316; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+  .beacon { animation:blink 1.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    .beacon { animation:none; }
+  }
+</style>
+</head>
+<body class="bg-asphalt-900 text-line antialiased">
+
+<!-- Липкая шапка -->
+<header class="fixed top-0 inset-x-0 z-50 bg-asphalt-950/95 backdrop-blur border-b border-asphalt-700">
+  <div class="hazard-tape h-1.5"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Эвакуатор Трал 24 — на главную">
+      <svg class="w-9 h-9" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#232327"/><rect x="8" y="42" width="48" height="6" rx="3" fill="#f97316"/><path d="M14 38v-8h18v8M32 30h10l8 8" stroke="#fafafa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="40" r="4" fill="#f97316"/><circle cx="46" cy="40" r="4" fill="#f97316"/></svg>
+      <span class="font-head font-semibold text-lg uppercase tracking-wide">Трал <span class="text-cone">24</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Основная навигация">
+      <a class="hover:text-cone transition-colors" href="#services">Услуги</a>
+      <a class="hover:text-cone transition-colors" href="#calc">Расчёт цены</a>
+      <a class="hover:text-cone transition-colors" href="#steps">Как работаем</a>
+      <a class="hover:text-cone transition-colors" href="#faq">Вопросы</a>
+      <a class="hover:text-cone transition-colors" href="#contacts">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+74951234567" class="hidden sm:flex items-center gap-2 bg-cone text-asphalt-950 font-head font-semibold uppercase text-sm px-5 py-3 rounded-sm btn-cone">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        +7 495 123-45-67
+      </a>
+      <button id="burgerBtn" class="md:hidden w-11 h-11 flex items-center justify-center text-line" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-asphalt-700 bg-asphalt-950">
+    <nav class="px-4 py-3 flex flex-col text-base font-medium" aria-label="Мобильная навигация">
+      <a class="py-3 border-b border-asphalt-800 hover:text-cone" href="#services">Услуги</a>
+      <a class="py-3 border-b border-asphalt-800 hover:text-cone" href="#calc">Расчёт цены</a>
+      <a class="py-3 border-b border-asphalt-800 hover:text-cone" href="#steps">Как работаем</a>
+      <a class="py-3 border-b border-asphalt-800 hover:text-cone" href="#faq">Вопросы</a>
+      <a class="py-3 border-b border-asphalt-800 hover:text-cone" href="#contacts">Контакты</a>
+      <a class="py-3 font-semibold text-cone" href="tel:+74951234567">Позвонить: +7 495 123-45-67</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ГЕРОЙ: дорожная служба -->
+<section class="relative overflow-hidden bg-asphalt-950 pt-28 md:pt-36 pb-20 md:pb-28">
+  <!-- фоновая разметка -->
+  <svg class="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true" preserveAspectRatio="none">
+    <defs><pattern id="lane" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="none"/><rect x="56" y="10" width="8" height="46" rx="4" fill="#fafafa"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#lane)"/>
+  </svg>
+  <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cone/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 text-cone-soft font-medium text-sm uppercase tracking-widest mb-5">
+        <span class="beacon inline-block w-2.5 h-2.5 rounded-full bg-cone" aria-hidden="true"></span>
+        Смена на линии прямо сейчас · Москва и МО
+      </p>
+      <h1 class="font-head font-bold uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
+        Эвакуатор<br><span class="text-cone">за 20 минут.</span><br>Без выходных, без ночных надбавок
+      </h1>
+      <p class="text-lg text-line/80 max-w-xl mb-8">
+        «Трал 24» — эвакуаторная служба с собственным парком платформ. Забираем легковые и внедорожники по Москве и области: от угнанного стоянием до ДТП на ТТК. Приедем, погрузим, довезём — договор и чек сразу.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#callForm" class="btn-cone inline-flex items-center justify-center gap-2 bg-cone text-asphalt-950 font-head font-semibold uppercase text-base px-8 py-4 rounded-sm">
+          Вызвать эвакуатор
+        </a>
+        <a href="#calc" class="inline-flex items-center justify-center gap-2 border-2 border-cone text-cone font-head font-semibold uppercase text-base px-8 py-4 rounded-sm hover:bg-cone hover:text-asphalt-950 transition-colors">
+          Посчитать стоимость
+        </a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-lg">
+        <div class="border-l-4 border-cone pl-3">
+          <dt class="text-xs uppercase text-line/60">Подача</dt>
+          <dd class="font-head font-semibold text-xl">от 20 мин</dd>
+        </div>
+        <div class="border-l-4 border-cone pl-3">
+          <dt class="text-xs uppercase text-line/60">Парк</dt>
+          <dd class="font-head font-semibold text-xl">12 платформ</dd>
+        </div>
+        <div class="border-l-4 border-cone pl-3">
+          <dt class="text-xs uppercase text-line/60">Рейс по Москве</dt>
+          <dd class="font-head font-semibold text-xl">от 3 500 ₽</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- нишевая иллюстрация: эвакуатор на разметке -->
+    <div class="relative" aria-hidden="true">
+      <svg viewBox="0 0 520 400" class="w-full drop-shadow-2xl" role="img">
+        <rect x="0" y="330" width="520" height="70" fill="#232327" rx="6"/>
+        <rect x="20" y="360" width="90" height="10" rx="5" fill="#f97316" opacity=".8"/>
+        <rect x="150" y="360" width="90" height="10" rx="5" fill="#f97316" opacity=".8"/>
+        <rect x="280" y="360" width="90" height="10" rx="5" fill="#f97316" opacity=".8"/>
+        <rect x="410" y="360" width="90" height="10" rx="5" fill="#f97316" opacity=".8"/>
+        <!-- конус -->
+        <polygon points="60,330 78,270 96,330" fill="#f97316"/>
+        <rect x="70" y="288" width="16" height="10" fill="#fafafa"/>
+        <rect x="52" y="326" width="52" height="10" rx="3" fill="#c2570c"/>
+        <!-- платформа -->
+        <rect x="130" y="296" width="330" height="14" rx="4" fill="#f97316"/>
+        <rect x="130" y="288" width="330" height="8" rx="3" fill="#c2570c"/>
+        <!-- кабина -->
+        <rect x="400" y="216" width="72" height="82" rx="8" fill="#303036"/>
+        <rect x="408" y="226" width="56" height="26" rx="4" fill="#f97316" opacity=".85"/>
+        <rect x="398" y="196" width="20" height="24" rx="4" fill="#f97316"/>
+        <circle cx="408" cy="200" r="6" fill="#ffb26b" class="beacon"/>
+        <!-- стрела -->
+        <path d="M150 292 L330 250" stroke="#fafafa" stroke-width="10" stroke-linecap="round"/>
+        <path d="M150 292 L330 250" stroke="#c2570c" stroke-width="4" stroke-linecap="round"/>
+        <!-- автомобиль на платформе -->
+        <path d="M175 268 q10 -26 42 -26 h44 q30 0 40 26 Z" fill="#fafafa"/>
+        <rect x="196" y="248" width="34" height="16" rx="3" fill="#303036"/>
+        <rect x="240" y="248" width="34" height="16" rx="3" fill="#303036"/>
+        <circle cx="196" cy="288" r="11" fill="#18181b" stroke="#5a5a63" stroke-width="3"/>
+        <circle cx="286" cy="288" r="11" fill="#18181b" stroke="#5a5a63" stroke-width="3"/>
+        <!-- колёса грузовика -->
+        <circle cx="200" cy="322" r="18" fill="#0e0e10" stroke="#5a5a63" stroke-width="4"/>
+        <circle cx="250" cy="322" r="18" fill="#0e0e10" stroke="#5a5a63" stroke-width="4"/>
+        <circle cx="438" cy="322" r="18" fill="#0e0e10" stroke="#5a5a63" stroke-width="4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services" class="py-20 md:py-24 bg-asphalt-900 scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <p class="text-cone font-medium uppercase tracking-widest text-sm mb-3">Что делаем</p>
+    <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl mb-4">Услуги эвакуации</h2>
+    <div class="road-dashes w-40 mb-12" aria-hidden="true"></div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="card-cut bg-asphalt-800 p-6 shadow-card border-t-4 border-cone">
+        <svg class="w-10 h-10 mb-4" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 26h24l8-8v8" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="20" width="24" height="6" rx="1" stroke="#fafafa" stroke-width="2.5"/><circle cx="12" cy="30" r="3" fill="#f97316"/><circle cx="26" cy="30" r="3" fill="#f97316"/></svg>
+        <h3 class="font-head font-semibold uppercase text-lg mb-2">Эвакуация легковых</h3>
+        <p class="text-sm text-line/70 leading-relaxed">Городские легковые, седаны и хэтчбеки. Крепим на ремни, кузов не касаемся лакокрасочного покрытия.</p>
+        <p class="mt-4 font-head font-semibold text-cone">от 3 500 ₽</p>
+      </article>
+      <article class="card-cut bg-asphalt-800 p-6 shadow-card border-t-4 border-cone">
+        <svg class="w-10 h-10 mb-4" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 25h20l6-7h5v7" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="18" width="20" height="7" rx="2" stroke="#fafafa" stroke-width="2.5"/><circle cx="12" cy="29" r="3.5" fill="#f97316"/><circle cx="27" cy="29" r="3.5" fill="#f97316"/><path d="M9 18v-4h6l3 4" stroke="#fafafa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="font-head font-semibold uppercase text-lg mb-2">Внедорожники и кроссоверы</h3>
+        <p class="text-sm text-line/70 leading-relaxed">Платформы с усиленной лебёдкой до 3,5 т. Джипы, рамные SUV, поднятый клиренс — без проблем.</p>
+        <p class="mt-4 font-head font-semibold text-cone">от 4 500 ₽</p>
+      </article>
+      <article class="card-cut bg-asphalt-800 p-6 shadow-card border-t-4 border-cone">
+        <svg class="w-10 h-10 mb-4" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="14" stroke="#fafafa" stroke-width="2.5"/><path d="M20 12v8l6 4" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/><path d="M20 3v4M20 33v4M3 20h4M33 20h4" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3 class="font-head font-semibold uppercase text-lg mb-2">Ночные вызовы</h3>
+        <p class="text-sm text-line/70 leading-relaxed">Ночью, в праздник и в снегопад цена та же, что днём. Диспетчер на линии 24/7, живых людей, без роботов.</p>
+        <p class="mt-4 font-head font-semibold text-cone">без наценки</p>
+      </article>
+      <article class="card-cut bg-asphalt-800 p-6 shadow-card border-t-4 border-cone">
+        <svg class="w-10 h-10 mb-4" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 32 20 6l14 26Z" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 32 20 20l6 12" stroke="#fafafa" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <h3 class="font-head font-semibold uppercase text-lg mb-2">После ДТП</h3>
+        <p class="text-sm text-line/70 leading-relaxed">Снимаем с эстакад и выездов с TKK/MKAD, работаем со страховыми и эвакуируем на любую стоянку Москвы.</p>
+        <p class="mt-4 font-head font-semibold text-cone">по маршруту</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section id="calc" class="py-20 md:py-24 bg-asphalt-950 scroll-mt-20 relative overflow-hidden">
+  <div class="absolute bottom-0 inset-x-0 h-2 hazard-tape" aria-hidden="true"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-start">
+    <div>
+      <p class="text-cone font-medium uppercase tracking-widest text-sm mb-3">Онлайн</p>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl mb-4">Калькулятор стоимости</h2>
+      <div class="road-dashes w-40 mb-6" aria-hidden="true"></div>
+      <p class="text-line/80 leading-relaxed mb-6">
+        Двигайте ползунок по расстоянию внутри МКАД или за ним, укажите тип авто — и сразу увидите ориентировочную цену рейса. Точную сумму диспетчер подтвердит по телефону перед выездом.
+      </p>
+      <ul class="space-y-3 text-sm text-line/70">
+        <li class="flex gap-3"><span class="w-2 h-2 mt-1.5 bg-cone rounded-full shrink-0" aria-hidden="true"></span>Первый километр включён в цену подачи.</li>
+        <li class="flex gap-3"><span class="w-2 h-2 mt-1.5 bg-cone rounded-full shrink-0" aria-hidden="true"></span>Внедорожник — надбавка за массу и полный привод.</li>
+        <li class="flex gap-3"><span class="w-2 h-2 mt-1.5 bg-cone rounded-full shrink-0" aria-hidden="true"></span>Оплата после подачи эвакуатора, наличными или переводом.</li>
+      </ul>
+    </div>
+
+    <div class="bg-asphalt-800 card-cut p-6 sm:p-8 shadow-card border border-asphalt-700">
+      <div class="mb-6">
+        <label for="distRange" class="font-head font-semibold uppercase text-sm tracking-wide flex justify-between mb-3">
+          <span>Расстояние</span>
+          <output id="distLabel" for="distRange" class="text-cone font-body font-bold">10 км</output>
+        </label>
+        <input id="distRange" type="range" min="1" max="60" step="1" value="10" class="w-full h-6 cursor-pointer" aria-describedby="distHint">
+        <div id="distHint" class="flex justify-between text-xs text-line/50 mt-1"><span>1 км</span><span>60 км</span></div>
+      </div>
+
+      <fieldset class="mb-6">
+        <legend class="font-head font-semibold uppercase text-sm tracking-wide mb-3">Тип автомобиля</legend>
+        <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Тип автомобиля">
+          <label class="cursor-pointer">
+            <input type="radio" name="vtype" value="car" class="peer sr-only" checked>
+            <span class="block text-center border-2 border-asphalt-500 peer-checked:border-cone peer-checked:bg-cone/10 peer-checked:text-cone peer-focus-visible:ring-2 peer-focus-visible:ring-cone rounded-sm px-3 py-4 font-semibold text-sm transition-colors">Легковой</span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="vtype" value="suv" class="peer sr-only">
+            <span class="block text-center border-2 border-asphalt-500 peer-checked:border-cone peer-checked:bg-cone/10 peer-checked:text-cone peer-focus-visible:ring-2 peer-focus-visible:ring-cone rounded-sm px-3 py-4 font-semibold text-sm transition-colors">Внедорожник</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="bg-asphalt-950 border border-asphalt-700 rounded-sm p-5 mb-6" aria-live="polite">
+        <p class="text-xs uppercase text-line/60 mb-1">Ориентировочная стоимость</p>
+        <p id="calcResult" class="font-head font-bold text-4xl text-cone">3 500 ₽</p>
+        <p id="calcBreakdown" class="text-xs text-line/60 mt-2">Подача 3 500 ₽ · далее 120 ₽/км</p>
+      </div>
+
+      <a href="#callForm" class="btn-cone block text-center bg-cone text-asphalt-950 font-head font-semibold uppercase px-6 py-4 rounded-sm">
+        Заказать по этой цене
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ЭТАПЫ -->
+<section id="steps" class="py-20 md:py-24 bg-asphalt-900 scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <p class="text-cone font-medium uppercase tracking-widest text-sm mb-3">Порядок</p>
+    <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl mb-4">От звонка до стоянки</h2>
+    <div class="road-dashes w-40 mb-12" aria-hidden="true"></div>
+
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 list-none">
+      <li class="relative bg-asphalt-800 p-6 border-l-4 border-cone shadow-card">
+        <span class="font-head font-bold text-5xl text-cone/25 absolute top-4 right-5 select-none" aria-hidden="true">01</span>
+        <h3 class="font-head font-semibold uppercase text-base mb-2">Звонок или заявка</h3>
+        <p class="text-sm text-line/70">Спрашиваем маршрут, авто и что случилось. Фиксируем цену — она не меняется после подачи.</p>
+      </li>
+      <li class="relative bg-asphalt-800 p-6 border-l-4 border-cone shadow-card">
+        <span class="font-head font-bold text-5xl text-cone/25 absolute top-4 right-5 select-none" aria-hidden="true">02</span>
+        <h3 class="font-head font-semibold uppercase text-base mb-2">Подача 20–40 минут</h3>
+        <p class="text-sm text-line/70">Ближайшая платформа уже на маршруте. Диспетчер присылает номер машины и время прибытия.</p>
+      </li>
+      <li class="relative bg-asphalt-800 p-6 border-l-4 border-cone shadow-card">
+        <span class="font-head font-bold text-5xl text-cone/25 absolute top-4 right-5 select-none" aria-hidden="true">03</span>
+        <h3 class="font-head font-semibold uppercase text-base mb-2">Погрузка</h3>
+        <p class="text-sm text-line/70">Крепим ремнями за штатные точки, фотофиксация состояния авто до и после — отправляем в мессенджер.</p>
+      </li>
+      <li class="relative bg-asphalt-800 p-6 border-l-4 border-cone shadow-card">
+        <span class="font-head font-bold text-5xl text-cone/25 absolute top-4 right-5 select-none" aria-hidden="true">04</span>
+        <h3 class="font-head font-semibold uppercase text-base mb-2">Доставка и оплата</h3>
+        <p class="text-sm text-line/70">Довозим до вашего сервиса, гаража или дома. Оплата по факту, чек выдаём сразу.</p>
+      </li>
+    </ol>
+
+    <div class="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-sm text-line/70">
+      <span class="flex items-center gap-2"><svg class="w-5 h-5 text-cone" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Договор и чек</span>
+      <span class="flex items-center gap-2"><svg class="w-5 h-5 text-cone" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Страхование ответственности</span>
+      <span class="flex items-center gap-2"><svg class="w-5 h-5 text-cone" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Опытные водители-эвакуаторщики</span>
+      <span class="flex items-center gap-2"><svg class="w-5 h-5 text-cone" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Работаем с страховыми</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + ОТЗЫВЫ -->
+<section id="faq" class="py-20 md:py-24 bg-asphalt-950 scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[.9fr_1.1fr] gap-12">
+    <div>
+      <p class="text-cone font-medium uppercase tracking-widest text-sm mb-3">Частые вопросы</p>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl mb-4">Отвечаем честно</h2>
+      <div class="road-dashes w-40 mb-8" aria-hidden="true"></div>
+
+      <figure class="bg-asphalt-800 border-l-4 border-cone p-6 shadow-card">
+        <blockquote class="text-line/80 leading-relaxed mb-4">«Сорвал колесо на Щёлкинском, ждал трал 25 минут. Водитель аккуратный, бампер мой старый поцарапал уже не от него :) Довезли до сервиса, по цене сошлось с расчётом на сайте».</blockquote>
+        <figcaption class="text-sm font-semibold">Андрей · балансировка на Дмитровском шоссе</figcaption>
+      </figure>
+      <figure class="bg-asphalt-800 border-l-4 border-cone p-6 shadow-card mt-5">
+        <blockquote class="text-line/80 leading-relaxed mb-4">«Ночью заблокировали выезд с платной парковки. Позвонила в 2:14, эвакуатор был в 2:40. Ночных надбавок не накрутили, как обещали».</blockquote>
+        <figcaption class="text-sm font-semibold">Марина · Хамовники</figcaption>
+      </figure>
+    </div>
+
+    <div class="space-y-3" id="faqList">
+      <div class="faq-item bg-asphalt-800 border border-asphalt-700 rounded-sm">
+        <h3><button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-head font-semibold uppercase text-sm sm:text-base" aria-expanded="false">Как быстро приедет эвакуатор?<svg class="faq-chev w-5 h-5 text-cone shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+        <div class="faq-body"><div><p class="px-5 pb-5 text-sm text-line/70 leading-relaxed">По Москве — от 20 минут, при плотном трафике и на выездах из города — до 40–60 минут. Точное время называет диспетчер при звонке и присылает в SMS.</p></div></div>
+      </div>
+      <div class="faq-item bg-asphalt-800 border border-asphalt-700 rounded-sm">
+        <h3><button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-head font-semibold uppercase text-sm sm:text-base" aria-expanded="false">Что если машина на аварийке или заблокирована?<svg class="faq-chev w-5 h-5 text-cone shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+        <div class="faq-body"><div><p class="px-5 pb-5 text-sm text-line/70 leading-relaxed">Работаем с заблокированными стоянием авто и дворовыми территориями. Если нужен спецдоступ — предупредите диспетчера, подберём платформу с малым клиренсом.</p></div></div>
+      </div>
+      <div class="faq-item bg-asphalt-800 border border-asphalt-700 rounded-sm">
+        <h3><button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-head font-semibold uppercase text-sm sm:text-base" aria-expanded="false">Можно ли поехать за город, в область?<svg class="faq-chev w-5 h-5 text-cone shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+        <div class="faq-body"><div><p class="px-5 pb-5 text-sm text-line/70 leading-relaxed">Да, возим по Московской области в радиусе 100 км: Домодедово, Подольск, Химки, Балашиха, Новорижское иуные направления. Дальние рейсы — по отдельному расчёту.</p></div></div>
+      </div>
+      <div class="faq-item bg-asphalt-800 border border-asphalt-700 rounded-sm">
+        <h3><button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-head font-semibold uppercase text-sm sm:text-base" aria-expanded="false">Как оплачивать и есть ли чек?<svg class="faq-chev w-5 h-5 text-cone shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+        <div class="faq-body"><div><p class="px-5 pb-5 text-sm text-line/70 leading-relaxed">Оплата после подачи эвакуатора: наличными, переводом на карту или по счёту для юрлиц. Чек выдаём всегда, договор — по запросу.</p></div></div>
+      </div>
+      <div class="faq-item bg-asphalt-800 border border-asphalt-700 rounded-sm">
+        <h3><button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-head font-semibold uppercase text-sm sm:text-base" aria-expanded="false">Что входит в цену?<svg class="faq-chev w-5 h-5 text-cone shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+        <div class="faq-body"><div><p class="px-5 pb-5 text-sm text-line/70 leading-relaxed">Подача, погрузка и доставка в пределах маршрута. Доплата возможна только если адрес стоянки меняют уже в пути или нужна помощь с запуском авто на месте.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA-БАННЕР + ФОРМА -->
+<section id="callForm" class="py-20 md:py-24 bg-asphalt-900 scroll-mt-20 relative">
+  <div class="absolute top-0 inset-x-0 h-2 hazard-tape" aria-hidden="true"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl mb-4">Машина не едет? <span class="text-cone">Выезжаем.</span></h2>
+      <p class="text-line/80 leading-relaxed mb-8">
+        Оставьте номер — диспетчер перезвонит в течение двух минут, подтвердит цену из калькулятора и пришлёт борт-номер платформы. Или звоните сразу: линия работает круглосуточно.
+      </p>
+      <!-- бейдж 24/7 -->
+      <a href="tel:+74951234567" class="group inline-flex items-center gap-4 bg-asphalt-800 border border-asphalt-700 hover:border-cone transition-colors rounded-sm p-5 pr-8" aria-label="Позвонить круглосуточно: +7 495 123-45-67">
+        <span class="relative flex items-center justify-center w-16 h-16 shrink-0">
+          <svg class="absolute inset-0 w-16 h-16 text-cone" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/></svg>
+          <span class="font-head font-bold text-sm text-cone">24/7</span>
+        </span>
+        <span>
+          <span class="block font-head font-semibold uppercase text-lg">Диспетчерская линия</span>
+          <span class="block text-cone font-semibold text-xl">+7 495 123-45-67</span>
+          <span class="block text-xs text-line/60 mt-1">Звонок бесплатный по Москве</span>
+        </span>
+      </a>
+    </div>
+
+    <form id="orderForm" class="bg-asphalt-800 card-cut p-6 sm:p-8 shadow-card border border-asphalt-700" novalidate>
+      <h3 class="font-head font-semibold uppercase text-xl mb-6">Вызов эвакуатора</h3>
+      <div class="space-y-5">
+        <div>
+          <label for="fName" class="block text-sm font-medium mb-2">Ваше имя</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Иван" class="w-full bg-asphalt-950 border border-asphalt-500 focus:border-cone focus:ring-1 focus:ring-cone rounded-sm px-4 py-3 text-base outline-none transition-colors placeholder:text-line/40">
+        </div>
+        <div>
+          <label for="fPhone" class="block text-sm font-medium mb-2">Телефон <span class="text-cone" aria-hidden="true">*</span></label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 ___ ___-__-__" aria-describedby="fPhoneErr" class="w-full bg-asphalt-950 border border-asphalt-500 focus:border-cone focus:ring-1 focus:ring-cone rounded-sm px-4 py-3 text-base outline-none transition-colors placeholder:text-line/40">
+          <p id="fPhoneErr" class="hidden text-sm text-red-400 mt-2" role="alert"></p>
+        </div>
+        <div>
+          <label for="fWhere" class="block text-sm font-medium mb-2">Откуда забрать <span class="text-line/50">(адрес или ориентир)</span></label>
+          <input id="fWhere" name="where" type="text" placeholder="ул. Ленинская Слобода, 19" class="w-full bg-asphalt-950 border border-asphalt-500 focus:border-cone focus:ring-1 focus:ring-cone rounded-sm px-4 py-3 text-base outline-none transition-colors placeholder:text-line/40">
+        </div>
+        <div>
+          <label for="fNote" class="block text-sm font-medium mb-2">Комментарий</label>
+          <textarea id="fNote" name="note" rows="2" placeholder="Внедорожник, ключей нет" class="w-full bg-asphalt-950 border border-asphalt-500 focus:border-cone focus:ring-1 focus:ring-cone rounded-sm px-4 py-3 text-base outline-none transition-colors resize-none placeholder:text-line/40"></textarea>
+        </div>
+        <button type="submit" class="btn-cone w-full bg-cone text-asphalt-950 font-head font-semibold uppercase text-base px-6 py-4 rounded-sm">
+          Отправить заявку
+        </button>
+        <p class="text-xs text-line/50 leading-relaxed">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Заявки принимаются по всему Москва и области.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ФУТЕР -->
+<footer id="contacts" class="bg-asphalt-950 border-t border-asphalt-700 pt-14 pb-8 scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid sm:grid-cols-3 gap-10 mb-12">
+      <div>
+        <p class="flex items-center gap-3 mb-4">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#232327"/><rect x="8" y="42" width="48" height="6" rx="3" fill="#f97316"/><path d="M14 38v-8h18v8M32 30h10l8 8" stroke="#fafafa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="40" r="4" fill="#f97316"/><circle cx="46" cy="40" r="4" fill="#f97316"/></svg>
+          <span class="font-head font-semibold text-lg uppercase">Трал <span class="text-cone">24</span></span>
+        </p>
+        <p class="text-sm text-line/60 leading-relaxed">Круглосуточная служба эвакуации легковых и внедорожников. Москва и Московская область.</p>
+      </div>
+      <div>
+        <h3 class="font-head font-semibold uppercase text-sm tracking-wide mb-4">Контакты</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="tel:+74951234567" class="text-cone font-semibold hover:text-cone-soft transition-colors">+7 495 123-45-67</a></li>
+          <li class="text-line/60">Ежедневно, 24/7</li>
+          <li class="text-line/60">Москва, ул. Профсоюзная, 56, стр. 2</li>
+          <li class="text-line/60">orders@tral24-demo.ru</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-head font-semibold uppercase text-sm tracking-wide mb-4">Разделы</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#services" class="text-line/70 hover:text-cone transition-colors">Услуги</a></li>
+          <li><a href="#calc" class="text-line/70 hover:text-cone transition-colors">Калькулятор</a></li>
+          <li><a href="#steps" class="text-line/70 hover:text-cone transition-colors">Как работаем</a></li>
+          <li><a href="#faq" class="text-line/70 hover:text-cone transition-colors">Вопросы и отзывы</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="road-dashes w-full mb-8 opacity-60" aria-hidden="true"></div>
+    <p class="text-xs text-line/50 leading-relaxed">Демонстрационный сайт-пример. Все данные вымышленные: названия, телефоны, адреса и цены не являются публичной офертой.</p>
+    <p class="text-xs text-line/40 mt-2">© 2026 Эвакуатор «Трал 24» — портфолио-демо.</p>
+  </div>
+</footer>
+
+<!-- Тост -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md bg-cone text-asphalt-950 font-medium text-sm rounded-sm shadow-cone px-5 py-4 hidden" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Бургер-меню ---------- */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('hidden') === false;
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      mobileMenu.classList.add('hidden');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- Калькулятор ---------- */
+  var BASE = 3500;          // подача: легковой
+  var SUV_ADD = 1000;       // надбавка: внедорожник
+  var PER_KM = 120;         // ₽/км свыше первого
+  var PER_KM_SUV = 160;
+  var distRange = document.getElementById('distRange');
+  var distLabel = document.getElementById('distLabel');
+  var calcResult = document.getElementById('calcResult');
+  var calcBreakdown = document.getElementById('calcBreakdown');
+  var vtypeInputs = document.querySelectorAll('input[name="vtype"]');
+
+  function fmt(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+
+  function calc() {
+    var km = parseInt(distRange.value, 10);
+    var suv = document.querySelector('input[name="vtype"]:checked').value === 'suv';
+    var base = suv ? BASE + SUV_ADD : BASE;
+    var perKm = suv ? PER_KM_SUV : PER_KM;
+    var extra = km > 1 ? (km - 1) * perKm : 0;
+    var total = base + extra;
+    distLabel.textContent = km + ' км';
+    calcResult.textContent = fmt(total);
+    calcBreakdown.textContent = (suv ? 'Внедорожник: ' : 'Легковой: ') + fmt(base) + ' · далее ' + perKm + ' ₽/км';
+  }
+  distRange.addEventListener('input', calc);
+  vtypeInputs.forEach(function (r) { r.addEventListener('change', calc); });
+  calc();
+
+  /* ---------- FAQ-аккордеон ---------- */
+  document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (o) {
+        o.classList.remove('open');
+        o.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---------- Форма ---------- */
+  var orderForm = document.getElementById('orderForm');
+  var fPhone = document.getElementById('fPhone');
+  var fPhoneErr = document.getElementById('fPhoneErr');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function phoneDigits(v) { return (v.match(/\d/g) || []).length; }
+
+  function showPhoneError(msg) {
+    fPhoneErr.textContent = msg;
+    fPhoneErr.classList.remove('hidden');
+    fPhone.classList.add('border-red-400');
+  }
+  function clearPhoneError() {
+    fPhoneErr.classList.add('hidden');
+    fPhone.classList.remove('border-red-400');
+  }
+  fPhone.addEventListener('input', function () {
+    if (fPhoneDigits(fPhone.value) >= 10) clearPhoneError();
+  });
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 4500);
+  }
+
+  orderForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearPhoneError();
+    if (phoneDigits(fPhone.value) < 10) {
+      showPhoneError('Укажите телефон: нужно не менее 10 цифр, например +7 900 123-45-67.');
+      fPhone.focus();
+      return;
+    }
+    showToast('Демонстрационный режим: реальная заявка уйдёт владельцу студии');
+    orderForm.reset();
+  });
+})();
+</script>
+</body>
+</html>

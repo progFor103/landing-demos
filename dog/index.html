@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Груминг «Хвост» — салон груминга для собак в Москве | Запись онлайн</title>
+  <meta name="description" content="Груминг-салон «Хвост» в Москве: стрижка собак любых пород, экспресс-линька, SPA для питомцев. Онлайн-калькулятор цены и запись за 30 секунд. Первое посещение — со скидкой 20%.">
+  <meta property="og:title" content="Груминг «Хвост» — салон груминга для собак в Москве">
+  <meta property="og:description" content="Стрижка собак любых пород в центре Москвы. Калькулятор цены, удобная запись онлайн, бережный подход к каждой собаке.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#fb7185">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23fb7185'/%3E%3Cellipse cx='32' cy='43' rx='13' ry='10' fill='%23fff7ed'/%3E%3Cellipse cx='14' cy='29' rx='5' ry='7' fill='%23fff7ed'/%3E%3Cellipse cx='50' cy='29' rx='5' ry='7' fill='%23fff7ed'/%3E%3Cellipse cx='24' cy='20' rx='5' ry='7' fill='%23fff7ed'/%3E%3Cellipse cx='40' cy='20' rx='5' ry='7' fill='%23fff7ed'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap&subset=cyrillic" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#fff7ed',
+            creamdark: '#fde8d2',
+            coral: '#fb7185',
+            coraldeep: '#f43f5e',
+            coralsoft: '#fecdd3',
+            ink: '#3d2326',
+            cocoa: '#6b4a42',
+            sand: '#fffdf9'
+          },
+          fontFamily: {
+            head: ['Comfortaa', 'cursive'],
+            body: ['Nunito', 'sans-serif']
+          },
+          borderRadius: {
+            blob: '2.5rem 2.5rem 2.5rem 0.75rem',
+            blob2: '0.75rem 2.5rem 2.5rem 2.5rem'
+          },
+          boxShadow: {
+            soft: '0 12px 32px -12px rgba(251,113,133,0.35)',
+            paw: '0 8px 0 -2px #fecdd3'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .toast-in { animation: toastUp .35s ease both; }
+    @keyframes toastUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .floaty { animation: floaty 5s ease-in-out infinite; }
+    @keyframes wiggle { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+    .wiggle { animation: wiggle 3.5s ease-in-out infinite; transform-origin: bottom center; }
+    .size-btn[aria-pressed="true"] { background: #fb7185; color: #fff7ed; border-color: #fb7185; }
+    .size-btn[aria-pressed="true"] .size-sub { color: #ffe4e6; }
+    @media (prefers-reduced-motion: reduce) {
+      .floaty, .wiggle { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-body antialiased">
+
+  <!-- SVG-спрайт: лапка -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="43" rx="13" ry="10" fill="currentColor"/>
+      <ellipse cx="14" cy="29" rx="5.5" ry="7.5" fill="currentColor"/>
+      <ellipse cx="50" cy="29" rx="5.5" ry="7.5" fill="currentColor"/>
+      <ellipse cx="24" cy="19" rx="5.5" ry="7.5" fill="currentColor"/>
+      <ellipse cx="40" cy="19" rx="5.5" ry="7.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="bone" viewBox="0 0 64 32">
+      <path d="M16 8a8 8 0 1 0-7 12 8 8 0 1 0 12 6h22a8 8 0 1 0 7-12 8 8 0 1 0-12-6H21a8 8 0 0 0-5 0z" fill="currentColor" transform="translate(0 -2)"/>
+    </symbol>
+  </svg>
+
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-coralsoft">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-2 min-h-[44px]">
+        <span class="w-10 h-10 rounded-2xl bg-coral flex items-center justify-center text-cream shadow-soft">
+          <svg class="w-6 h-6 wiggle" aria-hidden="true"><use href="#paw"/></svg>
+        </span>
+        <span class="font-head font-bold text-xl">Хвост<span class="text-coraldeep">.</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold" aria-label="Основная навигация">
+        <a class="px-3 py-2 rounded-full hover:bg-coralsoft hover:text-ink transition min-h-[44px] inline-flex items-center" href="#services">Услуги</a>
+        <a class="px-3 py-2 rounded-full hover:bg-coralsoft transition min-h-[44px] inline-flex items-center" href="#calc">Калькулятор</a>
+        <a class="px-3 py-2 rounded-full hover:bg-coralsoft transition min-h-[44px] inline-flex items-center" href="#reviews">Отзывы</a>
+        <a class="px-3 py-2 rounded-full hover:bg-coralsoft transition min-h-[44px] inline-flex items-center" href="#faq">Вопросы</a>
+        <a href="tel:+7495000000" class="px-3 py-2 rounded-full hover:bg-coralsoft transition min-h-[44px] inline-flex items-center font-bold">+7 (495) 000-00-00</a>
+        <a href="#booking" class="ml-2 px-5 py-2.5 rounded-full bg-coral text-ink font-bold hover:bg-coraldeep hover:text-cream transition shadow-soft min-h-[44px] inline-flex items-center">Записаться</a>
+      </nav>
+      <button id="burgerBtn" class="md:hidden w-11 h-11 rounded-2xl bg-coralsoft flex items-center justify-center" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="burgerIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="burgerIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-coralsoft bg-cream">
+      <nav class="px-4 py-3 flex flex-col gap-1 font-semibold" aria-label="Мобильная навигация">
+        <a class="px-3 py-3 rounded-2xl hover:bg-coralsoft transition" href="#services">Услуги</a>
+        <a class="px-3 py-3 rounded-2xl hover:bg-coralsoft transition" href="#calc">Калькулятор цены</a>
+        <a class="px-3 py-3 rounded-2xl hover:bg-coralsoft transition" href="#reviews">Отзывы</a>
+        <a class="px-3 py-3 rounded-2xl hover:bg-coralsoft transition" href="#faq">Вопросы и ответы</a>
+        <a class="px-3 py-3 rounded-2xl font-bold" href="tel:+7495000000">+7 (495) 000-00-00</a>
+        <a class="px-3 py-3 rounded-2xl bg-coral text-ink font-bold text-center shadow-soft" href="#booking">Записаться на груминг</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ГЕРОЙ -->
+    <section id="hero" class="relative overflow-hidden">
+      <svg class="absolute -top-6 -left-8 w-40 h-40 text-coralsoft/60 rotate-[-15deg] pointer-events-none" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="absolute bottom-10 right-4 w-24 h-24 text-coralsoft/70 rotate-12 pointer-events-none hidden sm:block" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="absolute top-24 right-1/3 w-10 h-10 text-coral/30 rotate-45 pointer-events-none hidden lg:block" aria-hidden="true"><use href="#paw"/></svg>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-coralsoft text-ink text-sm font-bold">
+            <svg class="w-4 h-4" aria-hidden="true"><use href="#paw"/></svg>
+            Груминг-салон в Москве, м. Таганская
+          </p>
+          <h1 class="font-head font-bold text-4xl sm:text-5xl leading-tight mt-5">
+            Хвостик — пушистый,<br>
+            глаза — <span class="text-coraldeep">искрятся</span>
+          </h1>
+          <p class="text-cocoa text-lg mt-5 max-w-md">
+            Стрижём, вычёсываем и балуем собачьих звёзд с 2016 года. Без стресса, без грубости —
+            и с фотоотчётом после каждого визита.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="#booking" class="px-7 py-3.5 rounded-full bg-coral text-ink font-bold text-lg hover:bg-coraldeep hover:text-cream transition shadow-soft min-h-[48px] inline-flex items-center gap-2">
+              Записать питомца
+              <svg class="w-5 h-5" aria-hidden="true"><use href="#paw"/></svg>
+            </a>
+            <a href="#calc" class="px-7 py-3.5 rounded-full bg-white text-ink font-bold text-lg border-2 border-coralsoft hover:border-coral transition min-h-[48px] inline-flex items-center">
+              Узнать цену
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-x-8 gap-y-3 mt-9 text-sm font-semibold text-cocoa">
+            <span class="inline-flex items-center gap-2"><svg class="w-4 h-4 text-coral" aria-hidden="true"><use href="#paw"/></svg>Скидка 20% на первое посещение</span>
+            <span class="inline-flex items-center gap-2"><svg class="w-4 h-4 text-coral" aria-hidden="true"><use href="#paw"/></svg>Работаем с породами и метисами</span>
+          </div>
+        </div>
+
+        <!-- Иллюстрация: пёс в ванне с пеной -->
+        <div class="relative floaty">
+          <div class="bg-white rounded-blob shadow-soft p-6 sm:p-8 border-2 border-coralsoft">
+            <svg viewBox="0 0 320 260" class="w-full h-auto" role="img" aria-label="Иллюстрация: счастливый пёс принимает ванну с пеной">
+              <ellipse cx="160" cy="228" rx="120" ry="16" fill="#fde8d2"/>
+              <path d="M60 150 h200 v40 a28 28 0 0 1 -28 28 H88 a28 28 0 0 1 -28 -28 z" fill="#fb7185"/>
+              <rect x="52" y="140" width="216" height="18" rx="9" fill="#f43f5e"/>
+              <circle cx="112" cy="128" r="14" fill="#fff7ed"/>
+              <circle cx="160" cy="116" r="18" fill="#fff7ed"/>
+              <circle cx="208" cy="126" r="13" fill="#fff7ed"/>
+              <circle cx="160" cy="86" r="34" fill="#b9835f"/>
+              <path d="M132 70 q-16 -22 -30 -6 q-8 12 6 24 z" fill="#8a5a3b"/>
+              <path d="M188 70 q16 -22 30 -6 q8 12 -6 24 z" fill="#8a5a3b"/>
+              <circle cx="148" cy="82" r="4.5" fill="#3d2326"/>
+              <circle cx="172" cy="82" r="4.5" fill="#3d2326"/>
+              <ellipse cx="160" cy="94" rx="7" ry="5.5" fill="#3d2326"/>
+              <path d="M152 102 q8 7 16 0" stroke="#3d2326" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M157 104 q3 8 6 0 z" fill="#fb7185"/>
+              <circle cx="196" cy="52" r="7" fill="none" stroke="#fda4af" stroke-width="3"/>
+              <circle cx="214" cy="38" r="5" fill="none" stroke="#fda4af" stroke-width="3"/>
+              <circle cx="126" cy="46" r="6" fill="none" stroke="#fda4af" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="absolute -bottom-4 -left-4 bg-coral text-ink font-head font-bold px-5 py-3 rounded-blob2 shadow-soft rotate-[-3deg]">
+            9 лет со зверями
+          </div>
+          <div class="absolute -top-5 -right-3 bg-white px-4 py-2.5 rounded-full shadow-soft rotate-3 text-sm font-bold inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-coral" aria-hidden="true"><use href="#paw"/></svg>
+            12 000+ хвостов
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section id="services" class="py-16 md:py-24 bg-white/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <p class="text-coraldeep font-bold text-sm tracking-wide uppercase">Наши лапанки услуг</p>
+            <h2 class="font-head font-bold text-3xl sm:text-4xl mt-2">Что мы умеем</h2>
+          </div>
+          <p class="text-cocoa max-w-sm text-sm">Нажмите «Записаться» на карточке — услуга подставится в форму записи автоматически.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+          <article class="bg-cream rounded-blob border-2 border-coralsoft p-6 flex flex-col gap-3 hover:-translate-y-1 transition shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-coralsoft flex items-center justify-center">
+              <svg class="w-7 h-7 text-coraldeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0z"/><path d="M12 3v1M4.5 6.5l.8.8M19.5 6.5l-.8.8"/></svg>
+            </span>
+            <h3 class="font-head font-bold text-xl">Гигиеническая стрижка</h3>
+            <p class="text-cocoa text-sm flex-1">Лапы, живот, мордочка и зона за ушами — чистота там, где это важнее всего.</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-head font-bold text-lg">от 1 500 ₽</span>
+              <button class="js-book px-4 py-2.5 rounded-full bg-coral text-ink font-bold text-sm hover:bg-coraldeep hover:text-cream transition min-h-[44px]" data-service="Гигиеническая стрижка">Записаться</button>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-blob2 border-2 border-coralsoft p-6 flex flex-col gap-3 hover:-translate-y-1 transition shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-coralsoft flex items-center justify-center">
+              <svg class="w-7 h-7 text-coraldeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L18 17.5M8.5 16L18 6.5M15 4.5l4 3M15 19.5l4-3"/></svg>
+            </span>
+            <h3 class="font-head font-bold text-xl">Классическая стрижка</h3>
+            <p class="text-cocoa text-sm flex-1">Полный комплекс: купание, сушка, стрижка, экспресс-чистка ушей и когти.</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-head font-bold text-lg">от 2 500 ₽</span>
+              <button class="js-book px-4 py-2.5 rounded-full bg-coral text-ink font-bold text-sm hover:bg-coraldeep hover:text-cream transition min-h-[44px]" data-service="Классическая стрижка">Записаться</button>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-blob border-2 border-coralsoft p-6 flex flex-col gap-3 hover:-translate-y-1 transition shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-coralsoft flex items-center justify-center">
+              <svg class="w-7 h-7 text-coraldeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2.4 4.8L20 9l-4 3.8.9 5.4L12 15.7 7.1 18.2 8 12.8 4 9l5.6-1.2z"/></svg>
+            </span>
+            <h3 class="font-head font-bold text-xl">Модельная стрижка</h3>
+            <p class="text-cocoa text-sm flex-1">Породные стандарты и смелые фантазии: карласти, львёнок, акита-фейс и другое.</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-head font-bold text-lg">от 3 500 ₽</span>
+              <button class="js-book px-4 py-2.5 rounded-full bg-coral text-ink font-bold text-sm hover:bg-coraldeep hover:text-cream transition min-h-[44px]" data-service="Модельная стрижка">Записаться</button>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-blob2 border-2 border-coralsoft p-6 flex flex-col gap-3 hover:-translate-y-1 transition shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-coralsoft flex items-center justify-center">
+              <svg class="w-7 h-7 text-coraldeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/><path d="M3 18c3-6 6 6 9 0s6 6 9 0"/></svg>
+            </span>
+            <h3 class="font-head font-bold text-xl">Экспресс-линька</h3>
+            <p class="text-cocoa text-sm flex-1">Мягкая вычёсывающая процедура для хаски, ретриверов и всех, кто «цветёт» осенью.</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-head font-bold text-lg">от 2 300 ₽</span>
+              <button class="js-book px-4 py-2.5 rounded-full bg-coral text-ink font-bold text-sm hover:bg-coraldeep hover:text-cream transition min-h-[44px]" data-service="Экспресс-линька">Записаться</button>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-blob border-2 border-coralsoft p-6 flex flex-col gap-3 hover:-translate-y-1 transition shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-coralsoft flex items-center justify-center">
+              <svg class="w-7 h-7 text-coraldeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 20V9l5-5 5 5v11"/><path d="M4 20h16M10 20v-5h4v5"/></svg>
+            </span>
+            <h3 class="font-head font-bold text-xl">Тримминг жёсткой шерсти</h3>
+            <p class="text-cocoa text-sm flex-1">Ручная выдёргивающая отмершей шерсти — для спрингеров, пуделей и йорков.</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="font-head font-bold text-lg">от 3 000 ₽</span>
+              <button class="js-book px-4 py-2.5 rounded-full bg-coral text-ink font-bold text-sm hover:bg-coraldeep hover:text-cream transition min-h-[44px]" data-service="Тримминг">Записаться</button>
+            </div>
+          </article>
+
+          <article class="bg-cream rounded-blob2 border-2 border-coralsoft p-6 flex flex-col gap-3 hover:-translate-y-1 shadow-soft relative overflow-hidden">
+            <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-coralsoft/70 rotate-12" aria-hidden="true"><use href="#paw"/></svg>
+            <span class="w-12 h-12 rounded-2xl bg-coralsoft flex items-center justify-center relative">
+              <svg class="w-7 h-7 text-coraldeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>
+            </span>
+            <h3 class="font-head font-bold text-xl relative">SPA «Лапоть любви»</h3>
+            <p class="text-cocoa text-sm flex-1 relative">Ароматерапия, маски для шерсти, массаж лап и фото на память. Подарите питомцу день спа.</p>
+            <div class="flex items-center justify-between mt-2 relative">
+              <span class="font-head font-bold text-lg">от 1 900 ₽</span>
+              <button class="js-book px-4 py-2.5 rounded-full bg-coral text-ink font-bold text-sm hover:bg-coraldeep hover:text-cream transition min-h-[44px]" data-service="SPA-процедура">Записаться</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР -->
+    <section id="calc" class="py-16 md:py-24 relative overflow-hidden">
+      <svg class="absolute top-8 right-6 w-32 h-32 text-coralsoft/50 rotate-12 pointer-events-none" aria-hidden="true"><use href="#paw"/></svg>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-coraldeep font-bold text-sm tracking-wide uppercase">Честная цена без сюрпризов</p>
+          <h2 class="font-head font-bold text-3xl sm:text-4xl mt-2">Калькулятор груминга</h2>
+          <p class="text-cocoa mt-3 max-w-xl mx-auto">Выберите размер собаки, услугу и дополнения — сразу увидите итоговую стоимость визита.</p>
+        </div>
+
+        <div class="bg-white rounded-blob shadow-soft border-2 border-coralsoft p-6 sm:p-10 mt-10">
+          <fieldset>
+            <legend class="font-head font-bold text-lg mb-4">1. Размер собаки</legend>
+            <div class="grid grid-cols-3 gap-3" role="group" aria-label="Размер собаки">
+              <button type="button" class="size-btn rounded-3xl border-2 border-coralsoft bg-cream px-3 py-4 text-center transition min-h-[88px]" data-size="s" aria-pressed="true">
+                <span class="block font-head font-bold text-2xl">S</span>
+                <span class="size-sub block text-xs text-cocoa mt-1">до 10 кг</span>
+              </button>
+              <button type="button" class="size-btn rounded-3xl border-2 border-coralsoft bg-cream px-3 py-4 text-center transition min-h-[88px]" data-size="m" aria-pressed="false">
+                <span class="block font-head font-bold text-2xl">M</span>
+                <span class="size-sub block text-xs text-cocoa mt-1">10–25 кг</span>
+              </button>
+              <button type="button" class="size-btn rounded-3xl border-2 border-coralsoft bg-cream px-3 py-4 text-center transition min-h-[88px]" data-size="l" aria-pressed="false">
+                <span class="block font-head font-bold text-2xl">L</span>
+                <span class="size-sub block text-xs text-cocoa mt-1">от 25 кг</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="mt-7">
+            <label for="calcService" class="font-head font-bold text-lg block mb-3">2. Услуга</label>
+            <select id="calcService" class="w-full rounded-2xl border-2 border-coralsoft bg-cream px-4 py-3.5 font-semibold text-ink focus:outline-none focus:border-coral min-h-[48px]">
+              <option value="gigiene">Гигиеническая стрижка</option>
+              <option value="classic" selected>Классическая стрижка</option>
+              <option value="model">Модельная стрижка</option>
+              <option value="trim">Тримминг жёсткой шерсти</option>
+            </select>
+          </div>
+
+          <fieldset class="mt-7">
+            <legend class="font-head font-bold text-lg mb-4">3. Дополнения <span class="text-cocoa text-sm font-body font-normal">(по желанию)</span></legend>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <label class="flex items-center gap-3 rounded-2xl border-2 border-coralsoft bg-cream px-4 py-3.5 cursor-pointer hover:border-coral transition min-h-[52px]">
+                <input type="checkbox" class="js-extra w-5 h-5 accent-coral" data-extra="line">
+                <span class="text-sm font-semibold">Экспресс-линька</span>
+              </label>
+              <label class="flex items-center gap-3 rounded-2xl border-2 border-coralsoft bg-cream px-4 py-3.5 cursor-pointer hover:border-coral transition min-h-[52px]">
+                <input type="checkbox" class="js-extra w-5 h-5 accent-coral" data-extra="spa">
+                <span class="text-sm font-semibold">SPA-обёртывание</span>
+              </label>
+              <label class="flex items-center gap-3 rounded-2xl border-2 border-coralsoft bg-cream px-4 py-3.5 cursor-pointer hover:border-coral transition min-h-[52px]">
+                <input type="checkbox" class="js-extra w-5 h-5 accent-coral" data-extra="aroma">
+                <span class="text-sm font-semibold">Ароматерапия</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="mt-8 rounded-blob2 bg-coralsoft/60 p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-sm font-bold text-cocoa">Итого за визит</p>
+              <p class="font-head font-bold text-4xl mt-1"><span id="calcTotal">3 500</span> ₽</p>
+              <p id="calcBreakdown" class="text-sm text-cocoa mt-1">Классическая стрижка · размер M</p>
+            </div>
+            <button id="calcBook" class="px-7 py-3.5 rounded-full bg-coral text-ink font-bold hover:bg-coraldeep hover:text-cream transition shadow-soft min-h-[48px]">
+              Записаться на эту услугу
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭТАПЫ -->
+    <section id="steps" class="py-16 md:py-24 bg-white/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-coraldeep font-bold text-sm tracking-wide uppercase">Без слёз и драмы</p>
+          <h2 class="font-head font-bold text-3xl sm:text-4xl mt-2">Как проходит визит</h2>
+        </div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          <li class="bg-cream rounded-blob border-2 border-coralsoft p-6 relative">
+            <span class="absolute -top-4 -left-2 w-12 h-12 rounded-full bg-coral text-cream font-head font-bold flex items-center justify-center text-lg shadow-soft">1</span>
+            <svg class="w-16 h-16 text-coral mx-auto mt-2" aria-hidden="true"><use href="#paw"/></svg>
+            <h3 class="font-head font-bold text-lg mt-3 text-center">Знакомство</h3>
+            <p class="text-cocoa text-sm mt-2 text-center">Пять минут на спокойное знакомство: перекус, поглаживания, оценка характера.</p>
+          </li>
+          <li class="bg-cream rounded-blob2 border-2 border-coralsoft p-6 relative">
+            <span class="absolute -top-4 -left-2 w-12 h-12 rounded-full bg-coral text-cream font-head font-bold flex items-center justify-center text-lg shadow-soft">2</span>
+            <svg class="w-16 h-16 text-coral mx-auto mt-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M14 24h36v20a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z"/><path d="M20 16c2-4 6-4 8 0M32 12c2-4 6-4 8 0M44 16c2-4 6-4 8 0"/></svg>
+            <h3 class="font-head font-bold text-lg mt-3 text-center">Ванна и сушка</h3>
+            <p class="text-cocoa text-sm mt-2 text-center">Тёплая вода, шампунь по типу шерсти и тихий фен без визга.</p>
+          </li>
+          <li class="bg-cream rounded-blob border-2 border-coralsoft p-6 relative">
+            <span class="absolute -top-4 -left-2 w-12 h-12 rounded-full bg-coral text-cream font-head font-bold flex items-center justify-center text-lg shadow-soft">3</span>
+            <svg class="w-16 h-16 text-coral mx-auto mt-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="22" r="10"/><circle cx="22" cy="44" r="10"/><path d="M30 29l20 20M30 37l20-20"/></svg>
+            <h3 class="font-head font-bold text-lg mt-3 text-center">Стрижка</h3>
+            <p class="text-cocoa text-sm mt-2 text-center">Подбираем стиль вместе с вами: от гигиены до модного львёнка.</p>
+          </li>
+          <li class="bg-cream rounded-blob2 border-2 border-coralsoft p-6 relative">
+            <span class="absolute -top-4 -left-2 w-12 h-12 rounded-full bg-coral text-cream font-head font-bold flex items-center justify-center text-lg shadow-soft">4</span>
+            <svg class="w-16 h-16 text-coral mx-auto mt-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="10" y="18" width="44" height="32" rx="8"/><circle cx="32" cy="34" r="9"/><path d="M24 18l4-6h8l4 6"/></svg>
+            <h3 class="font-head font-bold text-lg mt-3 text-center">Фотоотчёт</h3>
+            <p class="text-cocoa text-sm mt-2 text-center">Присылаем фото «до/после» в мессенджер и рекомендуем дату следующего визита.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section id="reviews" class="py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-coraldeep font-bold text-sm tracking-wide uppercase">Хвосты в восторге</p>
+          <h2 class="font-head font-bold text-3xl sm:text-4xl mt-2">Отзывы хозяев</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 mt-12">
+          <figure class="bg-white rounded-blob border-2 border-coralsoft p-6 shadow-soft flex flex-col gap-4">
+            <svg class="w-8 h-8 text-coral" aria-hidden="true"><use href="#paw"/></svg>
+            <blockquote class="text-cocoa text-sm flex-1">«Привозила мопса Барни, который панически боится фена. В «Хвосте» его уложили на стол, включили тихий фен и дали лакомство — Барни уснул! Теперь едет сам.»</blockquote>
+            <figcaption class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-full bg-coralsoft flex items-center justify-center font-head font-bold text-coraldeep">АК</span>
+              <span><span class="block font-bold text-sm">Анна Ковалёва</span><span class="block text-xs text-cocoa">мопс Барни, 4 года</span></span>
+            </figcaption>
+          </figure>
+          <figure class="bg-white rounded-blob2 border-2 border-coralsoft p-6 shadow-soft flex flex-col gap-4">
+            <svg class="w-8 h-8 text-coral rotate-12" aria-hidden="true"><use href="#paw"/></svg>
+            <blockquote class="text-cocoa text-sm flex-1">«Наша овчарка Рэй после экспресс-линьки перестала засыпать шерстью всю квартиру. Мастер показал, как вычёсывать дома, и записала на повтор через 3 недели. Цена честная.»</blockquote>
+            <figcaption class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-full bg-coralsoft flex items-center justify-center font-head font-bold text-coraldeep">ДМ</span>
+              <span><span class="block font-bold text-sm">Дмитрий Морозов</span><span class="block text-xs text-cocoa">немецкая овчарка Рэй, 6 лет</span></span>
+            </figcaption>
+          </figure>
+          <figure class="bg-white rounded-blob border-2 border-coralsoft p-6 shadow-soft flex flex-col gap-4">
+            <svg class="w-8 h-8 text-coral -rotate-12" aria-hidden="true"><use href="#paw"/></svg>
+            <blockquote class="text-cocoa text-sm flex-1">«Записались через сайт за минуту, выбрали удобное утро субботы. Пудели Люси сделали модельную стрижку — вышло как у звезды! Фотоотчёт прислали в тот же день.»</blockquote>
+            <figcaption class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-full bg-coralsoft flex items-center justify-center font-head font-bold text-coraldeep">ЕС</span>
+              <span><span class="block font-bold text-sm">Елена Смирнова</span><span class="block text-xs text-cocoa">пудель Люси, 2 года</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 md:py-24 bg-white/60">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-coraldeep font-bold text-sm tracking-wide uppercase">Спрашивают часто</p>
+          <h2 class="font-head font-bold text-3xl sm:text-4xl mt-2">Вопросы и ответы</h2>
+        </div>
+        <div class="mt-10 flex flex-col gap-3">
+          <div class="bg-cream rounded-3xl border-2 border-coralsoft overflow-hidden">
+            <button class="faq-q w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-head font-bold min-h-[52px]" aria-expanded="false" aria-controls="faq-a-1">
+              А вы стрижёте пугливых и пожилых собак?
+              <svg class="w-5 h-5 shrink-0 text-coraldeep transition-transform js-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faq-a-1" class="faq-a px-5 text-cocoa text-sm">
+              <p class="pb-5">Да, это наша специализация. С пугливыми хвостами работаем без седации: спокойный темп, перерывы, любимые лакомства. Пожилым собакам подбираем мягкие процедуры и короткий стол без длительной фиксации.</p>
+            </div>
+          </div>
+          <div class="bg-cream rounded-3xl border-2 border-coralsoft overflow-hidden">
+            <button class="faq-q w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-head font-bold min-h-[52px]" aria-expanded="false" aria-controls="faq-a-2">
+              Нужно ли записываться заранее?
+              <svg class="w-5 h-5 shrink-0 text-coraldeep transition-transform js-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faq-a-2" class="faq-a px-5 text-cocoa text-sm">
+              <p class="pb-5">Лучше записаться за 2–5 дней: в выходные окна разбирают быстро. Если получилось спонтанно — позвоните, иногда в течение дня остаётся свободное время.</p>
+            </div>
+          </div>
+          <div class="bg-cream rounded-3xl border-2 border-coralsoft overflow-hidden">
+            <button class="faq-q w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-head font-bold min-h-[52px]" aria-expanded="false" aria-controls="faq-a-3">
+              Что делать, если собака не даёт стричь лапы?
+              <svg class="w-5 h-5 shrink-0 text-coraldeep transition-transform js-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faq-a-3" class="faq-a px-5 text-cocoa text-sm">
+              <p class="pb-5">Ничего страшного — предупредите нас при записи. Мастер подберёт безопасный вариант: частичную стрижку, короткую аккуратную стрижку лап или предложит несколько коротких сессий привыкания.</p>
+            </div>
+          </div>
+          <div class="bg-cream rounded-3xl border-2 border-coralsoft overflow-hidden">
+            <button class="faq-q w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-head font-bold min-h-[52px]" aria-expanded="false" aria-controls="faq-a-4">
+              Какие способы оплаты принимаете?
+              <svg class="w-5 h-5 shrink-0 text-coraldeep transition-transform js-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faq-a-4" class="faq-a px-5 text-cocoa text-sm">
+              <p class="pb-5">Наличные, карты и перевод по QR-коду. Есть подарочные сертификаты на любую сумму — их удобно дарить друзьям-собачникам. Оплата после того, как вы приняли результат.</p>
+            </div>
+          </div>
+          <div class="bg-cream rounded-3xl border-2 border-coralsoft overflow-hidden">
+            <button class="faq-q w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-head font-bold min-h-[52px]" aria-expanded="false" aria-controls="faq-a-5">
+              Стрижёте ли вы кошек?
+              <svg class="w-5 h-5 shrink-0 text-coraldeep transition-transform js-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faq-a-5" class="faq-a px-5 text-cocoa text-sm">
+              <p class="pb-5">Мы — собачий салон, но у нас есть проверенный партнёр-кошатник в соседнем салоне. По запросу поможем записать к нему на гигиену или экспресс-линьку для персов и мейнунов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA-БАННЕР + ФОРМА -->
+    <section id="booking" class="py-16 md:py-24 relative overflow-hidden">
+      <svg class="absolute -left-10 top-1/2 w-52 h-52 text-coralsoft/50 -rotate-12 pointer-events-none" aria-hidden="true"><use href="#paw"/></svg>
+      <svg class="absolute right-4 bottom-6 w-24 h-24 text-coral/20 rotate-45 pointer-events-none hidden sm:block" aria-hidden="true"><use href="#paw"/></svg>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="bg-ink rounded-blob p-6 sm:p-10 lg:p-14 grid lg:grid-cols-2 gap-10 items-center shadow-soft">
+          <div class="text-cream">
+            <h2 class="font-head font-bold text-3xl sm:text-4xl">Запишите хвост на груминг</h2>
+            <p class="text-coralsoft mt-4">Оставьте контакты — перезвоним в течение 15 минут, подтвердим время и ответим на вопросы. Первое посещение — со скидкой 20%.</p>
+            <ul class="mt-6 space-y-3 text-sm font-semibold">
+              <li class="flex items-center gap-3"><svg class="w-5 h-5 text-coral shrink-0" aria-hidden="true"><use href="#paw"/></svg>Москва, ул. Пятницкая, 15, стр. 2</li>
+              <li class="flex items-center gap-3"><svg class="w-5 h-5 text-coral shrink-0" aria-hidden="true"><use href="#paw"/></svg>Ежедневно с 10:00 до 21:00</li>
+              <li class="flex items-center gap-3"><svg class="w-5 h-5 text-coral shrink-0" aria-hidden="true"><use href="#paw"/></svg>+7 (495) 123-45-67</li>
+            </ul>
+          </div>
+
+          <form id="bookingForm" class="bg-cream rounded-blob2 p-6 sm:p-8 flex flex-col gap-4" novalidate>
+            <div>
+              <label for="f-name" class="block font-bold text-sm mb-1.5">Ваше имя</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Мария" class="w-full rounded-2xl border-2 border-coralsoft bg-white px-4 py-3 focus:outline-none focus:border-coral min-h-[48px]">
+              <p id="err-name" class="hidden text-coraldeep text-xs font-bold mt-1.5">Пожалуйста, укажите имя (минимум 2 буквы).</p>
+            </div>
+            <div>
+              <label for="f-phone" class="block font-bold text-sm mb-1.5">Телефон</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="w-full rounded-2xl border-2 border-coralsoft bg-white px-4 py-3 focus:outline-none focus:border-coral min-h-[48px]">
+              <p id="err-phone" class="hidden text-coraldeep text-xs font-bold mt-1.5">Нужно минимум 10 цифр номера.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-service" class="block font-bold text-sm mb-1.5">Услуга</label>
+                <select id="f-service" name="service" class="w-full rounded-2xl border-2 border-coralsoft bg-white px-4 py-3 focus:outline-none focus:border-coral min-h-[48px]">
+                  <option>Гигиеническая стрижка</option>
+                  <option>Классическая стрижка</option>
+                  <option>Модельная стрижка</option>
+                  <option>Экспресс-линька</option>
+                  <option>Тримминг</option>
+                  <option>SPA-процедура</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-date" class="block font-bold text-sm mb-1.5">Желаемая дата</label>
+                <input id="f-date" name="date" type="date" class="w-full rounded-2xl border-2 border-coralsoft bg-white px-4 py-3 focus:outline-none focus:border-coral min-h-[48px]">
+              </div>
+            </div>
+            <div>
+              <label for="f-dog" class="block font-bold text-sm mb-1.5">Кличку питомца <span class="text-cocoa font-normal">(необязательно)</span></label>
+              <input id="f-dog" name="dog" type="text" placeholder="Барни" class="w-full rounded-2xl border-2 border-coralsoft bg-white px-4 py-3 focus:outline-none focus:border-coral min-h-[48px]">
+            </div>
+            <button type="submit" class="mt-2 w-full px-6 py-4 rounded-full bg-coral text-ink font-bold text-lg hover:bg-coraldeep hover:text-cream transition shadow-soft min-h-[52px] inline-flex items-center justify-center gap-2">
+              Хочу на груминг
+              <svg class="w-5 h-5" aria-hidden="true"><use href="#paw"/></svg>
+            </button>
+            <p class="text-xs text-cocoa text-center">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это демонстрационная форма.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="bg-ink text-cream border-t-4 border-coral">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-3 gap-8">
+      <div>
+        <p class="font-head font-bold text-xl flex items-center gap-2">
+          <svg class="w-6 h-6 text-coral" aria-hidden="true"><use href="#paw"/></svg>
+          Груминг «Хвост»
+        </p>
+        <p class="text-coralsoft text-sm mt-3">Салон груминга для собак в Москве. Бережно, красиво, с фотоотчётом.</p>
+      </div>
+      <nav class="text-sm flex flex-col gap-2" aria-label="Навигация в футере">
+        <a href="#services" class="hover:text-coral transition py-1">Услуги</a>
+        <a href="#calc" class="hover:text-coral transition py-1">Калькулятор цены</a>
+        <a href="#reviews" class="hover:text-coral transition py-1">Отзывы</a>
+        <a href="#booking" class="hover:text-coral transition py-1">Записаться</a>
+      </nav>
+      <div class="text-sm">
+        <p class="font-bold">Контакты</p>
+        <p class="text-coralsoft mt-2">Москва, ул. Пятницкая, 15, стр. 2</p>
+        <p class="text-coralsoft mt-1">Ежедневно 10:00–21:00</p>
+        <p class="text-coralsoft mt-1">+7 (495) 123-45-67</p>
+      </div>
+    </div>
+    <div class="border-t border-cream/15">
+      <p class="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-xs text-coralsoft">
+        Демонстрационный сайт-пример. Все данные вымышленные. © 2026 Груминг «Хвост»
+      </p>
+    </div>
+  </footer>
+
+  <!-- ТОСТ -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-cream px-6 py-4 rounded-3xl shadow-soft border-2 border-coral max-w-[calc(100vw-2rem)] text-sm font-semibold text-center" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Бургер-меню ---------- */
+      var burgerBtn = document.getElementById('burgerBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var iconOpen = document.getElementById('burgerIconOpen');
+      var iconClose = document.getElementById('burgerIconClose');
+
+      function closeMenu() {
+        mobileMenu.classList.add('hidden');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+
+      burgerBtn.addEventListener('click', function () {
+        var isOpen = !mobileMenu.classList.contains('hidden');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          mobileMenu.classList.remove('hidden');
+          burgerBtn.setAttribute('aria-expanded', 'true');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        }
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      /* ---------- Калькулятор ---------- */
+      var PRICES = {
+        gigiene: { label: 'Гигиеническая стрижка', s: 1500, m: 2000, l: 2500 },
+        classic: { label: 'Классическая стрижка', s: 2500, m: 3500, l: 4500 },
+        model:   { label: 'Модельная стрижка', s: 3500, m: 4500, l: 6000 },
+        trim:    { label: 'Тримминг жёсткой шерсти', s: 3000, m: 4000, l: 5500 }
+      };
+      var EXTRAS = {
+        line:  { label: 'Экспресс-линька', s: 800, m: 1200, l: 1600 },
+        spa:   { label: 'SPA-обёртывание', s: 600, m: 900, l: 1200 },
+        aroma: { label: 'Ароматерапия', s: 300, m: 400, l: 500 }
+      };
+      var SIZE_LABEL = { s: 'S · до 10 кг', m: 'M · 10–25 кг', l: 'L · от 25 кг' };
+      var currentSize = 's';
+
+      var sizeBtns = document.querySelectorAll('.size-btn');
+      var calcService = document.getElementById('calcService');
+      var calcTotal = document.getElementById('calcTotal');
+      var calcBreakdown = document.getElementById('calcBreakdown');
+      var extraChecks = document.querySelectorAll('.js-extra');
+
+      function fmt(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function renderCalc() {
+        var svc = PRICES[calcService.value];
+        var total = svc[currentSize];
+        var parts = [svc.label + ' · ' + SIZE_LABEL[currentSize]];
+        extraChecks.forEach(function (box) {
+          if (box.checked) {
+            var ex = EXTRAS[box.dataset.extra];
+            total += ex[currentSize];
+            parts.push(ex.label);
+          }
+        });
+        calcTotal.textContent = fmt(total);
+        calcBreakdown.textContent = parts.join(' + ');
+      }
+
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sizeBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          currentSize = btn.dataset.size;
+          renderCalc();
+        });
+      });
+      calcService.addEventListener('change', renderCalc);
+      extraChecks.forEach(function (box) {
+        box.addEventListener('change', renderCalc);
+      });
+      renderCalc();
+
+      /* ---------- Выбор услуги: карточки + калькулятор → форма ---------- */
+      var serviceSelect = document.getElementById('f-service');
+
+      function pickService(name) {
+        var opts = serviceSelect.options;
+        for (var i = 0; i < opts.length; i++) {
+          if (opts[i].text === name) { serviceSelect.value = opts[i].value; break; }
+        }
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        serviceSelect.focus({ preventScroll: true });
+      }
+
+      document.querySelectorAll('.js-book').forEach(function (btn) {
+        btn.addEventListener('click', function () { pickService(btn.dataset.service); });
+      });
+
+      document.getElementById('calcBook').addEventListener('click', function () {
+        pickService(PRICES[calcService.value].label);
+      });
+
+      /* ---------- Тост ---------- */
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.remove('hidden');
+        toast.classList.add('toast-in');
+        if (toastTimer) { clearTimeout(toastTimer); }
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('toast-in');
+        }, 4500);
+      }
+
+      /* ---------- Форма записи ---------- */
+      var form = document.getElementById('bookingForm');
+      var nameInput = document.getElementById('f-name');
+      var phoneInput = document.getElementById('f-phone');
+      var errName = document.getElementById('err-name');
+      var errPhone = document.getElementById('err-phone');
+
+      function setErr(input, errEl, bad) {
+        errEl.classList.toggle('hidden', !bad);
+        input.classList.toggle('border-coraldeep', bad);
+        input.classList.toggle('border-coralsoft', !bad);
+        input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      }
+
+      function validName() {
+        var ok = nameInput.value.trim().length >= 2;
+        setErr(nameInput, errName, !ok);
+        return ok;
+      }
+
+      function validPhone() {
+        var digits = phoneInput.value.replace(/\D/g, '');
+        var ok = digits.length >= 10;
+        setErr(phoneInput, errPhone, !ok);
+        return ok;
+      }
+
+      nameInput.addEventListener('input', function () { if (!errName.classList.contains('hidden')) { validName(); } });
+      phoneInput.addEventListener('input', function () { if (!errPhone.classList.contains('hidden')) { validPhone(); } });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var okName = validName();
+        var okPhone = validPhone();
+        if (!okName) { nameInput.focus(); return; }
+        if (!okPhone) { phoneInput.focus(); return; }
+        showToast('Демонстрационный режим: реальная заявка уйдёт владельцу студии');
+        form.reset();
+        setErr(nameInput, errName, false);
+        setErr(phoneInput, errPhone, false);
+      });
+
+      /* ---------- FAQ-аккордеон ---------- */
+      document.querySelectorAll('.faq-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('.faq-q').forEach(function (other) {
+            other.setAttribute('aria-expanded', 'false');
+            var otherPanel = document.getElementById(other.getAttribute('aria-controls'));
+            otherPanel.style.maxHeight = '0px';
+            other.querySelector('.js-faq-icon').style.transform = 'rotate(0deg)';
+          });
+          if (!expanded) {
+            btn.setAttribute('aria-expanded', 'true');
+            var panel = document.getElementById(btn.getAttribute('aria-controls'));
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+            btn.querySelector('.js-faq-icon').style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

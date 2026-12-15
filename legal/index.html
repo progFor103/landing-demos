@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юридическое агентство «Правовед» — юридические услуги в Москве | Первичная консультация бесплатно</title>
+<meta name="description" content="Юридическое агентство «Правовед» в Москве: корпоративное право, арбитражные споры, семейные споры, недвижимость, налоги. 18 лет практики, более 900 выигранных дел. Бесплатная консультация юриста — оставьте заявку.">
+<meta property="og:title" content="Юридическое агентство «Правовед» — юридические услуги в Москве">
+<meta property="og:description" content="Сопровождение бизнеса и защита интересов частных клиентов по всей России. Первичная консультация — бесплатно.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1e33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230b1e33'/%3E%3Cpath d='M32 12v36M20 20h24M20 20l-8 16a9 9 0 0 0 16 0l-8-16zm24 0l-8 16a9 9 0 0 0 16 0l-8-16zM24 52h16' stroke='%23d6b36a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { DEFAULT: '#0b1e33', deep: '#081524', soft: '#12293f', line: '#1d3a57' },
+        gold: { DEFAULT: '#d6b36a', bright: '#e6c98a', dim: '#a8874a' },
+        paper: '#f7f5f0',
+        mist: '#c9d4e0'
+      },
+      fontFamily: {
+        serif: ['Prata', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      maxWidth: { shell: '1200px' }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .acc-panel > div { overflow: hidden; }
+  .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+  .acc-item.open .acc-chev { transform: rotate(180deg); }
+  .acc-chev { transition: transform .3s ease; }
+  .field-err { display: none; }
+  .field-invalid .field-err { display: block; }
+  .field-invalid input, .field-invalid textarea { border-color: #e08a8a !important; }
+  #toast { transition: transform .35s ease, opacity .35s ease; }
+  .navlink { position: relative; }
+  .navlink::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px; background: #d6b36a; transition: width .3s ease; }
+  .navlink:hover::after { width: 100%; }
+</style>
+</head>
+<body class="bg-navy text-mist antialiased">
+
+<!-- ============ ШАПКА ============ -->
+<header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-navy-line">
+  <div class="max-w-shell mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3 shrink-0">
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="8" fill="#0b1e33" stroke="#d6b36a" stroke-width="2"/>
+        <path d="M32 12v36M20 20h24M20 20l-8 16a9 9 0 0 0 16 0l-8-16zm24 0l-8 16a9 9 0 0 0 16 0l-8-16zM24 52h16" stroke="#d6b36a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="font-serif text-lg text-white leading-none">Правовед<span class="block text-[11px] font-sans tracking-[0.28em] uppercase text-gold mt-1">юридическое агентство</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-sm" aria-label="Основная навигация">
+      <a class="navlink hover:text-white transition-colors" href="#practices">Практики</a>
+      <a class="navlink hover:text-white transition-colors" href="#regalia">Регалии и кейсы</a>
+      <a class="navlink hover:text-white transition-colors" href="#steps">Этапы работы</a>
+      <a class="navlink hover:text-white transition-colors" href="#faq">Вопросы</a>
+      <a class="navlink hover:text-white transition-colors" href="#contacts">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#consult" class="hidden sm:inline-flex items-center justify-center h-11 px-5 border border-gold text-gold text-sm font-medium tracking-wide hover:bg-gold hover:text-navy transition-colors">Бесплатная консультация</a>
+      <button id="burgerBtn" class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-navy-line text-gold" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+        <svg id="burgerIcon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-navy-line bg-navy-deep">
+    <nav class="px-4 py-4 flex flex-col text-sm" aria-label="Мобильная навигация">
+      <a class="py-3 border-b border-navy-line/60 hover:text-gold transition-colors" href="#practices">Практики</a>
+      <a class="py-3 border-b border-navy-line/60 hover:text-gold transition-colors" href="#regalia">Регалии и кейсы</a>
+      <a class="py-3 border-b border-navy-line/60 hover:text-gold transition-colors" href="#steps">Этапы работы</a>
+      <a class="py-3 border-b border-navy-line/60 hover:text-gold transition-colors" href="#faq">Вопросы</a>
+      <a class="py-3 hover:text-gold transition-colors" href="#contacts">Контакты</a>
+      <a class="mt-2 inline-flex items-center justify-center h-11 border border-gold text-gold font-medium" href="#consult">Бесплатная консультация</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ ГЕРОЙ: two-column + вертикальная золотая линия ============ -->
+<section class="relative overflow-hidden">
+  <div class="max-w-shell mx-auto px-4 sm:px-6 pt-14 pb-16 lg:pt-24 lg:pb-24 grid lg:grid-cols-2 gap-10 lg:gap-0 items-center">
+    <div class="lg:pr-14">
+      <p class="text-[11px] tracking-[0.35em] uppercase text-gold mb-6">Москва · с 2007 года · более 900 дел</p>
+      <h1 class="font-serif text-white text-3xl sm:text-4xl lg:text-[44px] leading-[1.15]">
+        Юридическая защита, <span class="text-gold">которой доверяют</span> бизнес и семья
+      </h1>
+      <p class="mt-6 text-mist/90 leading-relaxed max-w-xl">
+        Агентство «Правовед» сопровождает компании и частных клиентов по всей России: от арбитражных споров и сделок с недвижимостью до корпоративных конфликтов. Первичная оценка перспектив — бесплатно и без обязательств.
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href="#consult" class="inline-flex items-center justify-center min-h-[48px] px-8 bg-gold text-navy font-semibold tracking-wide hover:bg-gold-bright transition-colors">Получить консультацию</a>
+        <a href="#practices" class="inline-flex items-center justify-center min-h-[48px] px-8 border border-navy-line text-white hover:border-gold hover:text-gold transition-colors">Наши практики</a>
+      </div>
+      <dl class="mt-12 grid grid-cols-3 gap-4 max-w-md">
+        <div class="border-t border-gold/50 pt-3">
+          <dt class="text-[11px] uppercase tracking-wider text-mist/70">лет практики</dt>
+          <dd class="font-serif text-2xl text-white mt-1">18</dd>
+        </div>
+        <div class="border-t border-gold/50 pt-3">
+          <dt class="text-[11px] uppercase tracking-wider text-mist/70">выигранных дел</dt>
+          <dd class="font-serif text-2xl text-white mt-1">900+</dd>
+        </div>
+        <div class="border-t border-gold/50 pt-3">
+          <dt class="text-[11px] uppercase tracking-wider text-mist/70">в штате юристов</dt>
+          <dd class="font-serif text-2xl text-white mt-1">26</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- правая колонка: нишевая SVG-иллюстрация -->
+    <div class="relative lg:pl-14">
+      <span class="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 h-[420px] w-px bg-gradient-to-b from-transparent via-gold to-transparent" aria-hidden="true"></span>
+      <div class="border border-navy-line bg-navy-soft/40 p-6 sm:p-10 relative">
+        <span class="absolute -top-px -left-px w-10 h-10 border-t-2 border-l-2 border-gold" aria-hidden="true"></span>
+        <span class="absolute -bottom-px -right-px w-10 h-10 border-b-2 border-r-2 border-gold" aria-hidden="true"></span>
+        <svg viewBox="0 0 420 340" class="w-full h-auto" role="img" aria-label="Стилизованная иллюстрация: весы правосудия">
+          <g fill="none" stroke="#d6b36a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M210 40v220"/>
+            <path d="M120 78h180"/>
+            <circle cx="210" cy="52" r="10"/>
+            <path d="M120 78l-34 78a40 40 0 0 0 68 0l-34-78z" opacity=".9"/>
+            <path d="M300 78l-34 78a40 40 0 0 0 68 0l-34-78z" opacity=".9"/>
+            <path d="M86 156a34 34 0 0 0 68 0M266 156a34 34 0 0 0 68 0" opacity=".45"/>
+            <path d="M170 260h80M150 278h120M130 296h160"/>
+            <path d="M60 320h300" opacity=".5"/>
+            <path d="M40 40v260M380 40v260" opacity=".25"/>
+          </g>
+          <g fill="#d6b36a" opacity=".85">
+            <circle cx="120" cy="78" r="3"/><circle cx="300" cy="78" r="3"/><circle cx="210" cy="52" r="3"/>
+          </g>
+        </svg>
+        <p class="mt-6 text-center text-sm text-mist/80 leading-relaxed">
+          «Закон слушает не громче всех, а точнее всех» —<br> принцип, с которого началось агентство в 2007 году
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПРАКТИКИ ============ -->
+<section id="practices" class="bg-paper text-navy-deep py-16 lg:py-24">
+  <div class="max-w-shell mx-auto px-4 sm:px-6">
+    <div class="flex items-end justify-between gap-6 flex-wrap mb-12">
+      <div>
+        <p class="text-[11px] tracking-[0.35em] uppercase text-gold-dim mb-4">Практики агентства</p>
+        <h2 class="font-serif text-3xl lg:text-4xl text-navy">Шесть направлений, один стандарт качества</h2>
+      </div>
+      <p class="max-w-sm text-sm text-navy/70 leading-relaxed">Каждое дело ведёт партнёр практики с подтверждённым профилем образования и более 8 лет судебной практики.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- 01 Корпоративное право -->
+      <article class="group bg-white border border-navy/10 border-t-2 border-t-gold p-7 flex flex-col hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex items-center justify-center w-14 h-14 border border-gold/60 rotate-45 group-hover:rotate-[60deg] transition-transform duration-500">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1e33" stroke-width="1.4" class="-rotate-45 group-hover:-rotate-[60deg] transition-transform duration-500" aria-hidden="true">
+              <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M12 11h.01M15 11h.01" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="font-serif text-3xl text-navy/15">01</span>
+        </div>
+        <h3 class="font-serif text-xl mt-6 text-navy">Корпоративное право</h3>
+        <p class="mt-3 text-sm leading-relaxed text-navy/70 flex-1">Регистрация и реорганизация ООО, корпоративные споры, сделки с долями, due diligence, абонентское сопровождение бизнеса.</p>
+        <p class="mt-5 pt-4 border-t border-navy/10 text-sm"><span class="text-navy/60">Стоимость:</span> <span class="font-semibold text-navy">от 25 000 ₽/мес</span></p>
+      </article>
+
+      <!-- 02 Арбитраж -->
+      <article class="group bg-white border border-navy/10 border-t-2 border-t-gold p-7 flex flex-col hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex items-center justify-center w-14 h-14 border border-gold/60 rotate-45 group-hover:rotate-[60deg] transition-transform duration-500">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1e33" stroke-width="1.4" class="-rotate-45 group-hover:-rotate-[60deg] transition-transform duration-500" aria-hidden="true">
+              <path d="M12 3v18M5 21h14M4 7l4-2M4 7l-2 5a3.5 3.5 0 0 0 7 0L7 6M20 7l-4-2M20 7l2 5a3.5 3.5 0 0 1-7 0l3-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="font-serif text-3xl text-navy/15">02</span>
+        </div>
+        <h3 class="font-serif text-xl mt-6 text-navy">Арбитражные споры</h3>
+        <p class="mt-3 text-sm leading-relaxed text-navy/70 flex-1">Взыскание задолженности, договорные споры, банкротство, обжалование в апелляении и кассации во всех инстанциях РФ.</p>
+        <p class="mt-5 pt-4 border-t border-navy/10 text-sm"><span class="text-navy/60">Стоимость:</span> <span class="font-semibold text-navy">от 40 000 ₽ за дело</span></p>
+      </article>
+
+      <!-- 03 Семейное право -->
+      <article class="group bg-white border border-navy/10 border-t-2 border-t-gold p-7 flex flex-col hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex items-center justify-center w-14 h-14 border border-gold/60 rotate-45 group-hover:rotate-[60deg] transition-transform duration-500">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1e33" stroke-width="1.4" class="-rotate-45 group-hover:-rotate-[60deg] transition-transform duration-500" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.2"/><circle cx="16" cy="9.5" r="2.6"/><path d="M3.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M14.5 15.2c2.4.3 4 1.9 4.5 4.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="font-serif text-3xl text-navy/15">03</span>
+        </div>
+        <h3 class="font-serif text-xl mt-6 text-navy">Семейные споры</h3>
+        <p class="mt-3 text-sm leading-relaxed text-navy/70 flex-1">Расторжение брака, раздел имущества, алименты, определение порядка общения с детьми, брачные договоры.</p>
+        <p class="mt-5 pt-4 border-t border-navy/10 text-sm"><span class="text-navy/60">Стоимость:</span> <span class="font-semibold text-navy">от 18 000 ₽</span></p>
+      </article>
+
+      <!-- 04 Недвижимость -->
+      <article class="group bg-white border border-navy/10 border-t-2 border-t-gold p-7 flex flex-col hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex items-center justify-center w-14 h-14 border border-gold/60 rotate-45 group-hover:rotate-[60deg] transition-transform duration-500">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1e33" stroke-width="1.4" class="-rotate-45 group-hover:-rotate-[60deg] transition-transform duration-500" aria-hidden="true">
+              <path d="M4 21V9l8-6 8 6v12M4 21h16M9 21v-5h6v5M12 3v3M8 12h8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="font-serif text-3xl text-navy/15">04</span>
+        </div>
+        <h3 class="font-serif text-xl mt-6 text-navy">Недвижимость и строительство</h3>
+        <p class="mt-3 text-sm leading-relaxed text-navy/70 flex-1">Сделки с квартирами и коммерческими объектами, проверка чистоты, оспаривание кадастровой стоимости, споры с застройщиками.</p>
+        <p class="mt-5 pt-4 border-t border-navy/10 text-sm"><span class="text-navy/60">Стоимость:</span> <span class="font-semibold text-navy">от 30 000 ₽</span></p>
+      </article>
+
+      <!-- 05 Налоги -->
+      <article class="group bg-white border border-navy/10 border-t-2 border-t-gold p-7 flex flex-col hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex items-center justify-center w-14 h-14 border border-gold/60 rotate-45 group-hover:rotate-[60deg] transition-transform duration-500">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1e33" stroke-width="1.4" class="-rotate-45 group-hover:-rotate-[60deg] transition-transform duration-500" aria-hidden="true">
+              <path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9.5 8l5 5M14.5 8l-5 5M9 17h6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="font-serif text-3xl text-navy/15">05</span>
+        </div>
+        <h3 class="font-serif text-xl mt-6 text-navy">Налоговое право</h3>
+        <p class="mt-3 text-sm leading-relaxed text-navy/70 flex-1">Налоговые проверки, оптимизация без рисков, оспаривание доначислений, представление интересов на комиссиях ФНС.</p>
+        <p class="mt-5 pt-4 border-t border-navy/10 text-sm"><span class="text-navy/60">Стоимость:</span> <span class="font-semibold text-navy">от 22 000 ₽</span></p>
+      </article>
+
+      <!-- 06 Трудовые споры -->
+      <article class="group bg-white border border-navy/10 border-t-2 border-t-gold p-7 flex flex-col hover:-translate-y-1 transition-transform duration-300">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex items-center justify-center w-14 h-14 border border-gold/60 rotate-45 group-hover:rotate-[60deg] transition-transform duration-500">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b1e33" stroke-width="1.4" class="-rotate-45 group-hover:-rotate-[60deg] transition-transform duration-500" aria-hidden="true">
+              <rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12h18M11 12v2h2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="font-serif text-3xl text-navy/15">06</span>
+        </div>
+        <h3 class="font-serif text-xl mt-6 text-navy">Трудовые споры</h3>
+        <p class="mt-3 text-sm leading-relaxed text-navy/70 flex-1">Незаконные увольнения, взыскание зарплат и компенсаций, охрана труда, кадровое сопровождение для работодателей.</p>
+        <p class="mt-5 pt-4 border-t border-navy/10 text-sm"><span class="text-navy/60">Стоимость:</span> <span class="font-semibold text-navy">от 15 000 ₽</span></p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ РЕГАЛИИ И КЕЙСЫ (аккордеон) ============ -->
+<section id="regalia" class="py-16 lg:py-24">
+  <div class="max-w-shell mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1.4fr] gap-12">
+    <div>
+      <p class="text-[11px] tracking-[0.35em] uppercase text-gold mb-4">Доверие и результаты</p>
+      <h2 class="font-serif text-3xl lg:text-4xl text-white leading-snug">Регалии агентства и дела, которыми мы гордимся</h2>
+      <p class="mt-5 text-mist/80 leading-relaxed">Мы не публикуем «волшебные гарантии» — вместо них открываем конкретику: состав команды, реальные кейсы и позиции, которые заняли наши юристы в арбитраже.</p>
+      <div class="mt-8 border-l-2 border-gold pl-5">
+        <p class="font-serif text-white text-lg leading-relaxed">«Проиграть дело — не позор. Позор — не объяснить клиенту, почему так вышло».</p>
+        <p class="mt-2 text-sm text-mist/70">Андрей Соловьёв, управляющий партнёр</p>
+      </div>
+    </div>
+
+    <div id="regaliaAccordion" class="divide-y divide-navy-line border-y border-navy-line">
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="reg-panel-1">
+          <span class="font-serif text-lg text-white">Команда и аттестаты</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="reg-panel-1" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">26 юристов, из них 9 — кандидаты юридических наук и адвокаты с опытом более 12 лет. Все специалисты подтверждают квалификацию ежегодно: аттестаты Минюста РФ, членство в Адвокатской палате Москвы и Ассоциации антикризисных управляющих.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="reg-panel-2">
+          <span class="font-serif text-lg text-white">Кейс: возврат 214 млн ₽ по договору подряда</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="reg-panel-2" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Производственная компания не получила оплату по контракту на 214 млн ₽. За 7 месяцев прошли три инстанции, обеспечили арест счетов ответчика и добились полного взыскания с процентами. Итог для клиента: возвращены оборотные средства, с него списано 4% гонорара успеха.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="reg-panel-3">
+          <span class="font-serif text-lg text-white">Кейс: корпоративный конфликт вокруг 49% доли</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="reg-panel-3" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Миноритарный партнёр IT-компании блокировал стратегические сделки. Провели due diligence, оспорили ряд решений общего собрания и вышли на выгодную куплю-продажу доли за 4 месяца — без многолетней войны в судах.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="reg-panel-4">
+          <span class="font-serif text-lg text-white">Кейс: снижение налоговых доначислений на 63%</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="reg-panel-4" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">После выездной проверки оптовой торговой компании ФНС доначислила 48 млн ₽ налогов и штрафов. Подготовленная правовая позиция и три заседания УФНС позволили снизить требования до 17,7 млн ₽, часть решений отменена полностью.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="reg-panel-5">
+          <span class="font-serif text-lg text-white">Публикации и признание</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="reg-panel-5" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Партнёры агентства — эксперты колонки «РГ.ru» и журнала «Закон». Дважды входили в рейтинг «Правовые фирмы года» по корпоративным спорам в Москве. Регулярно выступаем на конференциях ЮФ УрФУ и МГЮА.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЭТАПЫ РАБОТЫ ============ -->
+<section id="steps" class="bg-paper text-navy-deep py-16 lg:py-24">
+  <div class="max-w-shell mx-auto px-4 sm:px-6">
+    <p class="text-[11px] tracking-[0.35em] uppercase text-gold-dim mb-4">Как мы работаем</p>
+    <h2 class="font-serif text-3xl lg:text-4xl mb-12">От заявки до результата — четыре шага</h2>
+    <ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-navy/15 border border-navy/15">
+      <li class="bg-paper p-7">
+        <span class="font-serif text-gold-dim text-4xl">I</span>
+        <h3 class="font-serif text-lg mt-4">Заявка и созвон</h3>
+        <p class="mt-2 text-sm leading-relaxed text-navy/70">Отвечаем в течение 15 минут в рабочее время, уточняем обстоятельства и называем предварительные перспективы.</p>
+      </li>
+      <li class="bg-paper p-7">
+        <span class="font-serif text-gold-dim text-4xl">II</span>
+        <h3 class="font-serif text-lg mt-4">Аудит документов</h3>
+        <p class="mt-2 text-sm leading-relaxed text-navy/70">Изучаем договоры, переписку и практику по вашему спору. Фиксируем стратегию и смету работ без скрытых пунктов.</p>
+      </li>
+      <li class="bg-paper p-7">
+        <span class="font-serif text-gold-dim text-4xl">III</span>
+        <h3 class="font-serif text-lg mt-4">Ведение дела</h3>
+        <p class="mt-2 text-sm leading-relaxed text-navy/70">Готовим претензии и иски, представляем интересы в судах и госорганах. Отчёт о каждом процессуальном шаге — в тот же день.</p>
+      </li>
+      <li class="bg-paper p-7">
+        <span class="font-serif text-gold-dim text-4xl">IV</span>
+        <h3 class="font-serif text-lg mt-4">Результат и prevention</h3>
+        <p class="mt-2 text-sm leading-relaxed text-navy/70">После решения помогаем с исполнительным производством и внедряем меры, чтобы спор не повторился.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<section class="py-16 lg:py-24">
+  <div class="max-w-shell mx-auto px-4 sm:px-6">
+    <p class="text-[11px] tracking-[0.35em] uppercase text-gold mb-4">Отзывы клиентов</p>
+    <h2 class="font-serif text-3xl lg:text-4xl text-white mb-12">Что говорят те, кто уже прошёл через наши залы суда</h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <figure class="border border-navy-line p-7 bg-navy-soft/30">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="text-gold" aria-hidden="true"><path d="M9 7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3H4m15-11h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3h-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <blockquote class="mt-4 text-sm leading-relaxed text-mist/90">«Взыскали долг 12 млн ₽ с поставщика, который годами тянул дела. Отчёты получала каждую неделю — всегда знала, что происходит».</blockquote>
+        <figcaption class="mt-5 pt-4 border-t border-navy-line text-sm"><span class="text-white font-medium">Марина К.</span><span class="block text-mist/60 mt-0.5">директор оптовой компании, Москва</span></figcaption>
+      </figure>
+      <figure class="border border-navy-line p-7 bg-navy-soft/30">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="text-gold" aria-hidden="true"><path d="M9 7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3H4m15-11h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3h-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <blockquote class="mt-4 text-sm leading-relaxed text-mist/90">«Развод с разделом квартиры и двумя детьми казался тупиком. «Правовед» уложил всё за три месяца, без единого лишнего суда».</blockquote>
+        <figcaption class="mt-5 pt-4 border-t border-navy-line text-sm"><span class="text-white font-medium">Дмитрий О.</span><span class="block text-mist/60 mt-0.5">клиент семейной практики</span></figcaption>
+      </figure>
+      <figure class="border border-navy-line p-7 bg-navy-soft/30">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="text-gold" aria-hidden="true"><path d="M9 7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3H4m15-11h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v3h-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <blockquote class="mt-4 text-sm leading-relaxed text-mist/90">«Ведут нашу группу компаний с 2019 года: договоры, проверки, трудовые споры. За это время — ни одного проигранного дела».</blockquote>
+        <figcaption class="mt-5 pt-4 border-t border-navy-line text-sm"><span class="text-white font-medium">Сергей В.</span><span class="block text-mist/60 mt-0.5">управляющий сетью кафе</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФОРМА КОНСУЛЬТАЦИИ ============ -->
+<section id="consult" class="bg-paper text-navy-deep py-16 lg:py-24">
+  <div class="max-w-shell mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-start">
+    <div>
+      <p class="text-[11px] tracking-[0.35em] uppercase text-gold-dim mb-4">Первая консультация — 0 ₽</p>
+      <h2 class="font-serif text-3xl lg:text-4xl leading-snug">Расскажите о своей ситуации — оценим перспективы бесплатно</h2>
+      <ul class="mt-8 space-y-4 text-sm leading-relaxed">
+        <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-gold-dim" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Честно скажем, есть ли шанс выиграть, — без «продажи воздуха».</li>
+        <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-gold-dim" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Назовём вилку стоимости и сроков ещё до заключения договора.</li>
+        <li class="flex gap-3"><svg class="shrink-0 mt-0.5 text-gold-dim" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Конфиденциальность гарантируем: данные не покидают агентство.</li>
+      </ul>
+      <div class="mt-10 border-t border-navy/15 pt-6 text-sm text-navy/70 leading-relaxed">
+        <p class="text-navy font-semibold">Офис в Москве:</p>
+        <p class="mt-1">ул. Тверская, 12, офис 407 · м. «Тверская», 3 минуты пешком</p>
+        <p class="mt-1">Пн–пт 9:00–20:00, сб 10:00–16:00</p>
+      </div>
+    </div>
+
+    <form id="consultForm" class="bg-white border border-navy/15 border-t-2 border-t-gold p-7 sm:p-9" novalidate>
+      <h3 class="font-serif text-2xl text-navy">Заявка на бесплатную консультацию</h3>
+      <p class="mt-2 text-sm text-navy/60">Заполните форму — перезвоним в течение 15 минут.</p>
+
+      <div class="mt-7 space-y-5" id="field-name">
+        <label for="clientName" class="block text-sm font-medium text-navy">Как к вам обращаться?</label>
+        <input id="clientName" name="name" type="text" autocomplete="name" placeholder="Например, Елена" class="mt-2 w-full h-12 px-4 bg-paper border border-navy/25 text-navy placeholder-navy/40 focus:outline-none focus:border-gold-dim focus:ring-1 focus:ring-gold-dim transition-colors">
+        <p class="field-err mt-2 text-sm text-red-700" id="nameErr">Пожалуйста, укажите имя — хотя бы 2 буквы.</p>
+      </div>
+
+      <div class="mt-5" id="field-phone">
+        <label for="clientPhone" class="block text-sm font-medium text-navy">Телефон для звонка</label>
+        <input id="clientPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="mt-2 w-full h-12 px-4 bg-paper border border-navy/25 text-navy placeholder-navy/40 focus:outline-none focus:border-gold-dim focus:ring-1 focus:ring-gold-dim transition-colors">
+        <p class="field-err mt-2 text-sm text-red-700" id="phoneErr">Введите номер полностью: не менее 10 цифр.</p>
+      </div>
+
+      <div class="mt-5" id="field-topic">
+        <label for="clientTopic" class="block text-sm font-medium text-navy">Тема обращения</label>
+        <select id="clientTopic" name="topic" class="mt-2 w-full h-12 px-4 bg-paper border border-navy/25 text-navy focus:outline-none focus:border-gold-dim focus:ring-1 focus:ring-gold-dim transition-colors">
+          <option>Корпоративное право</option>
+          <option>Арбитражный спор</option>
+          <option>Семейный спор</option>
+          <option>Недвижимость</option>
+          <option>Налоги</option>
+          <option>Трудовой спор</option>
+          <option>Другое</option>
+        </select>
+      </div>
+
+      <div class="mt-5">
+        <label for="clientMsg" class="block text-sm font-medium text-navy">Коротко о ситуации <span class="font-normal text-navy/50">(необязательно)</span></label>
+        <textarea id="clientMsg" name="message" rows="3" placeholder="Пара предложений — и юрист подготовится к звонку" class="mt-2 w-full px-4 py-3 bg-paper border border-navy/25 text-navy placeholder-navy/40 focus:outline-none focus:border-gold-dim focus:ring-1 focus:ring-gold-dim transition-colors resize-y"></textarea>
+      </div>
+
+      <button type="submit" class="mt-7 w-full min-h-[48px] bg-navy text-white font-semibold tracking-wide hover:bg-navy-soft transition-colors">Отправить заявку</button>
+      <p class="mt-4 text-[12px] leading-relaxed text-navy/55">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это демонстрационная форма: данные никуда не отправляются.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-16 lg:py-24">
+  <div class="max-w-shell mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1.5fr] gap-12">
+    <div>
+      <p class="text-[11px] tracking-[0.35em] uppercase text-gold mb-4">Частые вопросы</p>
+      <h2 class="font-serif text-3xl lg:text-4xl text-white leading-snug">Отвечаем на то, о чём спрашивают чаще всего</h2>
+      <p class="mt-5 text-mist/80 leading-relaxed">Не нашли свой вопрос? Напишите его в форме выше — юрист практики ответит в день обращения.</p>
+    </div>
+    <div id="faqAccordion" class="divide-y divide-navy-line border-y border-navy-line">
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faq-panel-1">
+          <span class="font-medium text-white">Консультация действительно бесплатная?</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-panel-1" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Да. Первичная консультация длительностью до 40 минут — очно в офисе на Тверской или по видеосвязи — не стоит ничего и ни к чему не обязывает. Оплата возникает только если вы подписываете договор на ведение дела.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faq-panel-2">
+          <span class="font-medium text-white">Вы работаете только с Москвой?</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-panel-2" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Офис находится в Москве, но дела мы ведём по всей России: представляем интересы в арбитражных судах округов, у ФНС и в госорганах любого региона. Дистанционный формат согласования решений отработан за 18 лет.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faq-panel-3">
+          <span class="font-medium text-white">Из чего складывается стоимость дела?</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-panel-3" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Из объёма работы и категории спора. После бесплатной консультации вы получаете фиксированную смету: что именно входит в цену, какие есть дополнительные опции (например, обеспечительные меры) и итоговая вилка. По требованию заключаем договор с гонораром успеха.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faq-panel-4">
+          <span class="font-medium text-white">Что нужно принести на первую встречу?</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-panel-4" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Если документы под рукой — договоры, переписку, претензии, судебные письма. Если нет — приходите с рассказом: юрист сам запросит недостающее и подскажет, что собрать. Онлайн-консультации проходят по защищённому каналу.</p></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn w-full flex items-center justify-between gap-4 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faq-panel-5">
+          <span class="font-medium text-white">Гарантируете ли вы выигрыш дела?</span>
+          <svg class="acc-chev shrink-0 text-gold" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faq-panel-5" class="acc-panel" role="region">
+          <div><p class="pb-6 text-sm leading-relaxed text-mist/85">Нет — и честно вам скажем, если перспектив немного. По закону юрист не может гарантировать решение суда. Мы гарантируем другое: профессиональную стратегию, еженедельную отчётность и полное информирование о каждом шаге.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA-БАННЕР ============ -->
+<section class="border-y border-gold/40 bg-navy-deep">
+  <div class="max-w-shell mx-auto px-4 sm:px-6 py-14 lg:py-16 flex flex-col lg:flex-row items-start lg:items-center gap-8 justify-between">
+    <div class="max-w-xl">
+      <h2 class="font-serif text-2xl lg:text-3xl text-white leading-snug">Каждый день промедления ослабляет вашу позицию</h2>
+      <p class="mt-3 text-mist/80 text-sm leading-relaxed">Сроки исковой давности, обеспечительные меры, претензионные порядки — в спорах важны детали. Начните с бесплатной оценки: это 40 минут и ноль рублей.</p>
+    </div>
+    <a href="#consult" class="shrink-0 inline-flex items-center justify-center min-h-[48px] px-10 bg-gold text-navy font-semibold tracking-wide hover:bg-gold-bright transition-colors">Записаться на консультацию</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ФУТЕР ============ -->
+<footer id="contacts" class="bg-navy-deep border-t border-navy-line">
+  <div class="max-w-shell mx-auto px-4 sm:px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <p class="font-serif text-xl text-white">Правовед</p>
+      <p class="mt-3 text-sm text-mist/70 leading-relaxed">Юридическое агентство полного цикла. Работаем на результат с 2007 года.</p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.25em] text-gold mb-4">Контакты</p>
+      <ul class="space-y-2 text-sm text-mist/80">
+        <li>Москва, ул. Тверская, 12, офис 407</li>
+        <li><a href="tel:+74951234567" class="hover:text-gold transition-colors">+7 (495) 123-45-67</a></li>
+        <li><a href="mailto:info@praveded.ru" class="hover:text-gold transition-colors">info@praveded.ru</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.25em] text-gold mb-4">Разделы</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#practices" class="text-mist/80 hover:text-gold transition-colors">Практики</a></li>
+        <li><a href="#regalia" class="text-mist/80 hover:text-gold transition-colors">Регалии и кейсы</a></li>
+        <li><a href="#faq" class="text-mist/80 hover:text-gold transition-colors">Вопросы и ответы</a></li>
+        <li><a href="#consult" class="text-mist/80 hover:text-gold transition-colors">Консультация</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.25em] text-gold mb-4">Режим работы</p>
+      <ul class="space-y-2 text-sm text-mist/80">
+        <li>Пн–пт: 9:00–20:00</li>
+        <li>Сб: 10:00–16:00</li>
+        <li>Вс: по договорённости</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-navy-line">
+    <div class="max-w-shell mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-[12px] text-mist/60">
+      <p>© 2007–2026 Юридическое агентство «Правовед»</p>
+      <p class="text-gold/70">Демонстрационный сайт-пример. Все данные вымышленные.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ ТОСТ ============ -->
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-[60] max-w-[92vw] sm:max-w-md bg-navy-soft border border-gold text-white text-sm leading-relaxed px-6 py-4 shadow-2xl">
+  <span class="text-gold font-semibold">Демонстрационный режим:</span> реальная заявка уйдёт владельцу студии.
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Бургер-меню ---------- */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var burgerIcon = document.getElementById('burgerIcon');
+
+  function setMenu(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burgerIcon.innerHTML = open
+      ? '<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
+      : '<path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+  }
+
+  burgerBtn.addEventListener('click', function () {
+    setMenu(mobileMenu.classList.contains('hidden'));
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+
+  /* ---------- Универсальный аккордеон ---------- */
+  function initAccordion(rootId) {
+    var root = document.getElementById(rootId);
+    if (!root) { return; }
+    root.querySelectorAll('.acc-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.acc-item');
+        var isOpen = item.classList.contains('open');
+        root.querySelectorAll('.acc-item.open').forEach(function (other) {
+          other.classList.remove('open');
+          other.querySelector('.acc-btn').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  initAccordion('regaliaAccordion');
+  initAccordion('faqAccordion');
+
+  /* ---------- Форма консультации ---------- */
+  var form = document.getElementById('consultForm');
+  var nameWrap = document.getElementById('field-name');
+  var phoneWrap = document.getElementById('field-phone');
+  var nameInput = document.getElementById('clientName');
+  var phoneInput = document.getElementById('clientPhone');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function digitsCount(value) {
+    return (value.match(/\d/g) || []).length;
+  }
+
+  function validateName() {
+    var ok = nameInput.value.trim().length >= 2;
+    nameWrap.classList.toggle('field-invalid', !ok);
+    return ok;
+  }
+
+  function validatePhone() {
+    var ok = digitsCount(phoneInput.value) >= 10;
+    phoneWrap.classList.toggle('field-invalid', !ok);
+    return ok;
+  }
+
+  nameInput.addEventListener('input', function () {
+    if (nameWrap.classList.contains('field-invalid')) { validateName(); }
+  });
+  phoneInput.addEventListener('input', function () {
+    if (phoneWrap.classList.contains('field-invalid')) { validatePhone(); }
+  });
+
+  function showToast() {
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () {
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 4500);
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var nameOk = validateName();
+    var phoneOk = validatePhone();
+    if (!nameOk) { nameInput.focus(); return; }
+    if (!phoneOk) { phoneInput.focus(); return; }
+    form.reset();
+    nameWrap.classList.remove('field-invalid');
+    phoneWrap.classList.remove('field-invalid');
+    showToast();
+  });
+})();
+</script>
+</body>
+</html>

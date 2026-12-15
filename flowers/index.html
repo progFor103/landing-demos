@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бутик — флористический бутик в Москве: авторские букеты с доставкой день в день</title>
+<meta name="description" content="Флористический бутик «Бутик» в Москве: авторские букеты из свежих цветов, доставка день в день по Москве и области. Соберём букет под повод и бюджет — онлайн за 2 минуты.">
+<meta property="og:title" content="Цветочный бутик «Бутик» — авторские букеты в Москве">
+<meta property="og:description" content="Свежие сезонные цветы, авторская композиция, доставка день в день по Москве. Закажите букет онлайн.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4c0519">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c0519'/%3E%3Cg fill='none' stroke='%23f9a8d4' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 52V26'/%3E%3Cpath d='M32 34c-6-2-10-7-10-13 6 0 11 4 13 9'/%3E%3Cpath d='M32 34c6-2 10-7 10-13-6 0-11 4-13 9'/%3E%3Ccircle cx='32' cy='18' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        bordeaux: { DEFAULT: '#4c0519', deep: '#380412', soft: '#6d1230', mist: '#f7eef2' },
+        blush: { DEFAULT: '#f9a8d4', soft: '#fce7f3', deep: '#ec4899' },
+        cream: '#fdf9fa',
+        ink: '#2a1119'
+      },
+      fontFamily: {
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Nunito Sans"', 'system-ui', 'sans-serif']
+      },
+      borderRadius: { petal: '999px 999px 24px 24px', card: '28px 28px 28px 6px' },
+      boxShadow: {
+        soft: '0 18px 40px -18px rgba(76,5,25,.35)',
+        lift: '0 26px 54px -20px rgba(76,5,25,.45)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { text-rendering: optimizeLegibility; }
+  .faq-item[aria-expanded="true"] + .faq-body { grid-template-rows: 1fr; }
+  .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .faq-body > div { overflow: hidden; }
+  .faq-item svg { transition: transform .3s ease; }
+  .faq-item[aria-expanded="true"] svg { transform: rotate(45deg); }
+  .card-bouquet { transition: transform .35s ease, box-shadow .35s ease; }
+  .card-bouquet:hover { transform: translateY(-6px); box-shadow: 0 26px 54px -20px rgba(76,5,25,.45); }
+  .toast { transform: translateY(140%); transition: transform .4s cubic-bezier(.2,.9,.3,1.1); }
+  .toast.show { transform: translateY(0); }
+  .field-err { display: none; }
+  .invalid .field-err { display: block; }
+  .invalid input { border-color: #b91c1c; }
+  input[type="date"] { min-height: 44px; }
+  .stem-line { stroke-dasharray: 6 8; animation: drift 14s linear infinite; }
+  @keyframes drift { to { stroke-dashoffset: -280; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .stem-line { animation: none; }
+    .card-bouquet, .toast, .faq-body, .faq-item svg { transition: none; }
+  }
+</style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased overflow-x-hidden">
+
+<!-- ======= ШАПКА ======= -->
+<header class="sticky top-0 z-50 bg-bordeaux-deep/95 backdrop-blur border-b border-blush/20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-3 min-h-[44px]" aria-label="Бутик — на главную">
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" stroke="#f9a8d4" stroke-width="2.5"/>
+        <g stroke="#f9a8d4" stroke-width="2.5" stroke-linecap="round">
+          <path d="M32 50V26"/>
+          <path d="M32 34c-6-2-10-7-10-13 6 0 11 4 13 9"/>
+          <path d="M32 34c6-2 10-7 10-13-6 0-11 4-13 9"/>
+          <circle cx="32" cy="17" r="4"/>
+        </g>
+      </svg>
+      <span class="font-display text-2xl sm:text-[26px] font-semibold tracking-wide text-blush-soft leading-none">Бутик</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[15px] font-semibold text-blush-soft/90" aria-label="Основная навигация">
+      <a class="hover:text-blush min-h-[44px] inline-flex items-center" href="#bouquets">Букеты</a>
+      <a class="hover:text-blush min-h-[44px] inline-flex items-center" href="#services">Услуги</a>
+      <a class="hover:text-blush min-h-[44px] inline-flex items-center" href="#steps">Как мы работаем</a>
+      <a class="hover:text-blush min-h-[44px] inline-flex items-center" href="#reviews">Отзывы</a>
+      <a class="hover:text-blush min-h-[44px] inline-flex items-center" href="#faq">Вопросы</a>
+      <a href="#order" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-blush text-bordeaux-deep font-bold hover:bg-blush-soft transition-colors">Заказать букет</a>
+    </nav>
+    <button id="burgerBtn" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-blush/40 text-blush" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+      <svg id="burgerIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-blush/20 bg-bordeaux-deep">
+    <nav class="px-4 py-3 flex flex-col text-blush-soft font-semibold" aria-label="Мобильная навигация">
+      <a class="py-3 min-h-[44px] flex items-center border-b border-blush/10" href="#bouquets">Букеты</a>
+      <a class="py-3 min-h-[44px] flex items-center border-b border-blush/10" href="#services">Услуги</a>
+      <a class="py-3 min-h-[44px] flex items-center border-b border-blush/10" href="#steps">Как мы работаем</a>
+      <a class="py-3 min-h-[44px] flex items-center border-b border-blush/10" href="#reviews">Отзывы</a>
+      <a class="py-3 min-h-[44px] flex items-center border-b border-blush/10" href="#faq">Вопросы</a>
+      <a class="mt-3 mb-2 inline-flex items-center justify-center min-h-[48px] rounded-full bg-blush text-bordeaux-deep font-bold" href="#order">Заказать букет</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======= ГЕРОЙ ======= -->
+<section class="relative bg-bordeaux text-blush-soft overflow-hidden">
+  <svg class="absolute inset-0 w-full h-full opacity-[.16]" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#f9a8d4" stroke-width="1.6" stroke-linecap="round">
+    <path class="stem-line" d="M-20 520 C 180 430, 260 560, 420 470 S 700 380, 900 460 1200 540, 1470 440"/>
+    <path d="M120 640 C 140 520, 110 430, 170 330 M170 330 c-24-6-40-24-42-48 24 2 42 18 46 40 M170 330 c22-10 34-30 34-54-22 4-38 22-40 44"/>
+    <path d="M300 640 C 310 560, 290 500, 330 430 M330 430 c-20-4-34-20-36-40 20 2 34 16 38 34 M330 430 c18-8 28-24 28-44-18 4-32 18-34 36"/>
+    <path d="M1240 640 C 1250 540, 1220 450, 1280 360 M1280 360 c-26-6-44-26-46-52 26 2 46 20 50 44 M1280 360 c24-10 38-32 38-58-24 4-42 24-44 48"/>
+    <path d="M1360 640 C 1366 570, 1348 510, 1384 448 M1384 448 c-18-4-30-18-32-36 18 2 30 14 34 30"/>
+    <g transform="translate(1050,120)">
+      <circle r="26"/>
+      <circle r="40" opacity=".55"/>
+      <path d="M0 26 C 6 60, -4 92, 2 128 M2 60 c14-4 26-16 28-32 M2 84 c-12-4-22-14-24-28"/>
+    </g>
+    <g transform="translate(180,110)" opacity=".8">
+      <path d="M0 130 C 4 90, -6 56, 8 22 M8 22 c-14-2-24-14-25-28 14 1 24 12 26 25 M8 22 c12-6 20-18 20-32-13 2-23 14-25 27"/>
+    </g>
+    <path d="M540 90 q 30 -34 60 0 q -30 34 -60 0 Z M570 90 v .01" opacity=".7"/>
+    <path d="M760 560 q 26 -30 52 0 q -26 30 -52 0 Z"/>
+  </svg>
+
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-28 grid lg:grid-cols-[1.15fr,.85fr] gap-12 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-blush/40 px-4 py-1.5 text-[13px] font-bold uppercase tracking-[.14em] text-blush">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Москва · Пятница-Патриаршие, 128282
+      </p>
+      <h1 class="mt-6 font-display font-semibold text-[42px] leading-[1.05] sm:text-6xl lg:text-[68px] text-blush-soft">
+        Букеты, которые <em class="not-italic text-blush">переждают</em> вас
+      </h1>
+      <p class="mt-5 text-lg sm:text-xl text-blush-soft/85 max-w-xl leading-relaxed">
+        Флористический бутик «Бутик» собирает авторские композиции из свежих сезонных цветов.
+        Доставка по Москве <strong class="text-blush">день в день</strong> — закажите до 14:00 и получите цветы сегодня.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#order" class="inline-flex items-center justify-center min-h-[52px] px-8 py-3 rounded-full bg-blush text-bordeaux-deep font-extrabold text-[16px] hover:bg-blush-soft transition-colors shadow-lift">Собрать букет</a>
+        <a href="#bouquets" class="inline-flex items-center justify-center min-h-[52px] px-8 py-3 rounded-full border border-blush/50 text-blush-soft font-bold hover:bg-blush/10 transition-colors">Готовые букеты</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 max-w-md gap-4 text-center sm:text-left">
+        <div><dt class="font-display text-3xl font-semibold text-blush">9 лет</dt><dd class="text-[13px] text-blush-soft/70">собираем букеты в Москве</dd></div>
+        <div><dt class="font-display text-3xl font-semibold text-blush">1200+</dt><dd class="text-[13px] text-blush-soft/70">доставок в день пикового сезона</dd></div>
+        <div><dt class="font-display text-3xl font-semibold text-blush">4.9</dt><dd class="text-[13px] text-blush-soft/70">средняя оценка по отзывам</dd></div>
+      </dl>
+    </div>
+
+    <!-- Бутон-композиция в вазе: inline SVG -->
+    <div class="relative mx-auto w-full max-w-sm" aria-hidden="true">
+      <div class="rounded-petal bg-bordeaux-soft/40 border border-blush/30 p-6 sm:p-8">
+        <svg viewBox="0 0 300 340" class="w-full h-auto" fill="none" stroke="#f9a8d4" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke-width="2.4">
+            <path d="M150 330 V150"/>
+            <path d="M150 220 C 118 214, 96 192, 92 160 C 124 162, 148 184, 152 214"/>
+            <path d="M150 196 C 182 190, 204 168, 208 136 C 176 138, 152 160, 148 190"/>
+          </g>
+          <g stroke-width="2.2" opacity=".9">
+            <path d="M92 330 C 84 260, 62 220, 74 156"/>
+            <path d="M74 156 c-16-4-26-18-27-35 17 2 28 15 30 31 M74 156 c15-7 24-21 24-38-16 3-27 16-28 32"/>
+            <path d="M210 330 C 218 262, 240 224, 228 160"/>
+            <path d="M228 160 c16-4 26-18 27-35-17 2-28 15-30 31 M228 160 c-15-7-24-21-24-38 16 3 27 16 28 32"/>
+          </g>
+          <g stroke-width="2.6">
+            <circle cx="150" cy="118" r="34"/>
+            <path d="M150 84 c-10 8-16 20-16 34 0 14 6 26 16 34 M150 84 c10 8 16 20 16 34 0 14-6 26-16 34 M116 118 h68"/>
+            <circle cx="150" cy="118" r="10" fill="#4c0519"/>
+          </g>
+          <g stroke-width="2">
+            <path d="M74 156 C 60 130, 60 108, 70 88" opacity=".7"/>
+            <path d="M228 160 C 242 134, 242 112, 232 92" opacity=".7"/>
+          </g>
+          <g stroke-width="2.4" opacity=".85">
+            <path d="M96 268 q 12 -14 24 0 q -12 14 -24 0 Z"/>
+            <path d="M184 288 q 12 -14 24 0 q -12 14 -24 0 Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-blush text-bordeaux-deep font-extrabold text-sm px-5 py-2.5 shadow-lift inline-flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Доставка сегодня · от 90 минут по Москве
+      </div>
+    </div>
+  </div>
+
+  <svg class="block w-full" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q 360 0 720 34 T 1440 20 V60 Z" fill="#fdf9fa"/></svg>
+</section>
+
+<!-- ======= БУКЕТЫ: КАРТОЧКИ ======= -->
+<section id="bouquets" class="py-16 sm:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-[13px] font-extrabold uppercase tracking-[.18em] text-bordeaux-soft">Витрина бутика</p>
+        <h2 class="mt-2 font-display font-semibold text-4xl sm:text-5xl text-bordeaux">Готовые букеты дня</h2>
+      </div>
+      <p class="text-ink/70 max-w-sm">Собираем утром из поставки с Даньковского рынка. Пока букет в наличии — он и стоит на витрине.</p>
+    </div>
+
+    <div id="bouquetGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <article class="card-bouquet bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden flex flex-col">
+        <div class="relative bg-bordeaux-mist px-6 pt-6">
+          <span class="absolute top-4 right-4 rounded-full bg-bordeaux text-blush-soft text-[12px] font-extrabold px-3 py-1.5">Хит</span>
+          <svg viewBox="0 0 200 150" class="w-full h-36" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M70 140 V78 M100 140 V64 M130 140 V84"/>
+            <circle cx="70" cy="62" r="16"/><circle cx="100" cy="46" r="18"/><circle cx="130" cy="66" r="15"/>
+            <circle cx="70" cy="62" r="4" fill="#f9a8d4"/><circle cx="100" cy="46" r="5" fill="#f9a8d4"/><circle cx="130" cy="66" r="4" fill="#f9a8d4"/>
+            <path d="M85 104 C 74 98, 66 88, 64 76 M115 100 C 126 94, 134 86, 136 74"/>
+            <path d="M88 140 C 96 132, 104 132, 112 140"/>
+          </svg>
+        </div>
+        <div class="p-6 flex flex-col grow">
+          <h3 class="font-display text-2xl font-semibold text-bordeaux">Пудровая соната</h3>
+          <p class="mt-2 text-[15px] text-ink/70 grow">Пионовидная роза, эустома и матиолла в пудровой гамме. Ароматная, нежная — часто уезжает как подарок маме.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <p class="font-display text-3xl font-bold text-bordeaux">4 900 <span class="text-lg font-semibold text-ink/60">₽</span></p>
+            <button data-order="Пудровая соната — 4 900 ₽" class="pick-bouquet inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-bordeaux text-blush-soft font-bold hover:bg-bordeaux-soft transition-colors">В заказ</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-bouquet bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden flex flex-col">
+        <div class="relative bg-bordeaux-mist px-6 pt-6">
+          <svg viewBox="0 0 200 150" class="w-full h-36" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M100 140 V70"/>
+            <path d="M100 100 C 84 96, 72 84, 70 68 M100 92 C 116 88, 128 76, 130 60"/>
+            <g stroke="#f9a8d4" stroke-width="2.4">
+              <path d="M100 70 c-14 0-24-10-24-22 0-10 8-18 14-22-2 8 2 12 10 12 8 0 12-4 10-12 6 4 14 12 14 22 0 12-10 22-24 22Z" fill="none"/>
+              <circle cx="100" cy="42" r="5"/>
+            </g>
+            <path d="M70 68 c-10-2-16-10-16-20 M130 60 c10-2 16-10 16-20" opacity=".7"/>
+            <path d="M60 116 h80 M66 128 h68" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="p-6 flex flex-col grow">
+          <h3 class="font-display text-2xl font-semibold text-bordeaux">Бордовый бархат</h3>
+          <p class="mt-2 text-[15px] text-ink/70 grow">Кустовые розы глубокого бордо, ветва сирени и эвкалипт. Строгая классика для тех, кто любит без лишнего.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <p class="font-display text-3xl font-bold text-bordeaux">6 200 <span class="text-lg font-semibold text-ink/60">₽</span></p>
+            <button data-order="Бордовый бархат — 6 200 ₽" class="pick-bouquet inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-bordeaux text-blush-soft font-bold hover:bg-bordeaux-soft transition-colors">В заказ</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-bouquet bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden flex flex-col">
+        <div class="relative bg-bordeaux-mist px-6 pt-6">
+          <span class="absolute top-4 right-4 rounded-full bg-blush text-bordeaux-deep text-[12px] font-extrabold px-3 py-1.5">Сезон</span>
+          <svg viewBox="0 0 200 150" class="w-full h-36" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M64 140 C 60 110, 58 96, 66 76 M100 140 V80 M136 140 C 140 110, 142 96, 134 76"/>
+            <g stroke="#f9a8d4" stroke-width="2.4">
+              <path d="M66 76 c-12-8-14-24-6-36 10 8 14 24 8 36Z M66 76 c10-10 10-26 2-38"/>
+              <path d="M134 76 c12-8 14-24 6-36-10 8-14 24-8 36Z M134 76 c-10-10-10-26-2-38"/>
+            </g>
+            <circle cx="100" cy="60" r="20"/><circle cx="100" cy="60" r="6" fill="#f9a8d4"/>
+            <path d="M100 40 v-8 M84 46 l-6-6 M116 46 l6-6" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="p-6 flex flex-col grow">
+          <h3 class="font-display text-2xl font-semibold text-bordeaux">Сад в декабре</h3>
+          <p class="mt-2 text-[15px] text-ink/70 grow">Гортензия, ранункулюс и пуансеттия — зимний сад в коробке-шляпе. Живёт до двух недель при правильном срезе.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <p class="font-display text-3xl font-bold text-bordeaux">7 400 <span class="text-lg font-semibold text-ink/60">₽</span></p>
+            <button data-order="Сад в декабре — 7 400 ₽" class="pick-bouquet inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-bordeaux text-blush-soft font-bold hover:bg-bordeaux-soft transition-colors">В заказ</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-bouquet bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden flex flex-col">
+        <div class="relative bg-bordeaux-mist px-6 pt-6">
+          <svg viewBox="0 0 200 150" class="w-full h-36" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M100 140 C 100 110, 100 96, 100 84"/>
+            <g stroke="#f9a8d4" stroke-width="2.4">
+              <path d="M100 84 C 76 84, 62 66, 66 44 C 88 42, 102 58, 102 78"/>
+              <path d="M100 84 C 124 84, 138 66, 134 44 C 112 42, 98 58, 98 78"/>
+            </g>
+            <path d="M84 112 q 16 -10 32 0" opacity=".6"/>
+            <path d="M100 30 v10 M86 34 l5 8 M114 34 l-5 8" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="p-6 flex flex-col grow">
+          <h3 class="font-display text-2xl font-semibold text-bordeaux">Нежность 37°</h3>
+          <p class="mt-2 text-[15px] text-ink/70 grow">Розовый ранункулюс, диантус и полевой василёк. Компактный букет «поставил и забыл» — стоит на столе весь месяц.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <p class="font-display text-3xl font-bold text-bordeaux">3 300 <span class="text-lg font-semibold text-ink/60">₽</span></p>
+            <button data-order="Нежность 37° — 3 300 ₽" class="pick-bouquet inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-bordeaux text-blush-soft font-bold hover:bg-bordeaux-soft transition-colors">В заказ</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-bouquet bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden flex flex-col">
+        <div class="relative bg-bordeaux-mist px-6 pt-6">
+          <svg viewBox="0 0 200 150" class="w-full h-36" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M76 140 C 74 112, 72 98, 80 82 M124 140 C 126 112, 128 98, 120 82"/>
+            <circle cx="80" cy="64" r="18"/><circle cx="120" cy="64" r="18"/>
+            <path d="M80 46 l0 36 M62 64 h36 M120 46 v36 M102 64 h36" opacity=".55"/>
+            <circle cx="100" cy="44" r="12" fill="#f9a8d4" fill-opacity=".35"/>
+            <path d="M92 116 h16" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="p-6 flex flex-col grow">
+          <h3 class="font-display text-2xl font-semibold text-bordeaux">Дуэт на двоих</h3>
+          <p class="mt-2 text-[15px] text-ink/70 grow">Пара симметричных букетов: кремовая роза и роза в пудре. Свидетельства, предложения руки и сердца или «просто так».</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <p class="font-display text-3xl font-bold text-bordeaux">8 800 <span class="text-lg font-semibold text-ink/60">₽</span></p>
+            <button data-order="Дуэт на двоих — 8 800 ₽" class="pick-bouquet inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-bordeaux text-blush-soft font-bold hover:bg-bordeaux-soft transition-colors">В заказ</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-bouquet bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden flex flex-col">
+        <div class="relative bg-bordeaux-mist px-6 pt-6">
+          <span class="absolute top-4 right-4 rounded-full bg-bordeaux text-blush-soft text-[12px] font-extrabold px-3 py-1.5">До 1 500 ₽</span>
+          <svg viewBox="0 0 200 150" class="w-full h-36" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M100 138 V88"/>
+            <g stroke="#f9a8d4" stroke-width="2.4">
+              <path d="M100 88 c-18 0-30-13-28-30 16-2 30 10 30 26Z"/>
+              <path d="M100 88 c18 0 30-13 28-30-16-2-30 10-30 26Z"/>
+            </g>
+            <circle cx="100" cy="70" r="10"/><circle cx="100" cy="70" r="3" fill="#4c0519"/>
+            <path d="M78 118 q 22 -12 44 0" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="p-6 flex flex-col grow">
+          <h3 class="font-display text-2xl font-semibold text-bordeaux">Маленькая радость</h3>
+          <p class="mt-2 text-[15px] text-ink/70 grow">Сезонный букет из 5 стеблей в крафте. Тот самый «зашёл мимо и зашёл с цветами» — держим на кассе всегда.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <p class="font-display text-3xl font-bold text-bordeaux">1 490 <span class="text-lg font-semibold text-ink/60">₽</span></p>
+            <button data-order="Маленькая радость — 1 490 ₽" class="pick-bouquet inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-bordeaux text-blush-soft font-bold hover:bg-bordeaux-soft transition-colors">В заказ</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======= УСЛУГИ + БЕЙДЖ ДОСТАВКИ ======= -->
+<section id="services" class="py-16 sm:py-24 bg-bordeaux-mist/60">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-[.9fr,1.1fr] gap-12 items-start">
+      <div>
+        <p class="text-[13px] font-extrabold uppercase tracking-[.18em] text-bordeaux-soft">Что умеет бутик</p>
+        <h2 class="mt-2 font-display font-semibold text-4xl sm:text-5xl text-bordeaux">Услуги флориста</h2>
+        <p class="mt-4 text-ink/70 text-lg leading-relaxed">Мы не «точка с гвоздиками»: каждый букет собирается под повод, характер получателя и ваш бюджет — без навязывания «премиум за все 20 тысяч».</p>
+
+        <!-- Бейдж доставки день в день -->
+        <div id="deliveryBadge" class="mt-8 inline-flex items-center gap-4 rounded-card border-2 border-bordeaux bg-white px-6 py-5 shadow-soft" role="status">
+          <span class="relative inline-flex w-12 h-12 shrink-0 items-center justify-center rounded-full bg-bordeaux text-blush">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-blush-deep border-2 border-white" aria-hidden="true"></span>
+          </span>
+          <div>
+            <p class="font-extrabold text-bordeaux text-[17px] leading-tight">Доставка день в день</p>
+            <p class="text-[14px] text-ink/70">Закажите до <strong>14:00</strong> — привезём сегодня с 90 минут. Позже — к утру завтра.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="grid sm:grid-cols-2 gap-5">
+        <li class="bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <h3 class="mt-4 font-display text-xl font-semibold text-bordeaux">Букет по фото или слову</h3>
+          <p class="mt-2 text-[15px] text-ink/70">Пришлите референс в мессенджер — повторим палитру и настроение, подберём свежие аналоги.</p>
+        </li>
+        <li class="bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <h3 class="mt-4 font-display text-xl font-semibold text-bordeaux">Подписка на цветы</h3>
+          <p class="mt-2 text-[15px] text-ink/70">Еженедельный букет домой или в офис — от 2 900 ₽ за доставку, пауза в любой момент.</p>
+        </li>
+        <li class="bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>
+          <h3 class="mt-4 font-display text-xl font-semibold text-bordeaux">Оформление событий</h3>
+          <p class="mt-2 text-[15px] text-ink/70">Свадьбы, презентации, витрины. Арки и флоросцены — от 25 000 ₽, выезд флориста на площадку.</p>
+        </li>
+        <li class="bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8l3 5-7 13L5 8z"/><path d="M5 8h14M12 21 9 8l3-5 3 5-3 13"/></svg>
+          <h3 class="mt-4 font-display text-xl font-semibold text-bordeaux">Коробки и шляпные коробки</h3>
+          <p class="mt-2 text-[15px] text-ink/70">Композиции в крышке с открыткой и надписью. Удобен, если везёте цветы в самолёте.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ЭТАПЫ ======= -->
+<section id="steps" class="py-16 sm:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-[13px] font-extrabold uppercase tracking-[.18em] text-bordeaux-soft">Путь букета</p>
+      <h2 class="mt-2 font-display font-semibold text-4xl sm:text-5xl text-bordeaux">От заявки до вручения</h2>
+    </div>
+    <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <li class="relative bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+        <span class="font-display text-5xl font-bold text-blush" aria-hidden="true">01</span>
+        <h3 class="mt-3 font-bold text-[17px] text-bordeaux">Расскажите о поводе</h3>
+        <p class="mt-2 text-[15px] text-ink/70">Дата, повод, бюджет и человек, который получит букет. В форме ниже или по телефону.</p>
+      </li>
+      <li class="relative bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+        <span class="font-display text-5xl font-bold text-blush" aria-hidden="true">02</span>
+        <h3 class="mt-3 font-bold text-[17px] text-bordeaux">Флорист собирает макет</h3>
+        <p class="mt-2 text-[15px] text-ink/70">Присылаем фото композиции до сборки — правим палитру и размер, пока не понравится.</p>
+      </li>
+      <li class="relative bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+        <span class="font-display text-5xl font-bold text-blush" aria-hidden="true">03</span>
+        <h3 class="mt-3 font-bold text-[17px] text-bordeaux">Свежая срезка утром</h3>
+        <p class="mt-2 text-[15px] text-ink/70">Работаем только с поставкой сегодняшнего дня: всё, что не продалось вчера, в букеты не идёт.</p>
+      </li>
+      <li class="relative bg-white rounded-card border border-bordeaux/10 p-6 shadow-soft">
+        <span class="font-display text-5xl font-bold text-blush" aria-hidden="true">04</span>
+        <h3 class="mt-3 font-bold text-[17px] text-bordeaux">Курьер и фотоотчёт</h3>
+        <p class="mt-2 text-[15px] text-ink/70">Бережная транспортировка в коробке с водой, вручение в выбранный интервал, фото вам в мессенджер.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======= ОТЗЫВЫ ======= -->
+<section id="reviews" class="py-16 sm:py-24 bg-bordeaux text-blush-soft overflow-hidden relative">
+  <svg class="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#f9a8d4" stroke-width="1.5" aria-hidden="true">
+    <path d="M-10 320 C 300 240, 600 360, 900 280 S 1300 220, 1460 300"/>
+    <path d="M200 400 C 210 320, 190 260, 230 200 M230 200 c-18-4-30-18-32-36 18 2 30 16 34 32 M230 200 c16-8 26-24 26-42-17 3-29 17-31 34"/>
+    <path d="M1180 400 C 1190 330, 1172 270, 1210 210 M1210 210 c-16-4-27-16-29-32 16 2 27 14 30 29"/>
+  </svg>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-[13px] font-extrabold uppercase tracking-[.18em] text-blush">Говорят клиенты</p>
+      <h2 class="mt-2 font-display font-semibold text-4xl sm:text-5xl text-blush-soft">Отзывы из закрытых чатов и не только</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <figure class="bg-bordeaux-soft/50 border border-blush/25 rounded-card p-7">
+        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="#f9a8d4" stroke-width="2" aria-hidden="true"><path d="M2 20V10C2 5 5 2 10 2M2 10h8v10H2zM16 20V10c0-5 3-8 8-8M16 10h8v10h-8z"/></svg>
+        <blockquote class="mt-4 text-[16px] leading-relaxed text-blush-soft/90">Заказывал «Бордовый бархат» жене на годовщину. Прислали макет ещё утром, вечером привезли ровно к приезду с работы. Жена в восторге — фото прислали сами. Теперь только тут.</blockquote>
+        <figcaption class="mt-5 font-bold text-blush">Андрей, Хамовники</figcaption>
+      </figure>
+      <figure class="bg-bordeaux-soft/50 border border-blush/25 rounded-card p-7">
+        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="#f9a8d4" stroke-width="2" aria-hidden="true"><path d="M2 20V10C2 5 5 2 10 2M2 10h8v10H2zM16 20V10c0-5 3-8 8-8M16 10h8v10h-8z"/></svg>
+        <blockquote class="mt-4 text-[16px] leading-relaxed text-blush-soft/90">Оформляли выпускной в лицее: три арки и оформленная сцена. Уложились в смету, а ещё оставили пару букетов классным руководителям. Дети до сих пор вспоминают запах гортензии.</blockquote>
+        <figcaption class="mt-5 font-bold text-blush">Марина, школьный совет, Замоскворечье</figcaption>
+      </figure>
+      <figure class="bg-bordeaux-soft/50 border border-blush/25 rounded-card p-7">
+        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="#f9a8d4" stroke-width="2" aria-hidden="true"><path d="M2 20V10C2 5 5 2 10 2M2 10h8v10H2zM16 20V10c0-5 3-8 8-8M16 10h8v10h-8z"/></svg>
+        <blockquote class="mt-4 text-[16px] leading-relaxed text-blush-soft/90">Подписка на еженедельные букеты в студию — лучшее, что случилось с нашим офисом. Понравился букет — ставим на паузу, нет — просто приезжает следующий. Без абонементов на год вперёд.</blockquote>
+        <figcaption class="mt-5 font-bold text-blush">Ольга, студия «Чернильница», Таганская</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ЗАКАЗ ======= -->
+<section id="order" class="py-16 sm:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-start">
+    <div>
+      <p class="text-[13px] font-extrabold uppercase tracking-[.18em] text-bordeaux-soft">Заявка</p>
+      <h2 class="mt-2 font-display font-semibold text-4xl sm:text-5xl text-bordeaux">Закажите букет на сегодня</h2>
+      <p class="mt-4 text-ink/70 text-lg leading-relaxed">Заполните форму — флорист перезвонит в течение 15 минут в рабочее время (9:00–21:00), уточнит детали и подтвердит доставку.</p>
+      <ul class="mt-8 space-y-4">
+        <li class="flex gap-3 items-start"><svg class="mt-1 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><span class="text-[15px] text-ink/80">Оплата после подтверждения макета — никаких предоплат «в слепую».</span></li>
+        <li class="flex gap-3 items-start"><svg class="mt-1 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><span class="text-[15px] text-ink/80">Не подошёл букет при получении — пересоберём или вернём деньги.</span></li>
+        <li class="flex gap-3 items-start"><svg class="mt-1 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg><span class="text-[15px] text-ink/80">Открытка с вашим текстом — бесплатно, напишем каллиграфией.</span></li>
+      </ul>
+    </div>
+
+    <form id="orderForm" class="bg-white rounded-card border border-bordeaux/10 shadow-soft p-6 sm:p-8" novalidate>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="fName" class="block text-[14px] font-bold text-bordeaux mb-1.5">Ваше имя</label>
+          <input id="fName" name="name" type="text" autocomplete="name" required class="w-full rounded-xl border border-bordeaux/25 bg-cream px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-blush" placeholder="Анна">
+          <p class="field-err mt-1.5 text-[13px] font-semibold text-red-700">Укажите имя — как обращаться к вам.</p>
+        </div>
+        <div>
+          <label for="fPhone" class="block text-[14px] font-bold text-bordeaux mb-1.5">Телефон</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required class="w-full rounded-xl border border-bordeaux/25 bg-cream px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-blush" placeholder="+7 (900) 000-00-00">
+          <p class="field-err mt-1.5 text-[13px] font-semibold text-red-700">Нужно минимум 10 цифр номера, например +7 900 000-00-00.</p>
+        </div>
+        <div>
+          <label for="fDate" class="block text-[14px] font-bold text-bordeaux mb-1.5">Дата доставки</label>
+          <input id="fDate" name="date" type="date" required class="w-full rounded-xl border border-bordeaux/25 bg-cream px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-blush">
+          <p class="field-err mt-1.5 text-[13px] font-semibold text-red-700">Выберите дату — не раньше завтрашней.</p>
+        </div>
+        <div>
+          <label for="fTime" class="block text-[14px] font-bold text-bordeaux mb-1.5">Время доставки</label>
+          <select id="fTime" name="time" class="w-full rounded-xl border border-bordeaux/25 bg-cream px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-blush min-h-[44px]">
+            <option>Как можно скорее</option>
+            <option>Утром, 9:00–12:00</option>
+            <option>Днём, 12:00–17:00</option>
+            <option>Вечером, 17:00–22:00</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="fBouquet" class="block text-[14px] font-bold text-bordeaux mb-1.5">Букет</label>
+          <input id="fBouquet" name="bouquet" type="text" class="w-full rounded-xl border border-bordeaux/25 bg-cream px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-blush" placeholder="Например: Пудровая соната или «свои цветы, бюджет 5000»">
+        </div>
+        <div class="sm:col-span-2">
+          <label for="fComment" class="block text-[14px] font-bold text-bordeaux mb-1.5">Комментарий <span class="font-normal text-ink/50">(необязательно)</span></label>
+          <textarea id="fComment" name="comment" rows="3" class="w-full rounded-xl border border-bordeaux/25 bg-cream px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-blush resize-y" placeholder="Повод, адрес, текст открытки…"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="mt-6 w-full inline-flex items-center justify-center min-h-[52px] px-8 rounded-full bg-bordeaux text-blush-soft font-extrabold text-[16px] hover:bg-bordeaux-soft transition-colors shadow-soft">Отправить заявку</button>
+      <p class="mt-3 text-[13px] text-ink/55 text-center">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Демонстрационная форма — данные никуда не уходят.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section id="faq" class="py-16 sm:py-24 bg-bordeaux-mist/60">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-[13px] font-extrabold uppercase tracking-[.18em] text-bordeaux-soft">Спокойно, по пунктам</p>
+      <h2 class="mt-2 font-display font-semibold text-4xl sm:text-5xl text-bordeaux">Частые вопросы</h2>
+    </div>
+    <div class="mt-10 space-y-4" id="faqList">
+      <div class="bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden">
+        <button class="faq-item w-full flex items-center justify-between gap-4 px-6 py-5 text-left min-h-[56px]" aria-expanded="false" aria-controls="faq1">
+          <span class="font-bold text-[16px] text-bordeaux">Цвета увянут через два дня — это нормально?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" class="shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body" id="faq1" role="region">
+          <div><p class="px-6 pb-5 text-[15px] text-ink/70">Нет. Мы даём гарантию свежестии 5 дней: подравняем срез, добавим питательный пакет и пришлём инструкцию. Если букет завял раньше — пришлите фото, заменим или вернём деньги. У гортензии и пионов есть свои капризы — флорист расскажет про них при сборке.</p></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden">
+        <button class="faq-item w-full flex items-center justify-between gap-4 px-6 py-5 text-left min-h-[56px]" aria-expanded="false" aria-controls="faq2">
+          <span class="font-bold text-[16px] text-bordeaux">Можно ли заказать букет точно к определённому часу?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" class="shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body" id="faq2" role="region">
+          <div><p class="px-6 pb-5 text-[15px] text-ink/70">Да, курьер приезжает в согласованный интервал ±30 минут. Для точного часа («ровно в 18:00 к 30 подъезду») предупредите при заказе — это бесплатно в пределах ТТК, за МКАД уточняем у логиста.</p></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden">
+        <button class="faq-item w-full flex items-center justify-between gap-4 px-6 py-5 text-left min-h-[56px]" aria-expanded="false" aria-controls="faq3">
+          <span class="font-bold text-[16px] text-bordeaux">Доставляете ли за МКАД и в область?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" class="shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body" id="faq3" role="region">
+          <div><p class="px-6 pb-5 text-[15px] text-ink/70">Да. До 20 км от МКАД — 500 ₽, дальше — по тарифу 35 ₽/км. Букеты для дальних адресов собираем в коробку с флористической губкой, чтобы цветы доехали во всей красе.</p></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden">
+        <button class="faq-item w-full flex items-center justify-between gap-4 px-6 py-5 text-left min-h-[56px]" aria-expanded="false" aria-controls="faq4">
+          <span class="font-bold text-[16px] text-bordeaux">А если получателя не будет дома?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" class="shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body" id="faq4" role="region">
+          <div><p class="px-6 pb-5 text-[15px] text-ink/70">Оставим у соседей, на ресепшене или в консьержке — по вашему указанию. Курьер обязательно пришлёт фото вручения в мессенджер, чтобы вы были спокойны.</p></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-card border border-bordeaux/10 shadow-soft overflow-hidden">
+        <button class="faq-item w-full flex items-center justify-between gap-4 px-6 py-5 text-left min-h-[56px]" aria-expanded="false" aria-controls="faq5">
+          <span class="font-bold text-[16px] text-bordeaux">Можно ли оплатить при получении?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c0519" stroke-width="2.2" stroke-linecap="round" class="shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-body" id="faq5" role="region">
+          <div><p class="px-6 pb-5 text-[15px] text-ink/70">Конечно: карта курьеру, перевод по СБП или наличные. Для подписки и оформлений событий работает предоплата по счёту — это 30% и остальное после монтажа.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA-БАННЕР ======= -->
+<section class="py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="relative overflow-hidden rounded-card bg-bordeaux text-blush-soft px-6 py-12 sm:px-12 sm:py-16 text-center">
+      <svg class="absolute inset-0 w-full h-full opacity-[.14]" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#f9a8d4" stroke-width="1.6" aria-hidden="true">
+        <path d="M-10 250 C 200 180, 500 280, 750 200 S 1100 150, 1220 220"/>
+        <path d="M950 300 C 960 230, 942 180, 980 120 M980 120 c-16-4-27-16-29-32 16 2 27 14 30 29 M980 120 c15-7 24-22 24-39-16 3-27 16-28 33"/>
+        <path d="M150 300 C 158 240, 144 200, 176 150 M176 150 c-14-3-23-14-25-28 14 2 23 12 26 25"/>
+      </svg>
+      <div class="relative">
+        <h2 class="font-display font-semibold text-3xl sm:text-5xl leading-tight">Сегодня хороший день, <em class="not-italic text-blush">чтобы сделать комплимент</em> — оставьте заявку</h2>
+        <p class="mt-4 text-lg text-blush-soft/85 max-w-xl mx-auto">Флорист на связи с 9:00 до 21:00. Расскажите о поводе — остальное мы возьмём на себя.</p>
+        <a href="#order" class="mt-8 inline-flex items-center justify-center min-h-[52px] px-9 py-3 rounded-full bg-blush text-bordeaux-deep font-extrabold text-[16px] hover:bg-blush-soft transition-colors">Заказать букет</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======= ФУТЕР ======= -->
+<footer class="bg-bordeaux-deep text-blush-soft/85">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-display text-3xl font-semibold text-blush-soft">Бутик</p>
+      <p class="mt-3 text-[14px] leading-relaxed">Флористический бутик в Москве. Авторские букеты, подписка на цветы и оформление событий с 2017 года.</p>
+    </div>
+    <div>
+      <p class="font-bold text-blush text-[15px]">Адрес</p>
+      <p class="mt-3 text-[14px] leading-relaxed">Москва, Пятницкая, 12<br>м. Новокузнецкая, 4 мин пешком<br>Ежедневно 9:00–21:00</p>
+    </div>
+    <div>
+      <p class="font-bold text-blush text-[15px]">Контакты</p>
+      <p class="mt-3 text-[14px] leading-relaxed">
+        <a href="tel:+74950000000" class="hover:text-blush inline-flex items-center min-h-[24px]">+7 (495) 000-00-00</a><br>
+        <a href="mailto:hello@butik-flowers.ru" class="hover:text-blush inline-flex items-center min-h-[24px]">hello@butik-flowers.ru</a><br>
+        Телеграм-канал бутика: @butik.cvety
+      </p>
+    </div>
+    <div>
+      <p class="font-bold text-blush text-[15px]">Разделы</p>
+      <nav class="mt-3 flex flex-col text-[14px]" aria-label="Навигация в подвале">
+        <a class="py-1.5 hover:text-blush inline-flex items-center min-h-[24px]" href="#bouquets">Букеты</a>
+        <a class="py-1.5 hover:text-blush inline-flex items-center min-h-[24px]" href="#services">Услуги</a>
+        <a class="py-1.5 hover:text-blush inline-flex items-center min-h-[24px]" href="#order">Заказ</a>
+        <a class="py-1.5 hover:text-blush inline-flex items-center min-h-[24px]" href="#faq">Вопросы</a>
+      </nav>
+    </div>
+  </div>
+  <div class="border-t border-blush/15">
+    <p class="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-[13px] text-blush-soft/60">© 2026 Цветочный бутик «Бутик». Демонстрационный сайт-пример. Все данные вымышленные.</p>
+  </div>
+</footer>
+
+<!-- ======= ТОСТ ======= -->
+<div id="toast" class="toast fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[min(92vw,460px)] rounded-card bg-bordeaux-deep border border-blush/40 text-blush-soft px-5 py-4 shadow-lift" role="status" aria-live="polite">
+  <p class="flex items-start gap-3 text-[14.5px] font-semibold leading-snug">
+    <svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f9a8d4" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>
+    <span id="toastText">Демонстрационный режим: реальная заявка уйдёт владельцу студии</span>
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Бургер-меню ---- */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var burgerIcon = document.getElementById('burgerIcon');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var iconOpen = '<path d="M4 7h16M4 12h16M4 17h16"/>';
+  var iconClose = '<path d="M6 6l12 12M18 6 6 18"/>';
+
+  function setMenu(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burgerIcon.innerHTML = open ? iconClose : iconOpen;
+  }
+  burgerBtn.addEventListener('click', function () {
+    setMenu(mobileMenu.classList.contains('hidden'));
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+
+  /* ---- Тост ---- */
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer = null;
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4200);
+  }
+
+  /* ---- Кнопки «В заказ» на карточках ---- */
+  var bouquetInput = document.getElementById('fBouquet');
+  document.querySelectorAll('.pick-bouquet').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      bouquetInput.value = btn.getAttribute('data-order');
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      bouquetInput.focus({ preventScroll: true });
+    });
+  });
+
+  /* ---- Дата доставки: завтра как минимум ---- */
+  var dateInput = document.getElementById('fDate');
+  var tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  var tomorrowStr = tomorrow.toISOString().slice(0, 10);
+  dateInput.min = tomorrowStr;
+
+  /* ---- Валидация формы ---- */
+  var form = document.getElementById('orderForm');
+  var nameInput = document.getElementById('fName');
+  var phoneInput = document.getElementById('fPhone');
+
+  function fieldWrap(el) { return el.closest('div'); }
+  function markInvalid(el, invalid) { fieldWrap(el).classList.toggle('invalid', invalid); }
+
+  function phoneOk(value) {
+    var digits = value.replace(/\D/g, '');
+    return digits.length >= 10;
+  }
+
+  nameInput.addEventListener('input', function () { markInvalid(nameInput, false); });
+  phoneInput.addEventListener('input', function () { markInvalid(phoneInput, false); });
+  dateInput.addEventListener('input', function () { markInvalid(dateInput, false); });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var firstInvalid = null;
+
+    var nameBad = nameInput.value.trim().length < 2;
+    markInvalid(nameInput, nameBad);
+    if (nameBad && !firstInvalid) firstInvalid = nameInput;
+
+    var phoneBad = !phoneOk(phoneInput.value);
+    markInvalid(phoneInput, phoneBad);
+    if (phoneBad && !firstInvalid) firstInvalid = phoneInput;
+
+    var dateBad = !dateInput.value || dateInput.value < dateInput.min;
+    markInvalid(dateInput, dateBad);
+    if (dateBad && !firstInvalid) firstInvalid = dateInput;
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    showToast('Демонстрационный режим: реальная заявка уйдёт владельцу студии');
+    form.reset();
+  });
+
+  /* ---- FAQ-аккордеон ---- */
+  document.querySelectorAll('.faq-item').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-item').forEach(function (other) {
+        other.setAttribute('aria-expanded', 'false');
+      });
+      btn.setAttribute('aria-expanded', String(!expanded));
+    });
+  });
+
+  /* ---- Липкая шапка: тень при скролле ---- */
+  var header = document.querySelector('header');
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('shadow-lift', window.scrollY > 8);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

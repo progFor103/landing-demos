@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шиномонтаж «Колесо» в Москве — сезонная переобувка за 40 минут</title>
+  <meta name="description" content="Шиномонтаж «Колесо» в Москве: переобувка за 40 минут, balancing и ремонт колёс R13–R22, честные цены от 2 400 ₽. Запишитесь онлайн — без очередей.">
+  <meta property="og:title" content="Шиномонтаж «Колесо» в Москве — переобувка за 40 минут">
+  <meta property="og:description" content="Сезонные цены R13–R22, онлайн-расчёт стоимости, запись без очередей. Москва, выезд и сервис в одном месте.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#dc2626">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f2937'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f3f4f6'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23dc2626'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#f3f4f6',
+            ink: '#1f2937',
+            brand: { DEFAULT: '#dc2626', dark: '#b91c1c', soft: '#fee2e2' },
+            winter: '#1d4ed8',
+            summer: '#b45309'
+          },
+          fontFamily: {
+            head: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(31,41,55,.25)',
+            lift: '0 18px 40px -16px rgba(220,38,38,.35)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .wheel-spin { transform-origin: 50% 50%; animation: spin 24s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .wheel-spin { animation: none; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+    .faq-panel.open { grid-template-rows: 1fr; }
+    .faq-panel > div { overflow: hidden; }
+  </style>
+</head>
+<body class="bg-base font-body text-ink antialiased">
+
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#1f2937"/>
+          <circle cx="32" cy="32" r="19" fill="#f3f4f6"/>
+          <circle cx="32" cy="32" r="8" fill="#dc2626"/>
+          <g stroke="#1f2937" stroke-width="3">
+            <line x1="32" y1="13" x2="32" y2="24"/><line x1="32" y1="40" x2="32" y2="51"/>
+            <line x1="13" y1="32" x2="24" y2="32"/><line x1="40" y1="32" x2="51" y2="32"/>
+          </g>
+        </svg>
+        <span class="font-head font-extrabold text-lg leading-tight">Шиномонтаж<br class="sm:hidden"><span class="text-brand"> «Колесо»</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Основная навигация">
+        <a href="#services" class="hover:text-brand min-h-[44px] inline-flex items-center">Услуги</a>
+        <a href="#prices" class="hover:text-brand min-h-[44px] inline-flex items-center">Цены</a>
+        <a href="#calc" class="hover:text-brand min-h-[44px] inline-flex items-center">Калькулятор</a>
+        <a href="#faq" class="hover:text-brand min-h-[44px] inline-flex items-center">Вопросы</a>
+        <a href="#booking" class="bg-brand hover:bg-brand-dark text-white font-semibold px-5 py-2.5 rounded-full transition min-h-[44px] inline-flex items-center">Записаться</a>
+      </nav>
+      <button id="burgerBtn" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-gray-300" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 bg-white">
+      <nav class="px-4 py-3 flex flex-col text-sm font-medium" aria-label="Мобильная навигация">
+        <a href="#services" class="mobile-link py-3 border-b border-gray-100">Услуги</a>
+        <a href="#prices" class="mobile-link py-3 border-b border-gray-100">Цены</a>
+        <a href="#calc" class="mobile-link py-3 border-b border-gray-100">Калькулятор</a>
+        <a href="#faq" class="mobile-link py-3 border-b border-gray-100">Вопросы</a>
+        <a href="#booking" class="mobile-link py-3 text-brand font-semibold">Записаться на сервис</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ГЕРОЙ -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-soft/60 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent"></div>
+      </div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand bg-brand-soft px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-brand" aria-hidden="true"></span>
+            Москва · сервис у метро
+          </p>
+          <h1 class="font-head font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight mt-5">
+            Переобуем за 40 минут.<br>
+            <span class="text-brand">Пока вы пьёте кофе</span>
+          </h1>
+          <p class="mt-4 text-gray-600 text-base sm:text-lg max-w-md">
+            Сезонный шинмонтаж R13–R22 без записи и с записью: балансировка на станке Hunter,
+            гарантия на работы 1 год. Честная смета до начала работ.
+          </p>
+          <!-- Сезонный переключатель -->
+          <div class="mt-6 inline-flex p-1 bg-white border border-gray-200 rounded-full shadow-card" role="tablist" aria-label="Сезон обслуживания">
+            <button class="hero-season season-tab px-5 py-2.5 rounded-full text-sm font-semibold transition min-h-[44px]" data-season="summer" role="tab" aria-selected="true">Лето</button>
+            <button class="hero-season season-tab px-5 py-2.5 rounded-full text-sm font-semibold transition min-h-[44px]" data-season="winter" role="tab" aria-selected="false">Зима</button>
+          </div>
+          <p id="heroSeasonNote" class="mt-3 text-sm text-gray-600">Сезон летних шин: хранение, мойка и проверка давления — бесплатно при переобувке.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#booking" class="bg-brand hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full shadow-lift transition min-h-[48px] inline-flex items-center">Записаться на сервис</a>
+            <a href="#calc" class="bg-white border border-gray-300 hover:border-brand hover:text-brand font-semibold px-7 py-3.5 rounded-full transition min-h-[48px] inline-flex items-center">Рассчитать цену</a>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 max-w-md text-center sm:text-left">
+            <div><dt class="font-head font-bold text-2xl">11 лет</dt><dd class="text-xs text-gray-500">в Москве</dd></div>
+            <div><dt class="font-head font-bold text-2xl">38 000+</dt><dd class="text-xs text-gray-500">колодок обслужено</dd></div>
+            <div><dt class="font-head font-bold text-2xl">4.9</dt><dd class="text-xs text-gray-500">рейтинг на Яндекс.Картах</dd></div>
+          </dl>
+        </div>
+        <!-- Крупное SVG-колесо -->
+        <div class="relative mx-auto w-full max-w-sm md:max-w-md" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="w-full drop-shadow-xl">
+            <g class="wheel-spin">
+              <circle cx="200" cy="200" r="190" fill="#1f2937"/>
+              <circle cx="200" cy="200" r="150" fill="#374151"/>
+              <!-- протектор лето -->
+              <g id="treadSummer" fill="#111827">
+                <rect x="185" y="12" width="30" height="34" rx="6"/>
+                <rect x="185" y="354" width="30" height="34" rx="6"/>
+                <rect x="12" y="185" width="34" height="30" rx="6"/>
+                <rect x="354" y="185" width="34" height="30" rx="6"/>
+                <rect x="70" y="70" width="28" height="32" rx="6" transform="rotate(45 84 86)"/>
+                <rect x="302" y="298" width="28" height="32" rx="6" transform="rotate(45 316 314)"/>
+                <rect x="298" y="70" width="28" height="32" rx="6" transform="rotate(-45 312 86)"/>
+                <rect x="74" y="298" width="28" height="32" rx="6" transform="rotate(-45 88 314)"/>
+              </g>
+              <!-- протектор зима: шипы и ламели -->
+              <g id="treadWinter" class="hidden" fill="#111827">
+                <circle cx="200" cy="29" r="9"/>
+                <circle cx="200" cy="371" r="9"/>
+                <circle cx="29" cy="200" r="9"/>
+                <circle cx="371" cy="200" r="9"/>
+                <circle cx="94" cy="94" r="9"/><circle cx="306" cy="306" r="9"/>
+                <circle cx="306" cy="94" r="9"/><circle cx="94" cy="306" r="9"/>
+                <circle cx="131" cy="48" r="7"/><circle cx="269" cy="352" r="7"/>
+                <circle cx="352" cy="131" r="7"/><circle cx="48" cy="269" r="7"/>
+                <circle cx="269" cy="48" r="7"/><circle cx="131" cy="352" r="7"/>
+                <circle cx="48" cy="131" r="7"/><circle cx="352" cy="269" r="7"/>
+              </g>
+              <circle cx="200" cy="200" r="112" fill="#f3f4f6"/>
+              <circle cx="200" cy="200" r="100" fill="#e5e7eb"/>
+              <g stroke="#9ca3af" stroke-width="10" stroke-linecap="round">
+                <line x1="200" y1="112" x2="200" y2="168"/>
+                <line x1="200" y1="232" x2="200" y2="288"/>
+                <line x1="112" y1="200" x2="168" y2="200"/>
+                <line x1="232" y1="200" x2="288" y2="200"/>
+                <line x1="138" y1="138" x2="177" y2="177"/>
+                <line x1="223" y1="223" x2="262" y2="262"/>
+                <line x1="262" y1="138" x2="223" y2="177"/>
+                <line x1="177" y1="223" x2="138" y2="262"/>
+              </g>
+              <circle cx="200" cy="200" r="34" fill="#dc2626"/>
+              <circle cx="200" cy="200" r="12" fill="#f3f4f6"/>
+            </g>
+          </svg>
+          <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white border border-gray-200 shadow-card rounded-2xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap">
+            <span class="text-brand">40 минут</span> — средний цикл переобувки
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section id="services" class="py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-head font-extrabold text-2xl sm:text-3xl">Что мы делаем</h2>
+        <p class="mt-2 text-gray-600 max-w-xl">Полный цикл работ с колёсами любого легкового автомобиля — от легковой «классики» до кроссоверов R22.</p>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="bg-white rounded-3xl rounded-tl-md p-6 shadow-card hover:-translate-y-1 transition">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" stroke="#dc2626" stroke-width="4"/>
+              <circle cx="24" cy="24" r="9" stroke="#1f2937" stroke-width="4"/>
+              <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <h3 class="font-head font-bold text-lg mt-4">Сезонная переобувка</h3>
+            <p class="text-sm text-gray-600 mt-2">Снимаем, монтируем, балансируем и ставим на место. Комплекс за 40 минут.</p>
+            <p class="mt-4 font-head font-bold text-brand">от 2 400 ₽</p>
+          </article>
+          <article class="bg-white rounded-3xl rounded-tl-md p-6 shadow-card hover:-translate-y-1 transition">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M8 40 40 8" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="14" cy="34" r="7" stroke="#dc2626" stroke-width="4"/>
+              <path d="M30 10h10v10" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="font-head font-bold text-lg mt-4">Балансировка колёс</h3>
+            <p class="text-sm text-gray-600 mt-2">Станок Hunter с измерением дисков: руль не бьёт даже на 130 км/ч.</p>
+            <p class="mt-4 font-head font-bold text-brand">от 900 ₽ / колесо</p>
+          </article>
+          <article class="bg-white rounded-3xl rounded-tl-md p-6 shadow-card hover:-translate-y-1 transition">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 6l18 32H6L24 6z" stroke="#1f2937" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M24 18v10" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="24" cy="33" r="2.5" fill="#dc2626"/>
+            </svg>
+            <h3 class="font-head font-bold text-lg mt-4">Ремонт проколов</h3>
+            <p class="text-sm text-gray-600 mt-2">Грибком или латкой с гарантией. Восстанавливаем боковые порезы до 3 см.</p>
+            <p class="mt-4 font-head font-bold text-brand">от 1 500 ₽</p>
+          </article>
+          <article class="bg-white rounded-3xl rounded-tl-md p-6 shadow-card hover:-translate-y-1 transition">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="8" y="14" width="32" height="26" rx="4" stroke="#1f2937" stroke-width="4"/>
+              <path d="M16 14V10a8 8 0 0 1 16 0v4" stroke="#dc2626" stroke-width="4"/>
+              <path d="M18 26h12M18 32h8" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <h3 class="font-head font-bold text-lg mt-4">Хранение шин</h3>
+            <p class="text-sm text-gray-600 mt-2">Отапливаемый склад, мойка и упаковка. Сезон — 3 500 ₽, годовое — 6 000 ₽.</p>
+            <p class="mt-4 font-head font-bold text-brand">3 500 ₽ / сезон</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТАБЫ ЛЕТО / ЗИМА: ПРАЙС -->
+    <section id="prices" class="py-16 md:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-head font-extrabold text-2xl sm:text-3xl">Сезонный прайс</h2>
+        <p class="mt-2 text-gray-600 max-w-xl">Цены обновляются вместе с сезоном. Выберите сезон — и смотрите актуальный прайс.</p>
+        <div class="mt-8 inline-flex p-1 bg-base rounded-full border border-gray-200" role="tablist" aria-label="Сезон прайса">
+          <button class="price-tab px-6 py-2.5 rounded-full text-sm font-semibold transition min-h-[44px]" data-season="summer" role="tab" aria-selected="true" aria-controls="panelSummer" id="tabSummer">Летний сезон</button>
+          <button class="price-tab px-6 py-2.5 rounded-full text-sm font-semibold transition min-h-[44px]" data-season="winter" role="tab" aria-selected="false" aria-controls="panelWinter" id="tabWinter">Зимний сезон</button>
+        </div>
+
+        <div id="panelSummer" role="tabpanel" aria-labelledby="tabSummer" class="mt-8">
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="border-2 border-summer/40 rounded-3xl p-6 bg-amber-50/50">
+              <p class="text-xs font-semibold uppercase tracking-widest text-summer">Пакет «Лето»</p>
+              <h3 class="font-head font-bold text-xl mt-2">Полная переобувка</h3>
+              <ul class="mt-4 space-y-2.5 text-sm text-gray-700">
+                <li class="flex gap-2"><span class="text-summer font-bold" aria-hidden="true">✓</span>Снятие и установка 4 колёс</li>
+                <li class="flex gap-2"><span class="text-summer font-bold" aria-hidden="true">✓</span>Балансировка всех колёс</li>
+                <li class="flex gap-2"><span class="text-summer font-bold" aria-hidden="true">✓</span>Проверка давления и состояния резины</li>
+                <li class="flex gap-2"><span class="text-summer font-bold" aria-hidden="true">✓</span>Мойка колёс в подарок</li>
+              </ul>
+              <p class="mt-5 font-head font-extrabold text-2xl">3 900 ₽</p>
+              <a href="#booking" class="mt-4 block text-center bg-summer text-white font-semibold px-5 py-3 rounded-full hover:opacity-90 transition min-h-[44px]">Записаться</a>
+            </div>
+            <div class="border border-gray-200 rounded-3xl p-6">
+              <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">Отдельные работы</p>
+              <h3 class="font-head font-bold text-xl mt-2">Лето, по позициям</h3>
+              <ul class="mt-4 space-y-3 text-sm">
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Переобувка R13–R15</span><b class="whitespace-nowrap">2 400 ₽</b></li>
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Переобувка R16–R18</span><b class="whitespace-nowrap">3 000 ₽</b></li>
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Переобувка R19–R22</span><b class="whitespace-nowrap">4 200 ₽</b></li>
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Ремонт прокола грибок</span><b class="whitespace-nowrap">2 200 ₽</b></li>
+                <li class="flex justify-between gap-3"><span>Дошировка азотом (4 колеса)</span><b class="whitespace-nowrap">800 ₽</b></li>
+              </ul>
+            </div>
+            <div class="border border-gray-200 rounded-3xl p-6">
+              <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">Акция сезона</p>
+              <h3 class="font-head font-bold text-xl mt-2">Летний чек-ап</h3>
+              <p class="mt-3 text-sm text-gray-600">Перед дальняя поездкой: проверим протектор, давление, люфты и углы установки колёс. При заказ-наряде на переобувку — скидка 20%.</p>
+              <p class="mt-5 font-head font-extrabold text-2xl">1 200 ₽ <span class="text-sm font-body font-medium text-gray-500 line-through">1 500 ₽</span></p>
+              <a href="#booking" class="mt-4 block text-center border border-summer text-summer font-semibold px-5 py-3 rounded-full hover:bg-summer hover:text-white transition min-h-[44px]">Выбрать слот</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="panelWinter" role="tabpanel" aria-labelledby="tabWinter" class="mt-8 hidden">
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="border-2 border-winter/40 rounded-3xl p-6 bg-blue-50/50">
+              <p class="text-xs font-semibold uppercase tracking-widest text-winter">Пакет «Зима»</p>
+              <h3 class="font-head font-bold text-xl mt-2">Полная переобувка</h3>
+              <ul class="mt-4 space-y-2.5 text-sm text-gray-700">
+                <li class="flex gap-2"><span class="text-winter font-bold" aria-hidden="true">✓</span>Снятие и установка 4 колёс</li>
+                <li class="flex gap-2"><span class="text-winter font-bold" aria-hidden="true">✓</span>Балансировка + чистка кромок</li>
+                <li class="flex gap-2"><span class="text-winter font-bold" aria-hidden="true">✓</span>Проверка шипов и состояния резины</li>
+                <li class="flex gap-2"><span class="text-winter font-bold" aria-hidden="true">✓</span>Антикор дисков в подарок</li>
+              </ul>
+              <p class="mt-5 font-head font-extrabold text-2xl">4 200 ₽</p>
+              <a href="#booking" class="mt-4 block text-center bg-winter text-white font-semibold px-5 py-3 rounded-full hover:opacity-90 transition min-h-[44px]">Записаться</a>
+            </div>
+            <div class="border border-gray-200 rounded-3xl p-6">
+              <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">Отдельные работы</p>
+              <h3 class="font-head font-bold text-xl mt-2">Зима, по позициям</h3>
+              <ul class="mt-4 space-y-3 text-sm">
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Переобувка R13–R15</span><b class="whitespace-nowrap">2 700 ₽</b></li>
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Переобувка R16–R18</span><b class="whitespace-nowrap">3 300 ₽</b></li>
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Переобувка R19–R22</span><b class="whitespace-nowrap">4 600 ₽</b></li>
+                <li class="flex justify-between gap-3 border-b border-dashed border-gray-200 pb-2"><span>Установка шипов (колесо)</span><b class="whitespace-nowrap">250 ₽</b></li>
+                <li class="flex justify-between gap-3"><span>Правка стального диска</span><b class="whitespace-nowrap">от 2 500 ₽</b></li>
+              </ul>
+            </div>
+            <div class="border border-gray-200 rounded-3xl p-6">
+              <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">Акция сезона</p>
+              <h3 class="font-head font-bold text-xl mt-2">Шипуем заранее</h3>
+              <p class="mt-3 text-sm text-gray-600">Запишитесь на установку шипов до ноября и получите хранение летнего комплекта в подарок на весь сезон.</p>
+              <p class="mt-5 font-head font-extrabold text-2xl">Хранение — 0 ₽</p>
+              <a href="#booking" class="mt-4 block text-center border border-winter text-winter font-semibold px-5 py-3 rounded-full hover:bg-winter hover:text-white transition min-h-[44px]">Выбрать слот</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР -->
+    <section id="calc" class="py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+          <h2 class="font-head font-extrabold text-2xl sm:text-3xl">Калькулятор стоимости</h2>
+          <p class="mt-2 text-gray-600">Выберите радиус диска и нужные работы — посчитаем предварительную смету за комплектом колёс. Точную цену мастер подтвердит на месте.</p>
+          <form class="mt-8 bg-white rounded-3xl p-6 shadow-card space-y-5" onsubmit="return false">
+            <div>
+              <label for="calcRadius" class="block text-sm font-semibold mb-2">Радиус диска</label>
+              <select id="calcRadius" class="w-full min-h-[48px] rounded-xl border border-gray-300 bg-base px-4 text-base focus:outline-none focus:ring-2 focus:ring-brand">
+                <option value="13">R13 — малый город</option>
+                <option value="14">R14</option>
+                <option value="15" selected>R15 — самый частый</option>
+                <option value="16">R16</option>
+                <option value="17">R17</option>
+                <option value="18">R18</option>
+                <option value="19">R19</option>
+                <option value="20">R20</option>
+                <option value="21">R21</option>
+                <option value="22">R22 — крупноразмерный SUV</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend class="text-sm font-semibold mb-2">Дополнительные работы</legend>
+              <div class="space-y-2.5 text-sm">
+                <label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+                  <input type="checkbox" id="calcBalance" class="w-5 h-5 accent-[#dc2626]" checked>
+                  Балансировка всех 4 колёс
+                </label>
+                <label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+                  <input type="checkbox" id="calcRepair" class="w-5 h-5 accent-[#dc2626]">
+                  Ремонт одного прокола (грибок)
+                </label>
+                <label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+                  <input type="checkbox" id="calcValve" class="w-5 h-5 accent-[#dc2626]">
+                  Замена резиновых вентилей (комплект)
+                </label>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+        <div class="lg:sticky lg:top-24 bg-ink text-white rounded-3xl rounded-br-md p-8 shadow-card">
+          <p class="text-sm uppercase tracking-widest text-gray-300 font-semibold">Предварительная смета</p>
+          <p id="calcBreakdown" class="mt-4 text-sm text-gray-300 leading-relaxed">Комплекс R15 + балансировка</p>
+          <p class="mt-6 font-head font-extrabold text-4xl sm:text-5xl"><span id="calcResult">3 900</span> ₽</p>
+          <p id="calcNote" class="mt-3 text-sm text-gray-300">Средний цикл работ — 40 минут. Окончательная цена фиксируется до начала работ.</p>
+          <a href="#booking" class="mt-7 block text-center bg-brand hover:bg-brand-dark text-white font-semibold px-6 py-3.5 rounded-full transition min-h-[48px]">Записаться по этой смете</a>
+          <svg class="mt-6 w-full h-10 opacity-30" viewBox="0 0 200 40" aria-hidden="true">
+            <path d="M0 20h30l6-12 8 24 6-12h40l6-8 8 16 6-8h90" stroke="#f3f4f6" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭТАПЫ -->
+    <section class="py-16 md:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-head font-extrabold text-2xl sm:text-3xl">Как проходит визит</h2>
+        <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 list-none">
+          <li class="relative bg-base rounded-3xl p-6">
+            <span class="font-head font-extrabold text-5xl text-brand/20" aria-hidden="true">01</span>
+            <h3 class="font-head font-bold mt-2">Осмотр и смета</h3>
+            <p class="text-sm text-gray-600 mt-2">Мастер проверяет диски и резину, называет итог. Без «сюрпризов» в конце.</p>
+          </li>
+          <li class="relative bg-base rounded-3xl p-6">
+            <span class="font-head font-extrabold text-5xl text-brand/20" aria-hidden="true">02</span>
+            <h3 class="font-head font-bold mt-2">Демонтаж и монтаж</h3>
+            <p class="text-sm text-gray-600 mt-2">Работаем на безгрузочных станках — не оставляем задиры на дисках.</p>
+          </li>
+          <li class="relative bg-base rounded-3xl p-6">
+            <span class="font-head font-extrabold text-5xl text-brand/20" aria-hidden="true">03</span>
+            <h3 class="font-head font-bold mt-2">Балансировка</h3>
+            <p class="text-sm text-gray-600 mt-2">Станок Hunter, грузки подбираем по фактическим миллиграммам.</p>
+          </li>
+          <li class="relative bg-base rounded-3xl p-6">
+            <span class="font-head font-extrabold text-5xl text-brand/20" aria-hidden="true">04</span>
+            <h3 class="font-head font-bold mt-2">Контроль и выдача</h3>
+            <p class="text-sm text-gray-600 mt-2">Протяжка моментным ключом, проверка давления, памятка по хранению.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-head font-extrabold text-2xl sm:text-3xl">Отзывы клиентов</h2>
+        <div class="mt-10 grid md:grid-cols-3 gap-5">
+          <figure class="bg-white rounded-3xl rounded-tr-md p-6 shadow-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M10 7H6a4 4 0 0 0-4 4v6h7v-7H5.5A2.5 2.5 0 0 1 8 7.5V7h2zm11 0h-4a4 4 0 0 0-4 4v6h7v-7h-3.5A2.5 2.5 0 0 1 19 7.5V7h2z"/></svg>
+            <blockquote class="mt-3 text-sm text-gray-700">Приехал в разгар октября, все точки забиты. Здесь уложились в 35 минут, даже помыли колёса. Цена совпала со сметой до рубля.</blockquote>
+            <figcaption class="mt-4 text-sm font-semibold">Андрей · Kia Sportage R17</figcaption>
+          </figure>
+          <figure class="bg-white rounded-3xl rounded-tr-md p-6 shadow-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M10 7H6a4 4 0 0 0-4 4v6h7v-7H5.5A2.5 2.5 0 0 1 8 7.5V7h2zm11 0h-4a4 4 0 0 0-4 4v6h7v-7h-3.5A2.5 2.5 0 0 1 19 7.5V7h2z"/></svg>
+            <blockquote class="mt-3 text-sm text-gray-700">Постоянный клиент третий сезон. Хранят мои летние шины, каждый год переобувка без записи — приехал, сделали.</blockquote>
+            <figcaption class="mt-4 text-sm font-semibold">Марина · Skoda Octavia R16</figcaption>
+          </figure>
+          <figure class="bg-white rounded-3xl rounded-tr-md p-6 shadow-card">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M10 7H6a4 4 0 0 0-4 4v6h7v-7H5.5A2.5 2.5 0 0 1 8 7.5V7h2zm11 0h-4a4 4 0 0 0-4 4v6h7v-7h-3.5A2.5 2.5 0 0 1 19 7.5V7h2z"/></svg>
+            <blockquote class="mt-3 text-sm text-gray-700">Заклеили боковой порез, который в двух других местах списали. Ездим полгода — держит идеально. Рекомендую.</blockquote>
+            <figcaption class="mt-4 text-sm font-semibold">Сергей · BMW X5 R20</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 md:py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="font-head font-extrabold text-2xl sm:text-3xl">Частые вопросы</h2>
+        <div class="mt-8 space-y-3">
+          <div class="border border-gray-200 rounded-2xl bg-base/60">
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left font-semibold px-5 py-4 min-h-[48px]" aria-expanded="false" aria-controls="faq1">
+              Нужна ли запись?
+              <svg class="faq-icon shrink-0 transition-transform" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+            </button>
+            <div id="faq1" class="faq-panel"><div><p class="px-5 pb-4 text-sm text-gray-600">В обычную будни — работаем без записи. В пик сезона (октябрь–ноябрь и март–апрель) лучше забронировать слот через форму ниже, чтобы не ждать.</p></div></div>
+          </div>
+          <div class="border border-gray-200 rounded-2xl bg-base/60">
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left font-semibold px-5 py-4 min-h-[48px]" aria-expanded="false" aria-controls="faq2">
+              Даёте ли гарантию на работы?
+              <svg class="faq-icon shrink-0 transition-transform" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+            </button>
+            <div id="faq2" class="faq-panel"><div><p class="px-5 pb-4 text-sm text-gray-600">Да, 1 год на монтаж, балансировку и ремонт. Если грузок слетел или прокол потёк — переделаем бесплатно.</p></div></div>
+          </div>
+          <div class="border border-gray-200 rounded-2xl bg-base/60">
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left font-semibold px-5 py-4 min-h-[48px]" aria-expanded="false" aria-controls="faq3">
+              Обслуживаете ли крупные колёса R21–R22?
+              <svg class="faq-icon shrink-0 transition-transform" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+            </button>
+            <div id="faq3" class="faq-panel"><div><p class="px-5 pb-4 text-sm text-gray-600">Да, у нас есть расширенный станок для низкопрофильной резины и крупногабаритных SUV. Работаем аккуратно, с защитными накладками.</p></div></div>
+          </div>
+          <div class="border border-gray-200 rounded-2xl bg-base/60">
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left font-semibold px-5 py-4 min-h-[48px]" aria-expanded="false" aria-controls="faq4">
+              Где взять хранение шин?
+              <svg class="faq-icon shrink-0 transition-transform" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+            </button>
+            <div id="faq4" class="faq-panel"><div><p class="px-5 pb-4 text-sm text-gray-600">Отдельный отапливаемый склад: 3 500 ₽ за сезон. При сезонной переобувке первое хранение — бесплатно. Шины моют и маркируют.</p></div></div>
+          </div>
+          <div class="border border-gray-200 rounded-2xl bg-base/60">
+            <button class="faq-btn w-full flex items-center justify-between gap-4 text-left font-semibold px-5 py-4 min-h-[48px]" aria-expanded="false" aria-controls="faq5">
+              Какие способы оплаты принимаете?
+              <svg class="faq-icon shrink-0 transition-transform" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+            </button>
+            <div id="faq5" class="faq-panel"><div><p class="px-5 pb-4 text-sm text-gray-600">Наличные, карты и перевод по СБП. Для юрлиц — счёт и закрывающие документы.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA + ЗАПИСЬ -->
+    <section id="booking" class="py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="relative overflow-hidden bg-ink text-white rounded-3xl md:rounded-[2.5rem] p-8 sm:p-12 grid lg:grid-cols-2 gap-10">
+          <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-brand/30 blur-3xl" aria-hidden="true"></div>
+          <div class="relative">
+            <h2 class="font-head font-extrabold text-2xl sm:text-3xl leading-tight">Запишитесь на сервис —<br>перезвоним за 10 минут</h2>
+            <p class="mt-4 text-gray-300 text-sm sm:text-base max-w-md">Оставьте номер, подберём удобное время и назовём точную смету под ваш автомобиль. В сезонные пики запись закрывается на 3–5 дней вперёд.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
+              <li class="flex gap-2"><span class="text-brand font-bold" aria-hidden="true">✓</span>Напомним за час до визита</li>
+              <li class="flex gap-2"><span class="text-brand font-bold" aria-hidden="true">✓</span>Отменим или перенесём без штрафов</li>
+              <li class="flex gap-2"><span class="text-brand font-bold" aria-hidden="true">✓</span>Смета фиксируется до начала работ</li>
+            </ul>
+          </div>
+          <form id="bookingForm" class="relative bg-white text-ink rounded-3xl p-6 sm:p-8 shadow-card space-y-4" novalidate>
+            <div>
+              <label for="bookName" class="block text-sm font-semibold mb-1.5">Ваше имя</label>
+              <input id="bookName" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Например, Алексей"
+                class="w-full min-h-[48px] rounded-xl border border-gray-300 bg-base px-4 focus:outline-none focus:ring-2 focus:ring-brand">
+            </div>
+            <div>
+              <label for="bookPhone" class="block text-sm font-semibold mb-1.5">Телефон</label>
+              <input id="bookPhone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"
+                class="w-full min-h-[48px] rounded-xl border border-gray-300 bg-base px-4 focus:outline-none focus:ring-2 focus:ring-brand" aria-describedby="bookPhoneErr">
+              <p id="bookPhoneErr" class="hidden mt-1.5 text-sm text-brand-dark font-medium" role="alert"></p>
+            </div>
+            <div>
+              <label for="bookService" class="block text-sm font-semibold mb-1.5">Что нужно сделать</label>
+              <select id="bookService" name="service" class="w-full min-h-[48px] rounded-xl border border-gray-300 bg-base px-4 focus:outline-none focus:ring-2 focus:ring-brand">
+                <option>Сезонная переобувка</option>
+                <option>Балансировка колёс</option>
+                <option>Ремонт прокола</option>
+                <option>Хранение шин</option>
+                <option>Другое — уточним по телефону</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-semibold px-6 py-3.5 rounded-full transition min-h-[48px] shadow-lift">Отправить заявку</button>
+            <p class="text-xs text-gray-500 text-center">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="bg-white border-t border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+      <div>
+        <p class="font-head font-bold text-base">Шиномонтаж «Колесо»</p>
+        <p class="mt-2 text-gray-600">Москва, ул. Промышленная, 14, стр. 2<br>Ежедневно 8:00–22:00</p>
+      </div>
+      <div>
+        <p class="font-semibold">Контакты</p>
+        <ul class="mt-2 space-y-1.5 text-gray-600">
+          <li><a href="tel:+74950000000" class="hover:text-brand">+7 (495) 000-00-00</a></li>
+          <li>info@koleso-demo.ru</li>
+          <li class="pt-1"><a href="#booking" class="text-brand font-semibold hover:underline">Записаться онлайн</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold">Разделы</p>
+        <ul class="mt-2 space-y-1.5 text-gray-600">
+          <li><a href="#services" class="hover:text-brand">Услуги</a></li>
+          <li><a href="#prices" class="hover:text-brand">Прайс</a></li>
+          <li><a href="#calc" class="hover:text-brand">Калькулятор</a></li>
+          <li><a href="#faq" class="hover:text-brand">Вопросы</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-100">
+      <p class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-gray-500">Демонстрационный сайт-пример. Все данные вымышленные.</p>
+    </div>
+  </footer>
+
+  <!-- ТОСТ -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden" role="status" aria-live="polite">
+    <div class="flex items-center gap-3 bg-ink text-white text-sm font-medium px-5 py-3.5 rounded-2xl shadow-card max-w-[92vw]">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#dc2626"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Демонстрационный режим: реальная заявка уйдёт владельцу студии</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---- Бургер-меню ---- */
+      var burgerBtn = document.getElementById('burgerBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      burgerBtn.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('hidden') === false;
+        burgerBtn.setAttribute('aria-expanded', String(open));
+        burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      });
+      mobileMenu.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ---- Сезонный переключатель (герой + прайс-табы) ---- */
+      var heroNotes = {
+        summer: 'Сезон летних шин: хранение, мойка и проверка давления — бесплатно при переобувке.',
+        winter: 'Сезон зимних шин: установка шипов, проверка шипованности и антикор дисков.'
+      };
+      var heroSeasonNote = document.getElementById('heroSeasonNote');
+      var treadSummer = document.getElementById('treadSummer');
+      var treadWinter = document.getElementById('treadWinter');
+
+      function setSeason(season) {
+        document.querySelectorAll('.season-tab, .price-tab').forEach(function (btn) {
+          var active = btn.dataset.season === season;
+          btn.setAttribute('aria-selected', String(active));
+          if (btn.classList.contains('hero-season')) {
+            btn.classList.toggle('bg-brand', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('text-gray-600', !active);
+          } else {
+            var color = season === 'winter' ? 'bg-winter' : 'bg-summer';
+            btn.classList.toggle(color, active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('text-gray-600', !active);
+          }
+        });
+        document.getElementById('panelSummer').classList.toggle('hidden', season !== 'summer');
+        document.getElementById('panelWinter').classList.toggle('hidden', season !== 'winter');
+        heroSeasonNote.textContent = heroNotes[season];
+        treadSummer.classList.toggle('hidden', season !== 'summer');
+        treadWinter.classList.toggle('hidden', season !== 'winter');
+        recalc();
+      }
+
+      document.querySelectorAll('.season-tab, .price-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { setSeason(btn.dataset.season); });
+      });
+
+      /* ---- Калькулятор ---- */
+      var basePrices = { 13: 2400, 14: 2500, 15: 2800, 16: 3000, 17: 3300, 18: 3600, 19: 3900, 20: 4200, 21: 4800, 22: 5400 };
+      var PRICE_BALANCE = 1100, PRICE_REPAIR = 1500, PRICE_VALVE = 300;
+      var calcRadius = document.getElementById('calcRadius');
+      var calcBalance = document.getElementById('calcBalance');
+      var calcRepair = document.getElementById('calcRepair');
+      var calcValve = document.getElementById('calcValve');
+      var calcResult = document.getElementById('calcResult');
+      var calcBreakdown = document.getElementById('calcBreakdown');
+      var calcNote = document.getElementById('calcNote');
+
+      function fmt(n) { return n.toLocaleString('ru-RU'); }
+
+      function recalc() {
+        var r = Number(calcRadius.value);
+        var winter = document.getElementById('panelWinter').classList.contains('hidden') === false;
+        var total = basePrices[r] + (winter ? 300 : 0);
+        var parts = ['Комплекс R' + r + (winter ? ' (зимний прайс)' : ' (летний прайс)')];
+        if (calcBalance.checked) { total += PRICE_BALANCE; parts.push('балансировка +' + fmt(PRICE_BALANCE)); }
+        if (calcRepair.checked) { total += PRICE_REPAIR; parts.push('ремонт прокола +' + fmt(PRICE_REPAIR)); }
+        if (calcValve.checked) { total += PRICE_VALVE; parts.push('вентили +' + fmt(PRICE_VALVE)); }
+        calcResult.textContent = fmt(total);
+        calcBreakdown.textContent = parts.join(' · ');
+        calcNote.textContent = r >= 19
+          ? 'Крупный радиус: работы на расширенном станке, срок — около 60 минут. Цена фиксируется до начала работ.'
+          : 'Средний цикл работ — 40 минут. Окончательная цена фиксируется до начала работ.';
+      }
+
+      [calcRadius, calcBalance, calcRepair, calcValve].forEach(function (el) {
+        el.addEventListener('change', recalc);
+      });
+
+      /* ---- FAQ-аккордеон ---- */
+      document.querySelectorAll('.faq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('.faq-btn').forEach(function (other) {
+            other.setAttribute('aria-expanded', 'false');
+            document.getElementById(other.getAttribute('aria-controls')).classList.remove('open');
+            var icon = other.querySelector('.faq-icon');
+            if (icon) icon.style.transform = '';
+          });
+          if (!expanded) {
+            btn.setAttribute('aria-expanded', 'true');
+            document.getElementById(btn.getAttribute('aria-controls')).classList.add('open');
+            var icon = btn.querySelector('.faq-icon');
+            if (icon) icon.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+
+      /* ---- Форма записи + тост ---- */
+      var bookingForm = document.getElementById('bookingForm');
+      var bookPhone = document.getElementById('bookPhone');
+      var bookPhoneErr = document.getElementById('bookPhoneErr');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast() {
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 4000);
+      }
+
+      function phoneDigits(value) { return (value.match(/\d/g) || []).length; }
+
+      function validatePhone() {
+        if (phoneDigits(bookPhone.value) < 10) {
+          bookPhoneErr.textContent = 'Укажите телефон не короче 10 цифр, например +7 (900) 123-45-67.';
+          bookPhoneErr.classList.remove('hidden');
+          bookPhone.classList.add('border-brand');
+          return false;
+        }
+        bookPhoneErr.classList.add('hidden');
+        bookPhone.classList.remove('border-brand');
+        return true;
+      }
+
+      bookPhone.addEventListener('input', function () {
+        if (!bookPhoneErr.classList.contains('hidden')) validatePhone();
+      });
+
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nameOk = bookingForm.name.value.trim().length >= 2;
+        if (!nameOk) {
+          bookingForm.name.focus();
+          return;
+        }
+        if (!validatePhone()) return;
+        showToast();
+        bookingForm.reset();
+      });
+
+      /* ---- Инициализация ---- */
+      setSeason('summer');
+      recalc();
+    })();
+  </script>
+</body>
+</html>

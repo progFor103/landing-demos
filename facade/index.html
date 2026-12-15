@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мойка фасадов в Москве — компания «Кристалл» | цены от 45 ₽/м²</title>
+  <meta name="description" content="Мойка фасадов в Москве от сервиса «Кристалл»: промышленные альпинисты, мойка окон и витрин, договор и гарантия. Калькулятор стоимости онлайн, выезд бесплатно.">
+  <meta property="og:title" content="Мойка фасадов в Москве — «Кристалл»">
+  <meta property="og:description" content="Фасады, окна и витрины чистыми как стекло. Промальп-бригады, точные сроки, наряд-допуск. Считайте стоимость в калькуляторе за 30 секунд.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#7dd3fc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z' fill='%230ea5e9'/%3E%3Ccircle cx='25' cy='42' r='6' fill='%23e0f2fe'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif']
+          },
+          colors: {
+            sky100: '#e0f2fe',
+            sky300: '#7dd3fc',
+            ink: '#0c4a6e',
+            deep: '#075985'
+          },
+          boxShadow: {
+            glass: '0 8px 32px rgba(12, 74, 110, 0.12)',
+            lift: '0 16px 40px rgba(12, 74, 110, 0.18)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .faq-panel { overflow: hidden; max-height: 0; transition: max-height .3s ease; }
+    .faq-chevron { transition: transform .3s ease; }
+    .faq-open .faq-chevron { transform: rotate(180deg); }
+    #toast { transition: opacity .3s ease, transform .3s ease; }
+    .toast-hidden { opacity: 0; transform: translateY(16px); pointer-events: none; }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 3px solid #075985; outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased">
+  <div class="min-h-screen bg-gradient-to-b from-sky300 via-sky200 to-sky100">
+
+    <!-- ШАПКА -->
+    <header class="sticky top-0 z-50 glass shadow-glass">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2 shrink-0">
+          <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 20 12 30 12 42a20 20 0 0 0 40 0C52 30 42 20 32 4z" fill="#0ea5e9"/><circle cx="25" cy="42" r="6" fill="#e0f2fe"/></svg>
+          <span class="font-display font-700 text-sm sm:text-base leading-tight">Кристалл<span class="block text-[10px] font-sans font-600 text-deep/70 tracking-wide uppercase">мойка фасадов · Москва</span></span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-600" aria-label="Основная навигация">
+          <a class="hover:text-deep" href="#services">Услуги</a>
+          <a class="hover:text-deep" href="#calc">Калькулятор</a>
+          <a class="hover:text-deep" href="#packages">Пакеты</a>
+          <a class="hover:text-deep" href="#steps">Этапы</a>
+          <a class="hover:text-deep" href="#faq">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="tel:+7495000000" class="hidden md:inline-flex items-center min-h-[44px] px-2 text-sm font-700 text-deep hover:text-ink py-2">+7 (495) 000-00-00</a>
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-deep text-white text-sm font-800 hover:bg-ink transition-colors">Оставить заявку</a>
+          <button id="burgerBtn" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full glass shadow-glass" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+            <svg id="burgerIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobileMenu" class="lg:hidden hidden border-t border-white/70 glass" aria-label="Мобильная навигация">
+        <div class="px-4 py-3 flex flex-col gap-1 text-sm font-600">
+          <a class="py-3 px-2 rounded-lg hover:bg-white/60" href="#services">Услуги</a>
+          <a class="py-3 px-2 rounded-lg hover:bg-white/60" href="#calc">Калькулятор</a>
+          <a class="py-3 px-2 rounded-lg hover:bg-white/60" href="#packages">Пакеты</a>
+          <a class="py-3 px-2 rounded-lg hover:bg-white/60" href="#steps">Этапы</a>
+          <a class="py-3 px-2 rounded-lg hover:bg-white/60" href="#faq">FAQ</a>
+          <a class="py-3 px-2 rounded-lg font-700 text-deep" href="tel:+7495000000">+7 (495) 000-00-00</a>
+          <a class="py-3 px-2 rounded-lg bg-deep text-white text-center font-800 mt-2" href="#contact">Оставить заявку</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ГЕРОЙ -->
+      <section class="relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6 lg:pt-16 lg:pb-12 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-xs sm:text-sm font-800 shadow-glass">
+              <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+              Свободные слоты на мойку фасадов — декабрь
+            </p>
+            <h1 class="font-display font-900 text-3xl sm:text-4xl lg:text-5xl leading-tight mt-5">
+              Фасады чистые, как <span class="text-deep">горный хрусталь</span>
+            </h1>
+            <p class="mt-4 text-base sm:text-lg font-600 text-ink/80 max-w-xl">
+              Моем дома, бизнес-центры и витрины по всей Москве: промышленные альпинисты,
+              био-химия, наряд-допуск и договор. Выезд на замер — бесплатно.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="#calc" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-deep text-white font-800 hover:bg-ink transition-colors shadow-lift">Рассчитать стоимость</a>
+              <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full glass font-800 hover:bg-white/80 transition-colors shadow-glass">Вызвать замерщика</a>
+            </div>
+            <ul class="mt-8 grid grid-cols-3 gap-3 max-w-md text-center">
+              <li class="glass rounded-2xl px-2 py-3 shadow-glass"><span class="block font-display font-700 text-lg">9 лет</span><span class="text-[11px] font-600 text-ink/70">в Москве и МО</span></li>
+              <li class="glass rounded-2xl px-2 py-3 shadow-glass"><span class="block font-display font-700 text-lg">1 400+</span><span class="text-[11px] font-600 text-ink/70">мытых фасадов</span></li>
+              <li class="glass rounded-2xl px-2 py-3 shadow-glass"><span class="block font-display font-700 text-lg">1 день</span><span class="text-[11px] font-600 text-ink/70">срок сметы</span></li>
+            </ul>
+          </div>
+
+          <!-- SVG-высотка -->
+          <div class="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
+            <svg viewBox="0 0 480 420" class="w-full h-auto drop-shadow-xl" role="img">
+              <defs>
+                <linearGradient id="towerA" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#bae6fd" stop-opacity=".9"/>
+                </linearGradient>
+                <linearGradient id="towerB" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#7dd3fc"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="240" cy="398" rx="200" ry="14" fill="#0c4a6e" opacity=".08"/>
+              <rect x="60" y="120" width="130" height="280" rx="10" fill="url(#towerB)"/>
+              <rect x="210" y="60" width="160" height="340" rx="12" fill="url(#towerA)"/>
+              <g fill="#0ea5e9" opacity=".35">
+                <rect x="228" y="82" width="26" height="20" rx="3"/><rect x="266" y="82" width="26" height="20" rx="3"/><rect x="304" y="82" width="26" height="20" rx="3"/><rect x="342" y="82" width="12" height="20" rx="3"/>
+                <rect x="228" y="118" width="26" height="20" rx="3"/><rect x="266" y="118" width="26" height="20" rx="3"/><rect x="304" y="118" width="26" height="20" rx="3"/><rect x="342" y="118" width="12" height="20" rx="3"/>
+                <rect x="228" y="154" width="26" height="20" rx="3"/><rect x="266" y="154" width="26" height="20" rx="3"/><rect x="304" y="154" width="26" height="20" rx="3"/><rect x="342" y="154" width="12" height="20" rx="3"/>
+                <rect x="228" y="190" width="26" height="20" rx="3"/><rect x="266" y="190" width="26" height="20" rx="3"/><rect x="304" y="190" width="26" height="20" rx="3"/>
+                <rect x="228" y="262" width="26" height="20" rx="3"/><rect x="304" y="262" width="26" height="20" rx="3"/><rect x="342" y="262" width="12" height="20" rx="3"/>
+                <rect x="228" y="298" width="26" height="20" rx="3"/><rect x="266" y="298" width="26" height="20" rx="3"/><rect x="304" y="298" width="26" height="20" rx="3"/><rect x="342" y="298" width="12" height="20" rx="3"/>
+                <rect x="228" y="334" width="26" height="20" rx="3"/><rect x="266" y="334" width="26" height="20" rx="3"/><rect x="304" y="334" width="26" height="20" rx="3"/>
+              </g>
+              <g fill="#ffffff">
+                <rect x="266" y="154" width="26" height="20" rx="3"/><rect x="342" y="190" width="12" height="20" rx="3"/><rect x="266" y="226" width="26" height="20" rx="3"/><rect x="342" y="154" width="12" height="20" rx="3"/><rect x="304" y="190" width="26" height="20" rx="3"/>
+              </g>
+              <g fill="#0ea5e9" opacity=".45">
+                <rect x="76" y="140" width="24" height="18" rx="3"/><rect x="112" y="140" width="24" height="18" rx="3"/><rect x="148" y="140" width="24" height="18" rx="3"/>
+                <rect x="76" y="176" width="24" height="18" rx="3"/><rect x="112" y="176" width="24" height="18" rx="3"/><rect x="148" y="176" width="24" height="18" rx="3"/>
+                <rect x="76" y="248" width="24" height="18" rx="3"/><rect x="148" y="248" width="24" height="18" rx="3"/>
+                <rect x="76" y="284" width="24" height="18" rx="3"/><rect x="112" y="284" width="24" height="18" rx="3"/><rect x="148" y="284" width="24" height="18" rx="3"/>
+                <rect x="76" y="320" width="24" height="18" rx="3"/><rect x="112" y="320" width="24" height="18" rx="3"/><rect x="148" y="320" width="24" height="18" rx="3"/>
+              </g>
+              <g fill="#ffffff">
+                <rect x="112" y="212" width="24" height="18" rx="3"/><rect x="148" y="212" width="24" height="18" rx="3"/><rect x="76" y="212" width="24" height="18" rx="3"/>
+              </g>
+              <!-- альпинист на верёвке -->
+              <line x1="290" y1="60" x2="290" y2="196" stroke="#075985" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="290" cy="212" r="12" fill="#075985"/>
+              <rect x="278" y="224" width="24" height="30" rx="8" fill="#0ea5e9"/>
+              <rect x="272" y="236" width="8" height="18" rx="4" fill="#075985"/>
+              <rect x="300" y="236" width="8" height="18" rx="4" fill="#075985"/>
+              <rect x="296" y="252" width="34" height="10" rx="5" fill="#075985"/>
+              <rect x="318" y="240" width="6" height="26" rx="3" fill="#0c4a6e"/>
+              <!-- блики и капли -->
+              <g fill="#ffffff">
+                <path d="M180 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+                <path d="M420 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+                <path d="M40 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+              </g>
+              <g fill="#38bdf8">
+                <path d="M120 40c-4 7-8 11-8 15a8 8 0 0 0 16 0c0-4-4-8-8-15z"/>
+                <path d="M400 60c-3 6-6 9-6 12a6 6 0 0 0 12 0c0-3-3-6-6-12z"/>
+                <path d="M60 320c-3 6-6 9-6 12a6 6 0 0 0 12 0c0-3-3-6-6-12z"/>
+              </g>
+            </svg>
+            <div class="glass rounded-2xl shadow-lift px-4 py-3 absolute -bottom-2 left-2 sm:left-6 max-w-[240px]">
+              <p class="text-xs font-800">Бригада на объекте</p>
+              <p class="text-[11px] font-600 text-ink/70">ЖК «Северный», 17 этаж — окно за окном, без разводов</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- УСЛУГИ -->
+      <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 scroll-mt-20">
+        <h2 class="font-display font-700 text-2xl sm:text-3xl">Что моем</h2>
+        <p class="mt-2 font-600 text-ink/70 max-w-2xl">Работаем с панелями, кирпичом, керамогранитом и стеклом. Подбираем химию под материал, чтобы не повредить швы и покрытия.</p>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="glass rounded-3xl rounded-tl-lg p-5 shadow-glass hover:shadow-lift transition-shadow">
+            <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="#075985" stroke-width="3"/><path d="M8 24h32M24 8v32" stroke="#075985" stroke-width="3"/><circle cx="35" cy="15" r="4" fill="#38bdf8"/></svg>
+            <h3 class="font-display font-700 text-base mt-4">Мойка окон</h3>
+            <p class="text-sm font-600 text-ink/70 mt-2">Внутри и снаружи, с выходом на промальп. В жилых комплексах — с укрывным материалом.</p>
+            <p class="mt-3 font-800 text-deep">от 390 ₽ / окно</p>
+          </article>
+          <article class="glass rounded-3xl rounded-tl-lg p-5 shadow-glass hover:shadow-lift transition-shadow">
+            <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3" fill="none" stroke="#075985" stroke-width="3"/><path d="M16 14h6M26 14h6M16 22h6M26 22h6M16 30h6M26 30h6" stroke="#075985" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3 class="font-display font-700 text-base mt-4">Мойка фасадов</h3>
+            <p class="text-sm font-600 text-ink/70 mt-2">Кирпич, панель, штукатурка, композит. Био-химия растворяет городскую пыль и высолы.</p>
+            <p class="mt-3 font-800 text-deep">от 45 ₽ / м²</p>
+          </article>
+          <article class="glass rounded-3xl rounded-tl-lg p-5 shadow-glass hover:shadow-lift transition-shadow">
+            <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="24" rx="3" fill="none" stroke="#075985" stroke-width="3"/><path d="M6 26h36" stroke="#075985" stroke-width="3"/><path d="M12 14l4-6h16l4 6" fill="none" stroke="#075985" stroke-width="3" stroke-linejoin="round"/></svg>
+            <h3 class="font-display font-700 text-base mt-4">Витрины и тамбуры</h3>
+            <p class="text-sm font-600 text-ink/70 mt-2">Первые этапы, ТЦ и автоцентры: чистое стекло — это продажи. Утром до открытия.</p>
+            <p class="mt-3 font-800 text-deep">от 60 ₽ / м²</p>
+          </article>
+          <article class="glass rounded-3xl rounded-tl-lg p-5 shadow-glass hover:shadow-lift transition-shadow">
+            <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="#075985" stroke-width="3"/><path d="M24 12v12l8 6" fill="none" stroke="#075985" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3 class="font-display font-700 text-base mt-4">Вывески и КоС</h3>
+            <p class="text-sm font-600 text-ink/70 mt-2">Наружные блоки кондиционеров, козырьки, рекламные конструкции — доступ через альпинистов.</p>
+            <p class="mt-3 font-800 text-deep">от 900 ₽ / элемент</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- КАЛЬКУЛЯТОР -->
+      <section id="calc" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 scroll-mt-20">
+        <div class="glass rounded-[2rem] shadow-lift p-6 sm:p-10 grid lg:grid-cols-2 gap-8">
+          <div>
+            <h2 class="font-display font-700 text-2xl sm:text-3xl">Калькулятор за 30 секунд</h2>
+            <p class="mt-2 font-600 text-ink/70">Считаем по вашим этажам и окнам. Точную смету зафиксируем после бесплатного замера — цена не вырастет.</p>
+
+            <div class="mt-6 space-y-6">
+              <div>
+                <label for="calcFloors" class="font-800 text-sm">Этажей: <output id="calcFloorsOut" for="calcFloors" class="text-deep">9</output></label>
+                <input id="calcFloors" type="range" min="1" max="25" value="9" class="w-full mt-2 h-11 accent-sky-600" step="1">
+              </div>
+              <div>
+                <label for="calcPerFloor" class="font-800 text-sm">Окон на этаже</label>
+                <input id="calcPerFloor" type="number" min="1" max="60" value="8" inputmode="numeric" class="mt-2 w-full min-h-[44px] rounded-xl border-2 border-white/90 bg-white/70 px-4 font-600 focus:border-sky-600">
+              </div>
+              <div>
+                <label for="calcMaterial" class="font-800 text-sm">Тип фасада</label>
+                <select id="calcMaterial" class="mt-2 w-full min-h-[44px] rounded-xl border-2 border-white/90 bg-white/70 px-4 font-600">
+                  <option value="1">Панель / монолит</option>
+                  <option value="1.15">Кирпич (высолы, загрязнения)</option>
+                  <option value="1.4">Стеклянное остекление</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-3 min-h-[44px] cursor-pointer">
+                <input id="calcAlpin" type="checkbox" checked class="w-5 h-5 accent-sky-600">
+                <span class="font-600 text-sm">Нужен выход на промальп (выше 4 этажа)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white/80 shadow-glass p-6 sm:p-8 flex flex-col justify-center text-center lg:text-left">
+            <p class="font-800 text-sm text-ink/70 uppercase tracking-wide">Предварительная стоимость</p>
+            <p id="calcResult" class="font-display font-900 text-3xl sm:text-4xl text-deep mt-2">от 30 240 ₽</p>
+            <p id="calcNote" class="mt-2 font-600 text-sm text-ink/70">72 окна · 420 ₽ за окно · выше 4-го этажа — верёвочный доступ</p>
+            <div class="mt-5 border-t border-sky-100 pt-4 text-left">
+              <p class="text-xs font-600 text-ink/60">В цену входит: био-химия, работа под наряд-допуском, вынос грязи и вода без разводов. При мойке от 100 окон — скидка 10%.</p>
+            </div>
+            <a href="#contact" class="mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-deep text-white font-800 hover:bg-ink transition-colors">Зафиксировать цену</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАКЕТЫ -->
+      <section id="packages" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 scroll-mt-20">
+        <h2 class="font-display font-700 text-2xl sm:text-3xl">Пакеты услуг</h2>
+        <p class="mt-2 font-600 text-ink/70 max-w-2xl">Готовые наборы для управляющих компаний и частных домов. Любой пакет можно собрать под себя — просто выберите и оставьте заявку.</p>
+        <div class="mt-8 grid md:grid-cols-3 gap-5">
+          <article class="glass rounded-[2rem] p-6 shadow-glass flex flex-col">
+            <h3 class="font-display font-700 text-lg">«Окна под ключ»</h3>
+            <p class="text-sm font-600 text-ink/70 mt-1">Для квартир и домов до 5 этажей</p>
+            <p class="font-display font-900 text-3xl mt-4">от 3 500 ₽</p>
+            <ul class="mt-4 space-y-2 text-sm font-600 text-ink/80">
+              <li class="flex gap-2"><span class="text-deep">—</span> до 10 окон внутри и снаружи</li>
+              <li class="flex gap-2"><span class="text-deep">—</span> рамы, подоконники, фурнитура</li>
+              <li class="flex gap-2"><span class="text-deep">—</span> без разводов, с гарантии 72 часа</li>
+            </ul>
+            <button type="button" data-package="Окна под ключ" class="pkg-btn mt-6 inline-flex items-center justify-center min-h-[44px] px-5 rounded-full border-2 border-deep text-deep font-800 hover:bg-deep hover:text-white transition-colors">Выбрать пакет</button>
+          </article>
+          <article class="relative rounded-[2rem] p-6 shadow-lift bg-deep text-white flex flex-col md:-translate-y-3">
+            <p class="absolute top-4 right-4 bg-sky300 text-ink text-[11px] font-800 rounded-full px-3 py-1 uppercase tracking-wide">Хит</p>
+            <h3 class="font-display font-700 text-lg">«Фасад целиком»</h3>
+            <p class="text-sm font-600 text-sky100 mt-1">Для ЖК, БЦ и складов</p>
+            <p class="font-display font-900 text-3xl mt-4">от 45 ₽/м²</p>
+            <ul class="mt-4 space-y-2 text-sm font-600 text-sky100">
+              <li class="flex gap-2"><span>—</span> мойка фасада, окон и витрин 1 этажа</li>
+              <li class="flex gap-2"><span>—</span> промышленные альпинисты, наряд-допуск</li>
+              <li class="flex gap-2"><span>—</span> фотоотчёт по каждому сектору</li>
+              <li class="flex gap-2"><span>—</span> договор и оплата по счёту</li>
+            </ul>
+            <button type="button" data-package="Фасад целиком" class="pkg-btn mt-6 inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-sky300 text-ink font-800 hover:bg-white transition-colors">Выбрать пакет</button>
+          </article>
+          <article class="glass rounded-[2rem] p-6 shadow-glass flex flex-col">
+            <h3 class="font-display font-700 text-lg">«Кристальный год»</h3>
+            <p class="text-sm font-600 text-ink/70 mt-1">Абонемент: 4 мойки за год</p>
+            <p class="font-display font-900 text-3xl mt-4">от 12 900 ₽/год</p>
+            <ul class="mt-4 space-y-2 text-sm font-600 text-ink/80">
+              <li class="flex gap-2"><span class="text-deep">—</span> 4 сезонные мойки фасада и окон</li>
+              <li class="flex gap-2"><span class="text-deep">—</span> приоритетные слоты и цена зафиксирована</li>
+              <li class="flex gap-2"><span class="text-deep">—</span> вымывание высолов 1 раз в год</li>
+            </ul>
+            <button type="button" data-package="Кристальный год" class="pkg-btn mt-6 inline-flex items-center justify-center min-h-[44px] px-5 rounded-full border-2 border-deep text-deep font-800 hover:bg-deep hover:text-white transition-colors">Выбрать пакет</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ЭТАПЫ -->
+      <section id="steps" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 scroll-mt-20">
+        <h2 class="font-display font-700 text-2xl sm:text-3xl">Как проходит мойка</h2>
+        <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <li class="glass rounded-3xl rounded-bl-lg p-5 shadow-glass"><span class="font-display font-900 text-2xl text-deep">01</span><h3 class="font-display font-700 text-sm mt-2">Заявка и замер</h3><p class="text-sm font-600 text-ink/70 mt-2">Инженер приезжает бесплатно, считает этажи, примыкания и доступ.</p></li>
+          <li class="glass rounded-3xl rounded-bl-lg p-5 shadow-glass"><span class="font-display font-900 text-2xl text-deep">02</span><h3 class="font-display font-700 text-sm mt-2">Смета за 1 день</h3><p class="text-sm font-600 text-ink/70 mt-2">Фиксированная цена в договоре. Никаких «дополнительных метров» задним числом.</p></li>
+          <li class="glass rounded-3xl rounded-bl-lg p-5 shadow-glass"><span class="font-display font-900 text-2xl text-deep">03</span><h3 class="font-display font-700 text-sm mt-2">Мойка бригадой</h3><p class="text-sm font-600 text-ink/70 mt-2">Ограждаем зону, ставим знаки, работаем на верёвках и подъёмниках по ГОСТ.</p></li>
+          <li class="glass rounded-3xl rounded-bl-lg p-5 shadow-glass"><span class="font-display font-900 text-2xl text-deep">04</span><h3 class="font-display font-700 text-sm mt-2">Приёмка</h3><p class="text-sm font-600 text-ink/70 mt-2">Осматриваем вместе, отправляем фотоотчёт, гарантия 72 часа на разводы.</p></li>
+        </ol>
+      </section>
+
+      <!-- ОТЗЫВЫ -->
+      <section id="reviews" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 scroll-mt-20">
+        <h2 class="font-display font-700 text-2xl sm:text-3xl">Отзывы клиентов</h2>
+        <div class="mt-8 grid md:grid-cols-3 gap-4">
+          <figure class="glass rounded-3xl p-6 shadow-glass">
+            <blockquote class="text-sm font-600 text-ink/80">«Мойка фасада бизнес-центра на Кутузовском: 2 300 м² сделали за один день, соседи по этажу даже не заметили грязи. Отчёт с фото прислали в тот же вечер.»</blockquote>
+            <figcaption class="mt-4 text-xs font-800">Андрей С., управляющий БЦ «Гранит»</figcaption>
+          </figure>
+          <figure class="glass rounded-3xl p-6 shadow-glass">
+            <blockquote class="text-sm font-600 text-ink/80">«Заказывал пакеты на год для трёх секций дома. Ребята приходят вовремя, окна после них как новые, двор чистый. Цена не менялась весь год.»</blockquote>
+            <figcaption class="mt-4 text-xs font-800">Марина К., председатель ТСЖ «Отрадное»</figcaption>
+          </figure>
+          <figure class="glass rounded-3xl p-6 shadow-glass">
+            <blockquote class="text-sm font-600 text-ink/80">«Витрины автоцентра мыли до открытия — покупатели сразу пишут спасибо. Альпинисты вежливые, зону огородили лентой, всё по уму.»</blockquote>
+            <figcaption class="mt-4 text-xs font-800">Игорь В., директор автоцентра</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 scroll-mt-20">
+        <h2 class="font-display font-700 text-2xl sm:text-3xl">Частые вопросы</h2>
+        <div class="mt-8 space-y-3 max-w-3xl">
+          <div class="faq-item glass rounded-2xl shadow-glass">
+            <button type="button" class="faq-btn w-full min-h-[56px] flex items-center justify-between gap-4 px-5 py-4 text-left font-800 text-sm sm:text-base" aria-expanded="false" aria-controls="faqPanel1" id="faqBtn1">
+              Безопасно ли это для соседей и прохожих?
+              <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faqPanel1" class="faq-panel" role="region" aria-labelledby="faqBtn1">
+              <p class="px-5 pb-5 text-sm font-600 text-ink/75">Да. Зону под мойкой ограждаем и обозначаем знаками, инструмент крепим на страховку, при необходимости дежурит второй альпинист. Управляющая компания получает наряд-допуск и график работ заранее.</p>
+            </div>
+          </div>
+          <div class="faq-item glass rounded-2xl shadow-glass">
+            <button type="button" class="faq-btn w-full min-h-[56px] flex items-center justify-between gap-4 px-5 py-4 text-left font-800 text-sm sm:text-base" aria-expanded="false" aria-controls="faqPanel2" id="faqBtn2">
+              Чем вы моете, если на фасаде высолы и старая грязь?
+              <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faqPanel2" class="faq-panel" role="region" aria-labelledby="faqBtn2">
+              <p class="px-5 pb-5 text-sm font-600 text-ink/75">Используем биоразлагаемую химию по типу загрязнения: щелочные составы для органики, кислотные — точечно для высолов на кирпиче, с нейтрализацией. На пробном участке всегда проверяем реакцию материала, чтобы не оставить пятен.</p>
+            </div>
+          </div>
+          <div class="faq-item glass rounded-2xl shadow-glass">
+            <button type="button" class="faq-btn w-full min-h-[56px] flex items-center justify-between gap-4 px-5 py-4 text-left font-800 text-sm sm:text-base" aria-expanded="false" aria-controls="faqPanel3" id="faqBtn3">
+              Работаете ли вы с управляющими компаниями по безналу?
+              <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faqPanel3" class="faq-panel" role="region" aria-labelledby="faqBtn3">
+              <p class="px-5 pb-5 text-sm font-600 text-ink/75">Да: договор, счёт, акты и УПД в ЭДО. Для УК и ТСЖ отдельный прайс и сезонное обслуживание по графику. Оплата — после приёмки работ.</p>
+            </div>
+          </div>
+          <div class="faq-item glass rounded-2xl shadow-glass">
+            <button type="button" class="faq-btn w-full min-h-[56px] flex items-center justify-between gap-4 px-5 py-4 text-left font-800 text-sm sm:text-base" aria-expanded="false" aria-controls="faqPanel4" id="faqBtn4">
+              Можно ли мыть окна в мороз?
+              <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faqPanel4" class="faq-panel" role="region" aria-labelledby="faqBtn4">
+              <p class="px-5 pb-5 text-sm font-600 text-ink/75">Внутри помещений — да, до −10 °C. Фасад на улице в мороз не моем: состав не работает, а стекло может треснуть. В межсезонье берём самые тёплые дни и держим слоты для таких «окон погоды».</p>
+            </div>
+          </div>
+          <div class="faq-item glass rounded-2xl shadow-glass">
+            <button type="button" class="faq-btn w-full min-h-[56px] flex items-center justify-between gap-4 px-5 py-4 text-left font-800 text-sm sm:text-base" aria-expanded="false" aria-controls="faqPanel5" id="faqBtn5">
+              Что если после мойки останутся разводы?
+              <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div id="faqPanel5" class="faq-panel" role="region" aria-labelledby="faqBtn5">
+              <p class="px-5 pb-5 text-sm font-600 text-ink/75">На все работы даём гарантию 72 часа: приезжаем и переделываем бесплатно, обычно в день обращения. По фотоотчёту видно, что бригады работают по секторам и ничего не пропускают.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA + ФОРМА -->
+      <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 scroll-mt-20">
+        <div class="rounded-[2.5rem] overflow-hidden shadow-lift bg-deep text-white">
+          <div class="grid lg:grid-cols-2">
+            <div class="p-6 sm:p-10">
+              <h2 class="font-display font-700 text-2xl sm:text-3xl">Заявка на бесплатный замер</h2>
+              <p class="mt-3 font-600 text-sky100">Инженер приедет в удобное время, посчитает объект и привезёт смету. Без обязательств и навязанных услуг.</p>
+              <ul class="mt-6 space-y-3 text-sm font-600 text-sky100">
+                <li class="flex gap-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Ответим в течение 15 минут в рабочее время</li>
+                <li class="flex gap-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Москва и область до 30 км от МКАД</li>
+                <li class="flex gap-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Работаем без выходных, с 7:00 до 23:00</li>
+              </ul>
+            </div>
+            <div class="bg-white/10 backdrop-blur p-6 sm:p-10">
+              <form id="requestForm" novalidate class="space-y-4">
+                <div>
+                  <label for="reqName" class="block text-sm font-800 mb-1">Ваше имя</label>
+                  <input id="reqName" name="name" type="text" autocomplete="name" placeholder="Например, Алексей" class="w-full min-h-[48px] rounded-xl bg-white/90 text-ink px-4 font-600 placeholder:text-ink/40">
+                  <p id="nameError" class="hidden mt-1 text-sm font-800 text-amber-300" role="alert">Укажите имя — хотя бы 2 буквы</p>
+                </div>
+                <div>
+                  <label for="reqPhone" class="block text-sm font-800 mb-1">Телефон</label>
+                  <input id="reqPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="w-full min-h-[48px] rounded-xl bg-white/90 text-ink px-4 font-600 placeholder:text-ink/40" aria-describedby="phoneError">
+                  <p id="phoneError" class="hidden mt-1 text-sm font-800 text-amber-300" role="alert">Введите телефон не короче 10 цифр</p>
+                </div>
+                <div>
+                  <label for="reqPackage" class="block text-sm font-800 mb-1">Пакет или услуга</label>
+                  <select id="reqPackage" name="package" class="w-full min-h-[48px] rounded-xl bg-white/90 text-ink px-4 font-600">
+                    <option value="">Подберём вместе на замере</option>
+                    <option value="Окна под ключ">Окна под ключ</option>
+                    <option value="Фасад целиком">Фасад целиком</option>
+                    <option value="Кристальный год">Кристальный год</option>
+                    <option value="Мойка витрин">Мойка витрин</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full inline-flex items-center justify-center min-h-[52px] rounded-xl bg-sky300 text-ink font-800 hover:bg-white transition-colors">Получить бесплатный расчёт</button>
+                <p class="text-[11px] font-600 text-sky100/80">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это демо-форма: данные никуда не отправляются.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="glass border-t border-white/70 mt-4">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+        <div>
+          <p class="font-display font-700">Кристалл</p>
+          <p class="mt-2 font-600 text-ink/70">Мойка фасадов и остекления в Москве с 2017 года. Промышленный альпинизм, био-химия, договор.</p>
+        </div>
+        <div>
+          <p class="font-800 mb-2">Контакты</p>
+          <p class="font-600 text-ink/70">Москва, ул. Пресненская наб., 12<br>+7 (495) 123-45-67<br>zakaz@Kristall-facade.example</p>
+        </div>
+        <div>
+          <p class="font-800 mb-2">Разделы</p>
+          <div class="flex flex-col gap-1 font-600 text-ink/70">
+            <a class="hover:text-deep" href="#services">Услуги</a>
+            <a class="hover:text-deep" href="#calc">Калькулятор</a>
+            <a class="hover:text-deep" href="#packages">Пакеты</a>
+            <a class="hover:text-deep" href="#faq">FAQ</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/60">
+        <p class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs font-600 text-ink/60">Демонстрационный сайт-пример. Все данные вымышленные.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ТОСТ -->
+  <div id="toast" class="toast-hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md glass rounded-2xl shadow-lift px-5 py-4" role="status" aria-live="polite">
+    <p class="text-sm font-800 text-ink flex gap-3">
+      <svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+      Демонстрационный режим: реальная заявка уйдёт владельцу студии
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----- Бургер-меню ----- */
+      var burgerBtn = document.getElementById('burgerBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var burgerIcon = document.getElementById('burgerIcon');
+      var burgerOpen = false;
+
+      function setMenu(open) {
+        burgerOpen = open;
+        mobileMenu.classList.toggle('hidden', !open);
+        burgerBtn.setAttribute('aria-expanded', String(open));
+        burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        burgerIcon.innerHTML = open
+          ? '<path d="M6 6l12 12M18 6L6 18"/>'
+          : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      }
+      burgerBtn.addEventListener('click', function () { setMenu(!burgerOpen); });
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setMenu(false); });
+      });
+
+      /* ----- Калькулятор ----- */
+      var calcFloors = document.getElementById('calcFloors');
+      var calcFloorsOut = document.getElementById('calcFloorsOut');
+      var calcPerFloor = document.getElementById('calcPerFloor');
+      var calcMaterial = document.getElementById('calcMaterial');
+      var calcAlpin = document.getElementById('calcAlpin');
+      var calcResult = document.getElementById('calcResult');
+      var calcNote = document.getElementById('calcNote');
+      var BASE_PRICE = 420; /* базовая цена за окно, ₽ */
+
+      function formatRub(n) {
+        return 'от ' + n.toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function calc() {
+        var floors = parseInt(calcFloors.value, 10) || 1;
+        var perFloorRaw = parseInt(calcPerFloor.value, 10);
+        var perFloor = Math.min(60, Math.max(1, isNaN(perFloorRaw) ? 1 : perFloorRaw));
+        var material = parseFloat(calcMaterial.value) || 1;
+        var alpinist = calcAlpin.checked && floors > 4;
+
+        var totalWindows = floors * perFloor;
+        var heightCoef = 1 + Math.max(0, floors - 4) * 0.03;
+        var discount = totalWindows >= 100 ? 0.9 : 1;
+        var total = Math.round(totalWindows * BASE_PRICE * material * heightCoef * discount / 10) * 10;
+
+        calcFloorsOut.textContent = String(floors);
+        calcResult.textContent = formatRub(total);
+
+        var parts = [];
+        parts.push(totalWindows + ' ' + pluralWindows(totalWindows));
+        parts.push(Math.round(BASE_PRICE * material * heightCoef * discount) + ' ₽ за окно');
+        if (alpinist) {
+          parts.push('выше 4-го этажа — верёвочный доступ');
+        } else {
+          parts.push('доступ с фасада или лесов');
+        }
+        if (discount < 1) parts.push('скидка 10% за объём');
+        calcNote.textContent = parts.join(' · ');
+      }
+
+      function pluralWindows(n) {
+        var m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return 'окно';
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'окна';
+        return 'окон';
+      }
+
+      calcFloors.addEventListener('input', calc);
+      calcPerFloor.addEventListener('input', calc);
+      calcMaterial.addEventListener('change', calc);
+      calcAlpin.addEventListener('change', calc);
+      calc();
+
+      /* ----- Выбор пакета -> форма ----- */
+      var reqPackage = document.getElementById('reqPackage');
+      document.querySelectorAll('.pkg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pkg = btn.getAttribute('data-package');
+          reqPackage.value = pkg;
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          reqPackage.focus({ preventScroll: true });
+        });
+      });
+
+      /* ----- Форма заявки ----- */
+      var form = document.getElementById('requestForm');
+      var reqName = document.getElementById('reqName');
+      var reqPhone = document.getElementById('reqPhone');
+      var nameError = document.getElementById('nameError');
+      var phoneError = document.getElementById('phoneError');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast() {
+        toast.classList.remove('toast-hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('toast-hidden');
+        }, 5000);
+      }
+
+      function validName() {
+        var ok = reqName.value.trim().length >= 2;
+        nameError.classList.toggle('hidden', ok);
+        return ok;
+      }
+
+      function validPhone() {
+        var digits = reqPhone.value.replace(/\D/g, '');
+        var ok = digits.length >= 10;
+        phoneError.classList.toggle('hidden', ok);
+        return ok;
+      }
+
+      reqName.addEventListener('input', function () {
+        if (!nameError.classList.contains('hidden')) validName();
+      });
+      reqPhone.addEventListener('input', function () {
+        if (!phoneError.classList.contains('hidden')) validPhone();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var okName = validName();
+        var okPhone = validPhone();
+        if (!okName || !okPhone) {
+          (okName ? reqPhone : reqName).focus();
+          return;
+        }
+        showToast();
+        form.reset();
+      });
+
+      /* ----- FAQ-аккордеон ----- */
+      var faqButtons = document.querySelectorAll('.faq-btn');
+      faqButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          faqButtons.forEach(function (other) {
+            other.setAttribute('aria-expanded', 'false');
+            other.parentElement.classList.remove('faq-open');
+            document.getElementById(other.getAttribute('aria-controls')).style.maxHeight = '0px';
+          });
+          if (!expanded) {
+            btn.setAttribute('aria-expanded', 'true');
+            btn.parentElement.classList.add('faq-open');
+            var panel = document.getElementById(btn.getAttribute('aria-controls'));
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

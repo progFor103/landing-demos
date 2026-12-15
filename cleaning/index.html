@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клининг в Москве «ЧистоДом» — уборка квартир, домов и офисов от 55 ₽/м²</title>
+<meta name="description" content="Профессиональный клининг в Москве от службы «ЧистоДом»: генеральные и поддерживающие уборки квартир, домов и офисов. Рассчитайте стоимость онлайн за 30 секунд. Выходим в день заявки.">
+<meta property="og:title" content="Клининг «ЧистоДом» — уборка квартир, домов и офисов в Москве">
+<meta property="og:description" content="Воздушная чистота без лишних движений: бригада, своя химия и техника. Калькулятор стоимости прямо на сайте. Москва, ежедневно 8:00–23:00.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0284c7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230284c7'/%3E%3Ccircle cx='23' cy='25' r='9' fill='%23e0f2fe'/%3E%3Ccircle cx='41' cy='41' r='13' fill='%23bae6fd'/%3E%3Ccircle cx='38' cy='20' r='5' fill='%23f0f9ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ['Nunito', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        air: '#e0f2fe',
+        brand: {
+          50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',
+          400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',
+          800:'#075985',900:'#0c4a6e'
+        }
+      },
+      borderRadius: { '4xl':'2rem', '5xl':'2.75rem' },
+      boxShadow: {
+        soft: '0 20px 60px -20px rgba(2,132,199,.25)',
+        float: '0 30px 80px -25px rgba(3,105,161,.4)',
+        card: '0 10px 30px -12px rgba(7,89,133,.18)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:#f6fbfe}
+  .snap-x-custom{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .snap-x-custom::-webkit-scrollbar{display:none}
+  .snap-item{scroll-snap-align:start}
+  .bubble{position:absolute;border-radius:9999px;pointer-events:none}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  @keyframes floaty2{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.04)}}
+  .float-a{animation:floaty 7s ease-in-out infinite}
+  .float-b{animation:floaty2 9s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.float-a,.float-b{animation:none}}
+  .toast-hide{transform:translateY(140%);opacity:0;pointer-events:none}
+  .toast-show{transform:translateY(0);opacity:1}
+  #toast{transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+  .faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .faq-panel.open{grid-template-rows:1fr}
+  .faq-panel>div{overflow:hidden}
+  .faq-chev{transition:transform .3s ease}
+  .faq-chev.rot{transform:rotate(180deg)}
+  input[type=range]{accent-color:#0284c7}
+  :focus-visible{outline:3px solid #0284c7;outline-offset:2px;border-radius:6px}
+  .card-wave{border-radius:2rem 2rem 2rem 6rem}
+  .card-wave-r{border-radius:2rem 2rem 6rem 2rem}
+</style>
+</head>
+<body class="text-slate-700 antialiased overflow-x-hidden">
+
+<!-- ===== ШАПКА ===== -->
+<header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-brand-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 md:h-[72px]">
+    <a href="#top" class="flex items-center gap-2.5 group">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0284c7"/><circle cx="23" cy="25" r="9" fill="#e0f2fe"/><circle cx="41" cy="41" r="13" fill="#bae6fd"/><circle cx="38" cy="20" r="5" fill="#f0f9ff"/></svg>
+      <span class="font-heading font-extrabold text-xl text-brand-800">ЧистоДом<span class="text-brand-500">.</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium" aria-label="Основная навигация">
+      <a href="#uslugi" class="hover:text-brand-600 transition-colors py-2">Услуги</a>
+      <a href="#kalkulyator" class="hover:text-brand-600 transition-colors py-2">Калькулятор</a>
+      <a href="#etapy" class="hover:text-brand-600 transition-colors py-2">Как работаем</a>
+      <a href="#otzyvy" class="hover:text-brand-600 transition-colors py-2">Отзывы</a>
+      <a href="#faq" class="hover:text-brand-600 transition-colors py-2">Вопросы</a>
+    </nav>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="tel:+74951234567" class="font-semibold text-brand-800 hover:text-brand-600 transition-colors py-2">+7 (495) 123-45-67</a>
+      <a href="#zayavka" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-brand-600 text-white font-semibold shadow-soft hover:bg-brand-700 transition-colors">Вызвать клинера</a>
+    </div>
+    <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-brand-50 text-brand-700" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+      <svg id="menuIconOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg id="menuIconClose" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-brand-100 bg-white/95 backdrop-blur-md">
+    <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1 text-[16px] font-medium" aria-label="Мобильная навигация">
+      <a href="#uslugi" class="mobile-link px-3 py-3 rounded-2xl hover:bg-brand-50 hover:text-brand-700">Услуги</a>
+      <a href="#kalkulyator" class="mobile-link px-3 py-3 rounded-2xl hover:bg-brand-50 hover:text-brand-700">Калькулятор</a>
+      <a href="#etapy" class="mobile-link px-3 py-3 rounded-2xl hover:bg-brand-50 hover:text-brand-700">Как работаем</a>
+      <a href="#otzyvy" class="mobile-link px-3 py-3 rounded-2xl hover:bg-brand-50 hover:text-brand-700">Отзывы</a>
+      <a href="#faq" class="mobile-link px-3 py-3 rounded-2xl hover:bg-brand-50 hover:text-brand-700">Вопросы</a>
+      <a href="#zayavka" class="mobile-link mt-2 inline-flex items-center justify-center min-h-[48px] rounded-2xl bg-brand-600 text-white font-semibold">Вызвать клинера</a>
+      <a href="tel:+74951234567" class="px-3 py-3 text-brand-800 font-semibold">+7 (495) 123-45-67</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== ГЕРОЙ ===== -->
+<section class="relative bg-gradient-to-b from-air via-brand-50 to-[#f6fbfe] overflow-hidden">
+  <svg class="bubble float-a w-72 h-72 sm:w-96 sm:h-96 -top-24 -left-24 opacity-60" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#bae6fd"/></svg>
+  <svg class="bubble float-b w-40 h-40 top-1/3 -right-10 opacity-50" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#7dd3fc"/></svg>
+  <svg class="bubble float-b w-24 h-24 bottom-10 left-1/4 opacity-70" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#e0f2fe"/><circle cx="35" cy="35" r="12" fill="#f0f9ff"/></svg>
+  <svg class="bubble float-a w-16 h-16 top-24 right-1/3 opacity-60" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#38bdf8" stroke-width="4"/><circle cx="22" cy="22" r="6" fill="#bae6fd"/></svg>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full bg-white/80 border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 shadow-card">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.4 5.3L20 8l-4 4.1.9 5.9L12 15.4 7.1 18l.9-5.9L4 8l5.6-.7L12 2z" fill="#0ea5e9"/></svg>
+        Клининговая служба №1 среди ЖК Москвы-Сити
+      </p>
+      <h1 class="mt-5 font-heading font-black text-brand-900 text-4xl sm:text-5xl xl:text-6xl leading-[1.08]">
+        Чистота, которая<br>
+        <span class="relative inline-block">вдохновляет
+          <svg class="absolute -bottom-2 left-0 w-full" height="12" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C60 2 160 2 217 9" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+        </span>
+      </h1>
+      <p class="mt-5 text-lg text-slate-600 max-w-xl">Убираем квартиры, дома и офисы по всей Москве: своя сертифицированная химия, профессиональный пылесос Karcher и бригады с опытом от 3 лет. Приедем сегодня — живём в вашем районе.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#zayavka" class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-full bg-brand-600 text-white font-heading font-bold text-lg shadow-float hover:bg-brand-700 hover:-translate-y-0.5 transition-all">Заказать уборку</a>
+        <a href="#kalkulyator" class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-full bg-white text-brand-700 font-heading font-bold text-lg border-2 border-brand-200 hover:border-brand-400 hover:-translate-y-0.5 transition-all">Рассчитать цену</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+        <div class="rounded-3xl bg-white/70 border border-brand-100 px-4 py-3">
+          <dt class="text-[13px] text-slate-500">уборок в месяц</dt>
+          <dd class="font-heading font-extrabold text-2xl text-brand-700">1 200+</dd>
+        </div>
+        <div class="rounded-3xl bg-white/70 border border-brand-100 px-4 py-3">
+          <dt class="text-[13px] text-slate-500">оценка клиентов</dt>
+          <dd class="font-heading font-extrabold text-2xl text-brand-700">4.9</dd>
+        </div>
+        <div class="rounded-3xl bg-white/70 border border-brand-100 px-4 py-3">
+          <dt class="text-[13px] text-slate-500">выезд за</dt>
+          <dd class="font-heading font-extrabold text-2xl text-brand-700">60 мин</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Парящая карточка-калькулятор -->
+    <div id="kalkulyator" class="relative float-b scroll-mt-24">
+      <div class="absolute -inset-4 bg-brand-200/40 rounded-5xl blur-2xl" aria-hidden="true"></div>
+      <form id="calcForm" class="relative card-wave bg-white shadow-float p-6 sm:p-8 border border-brand-100" novalidate>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-brand-600 text-white shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>
+          </span>
+          <div>
+            <h2 class="font-heading font-extrabold text-xl text-brand-900">Калькулятор уборки</h2>
+            <p class="text-sm text-slate-500">Сметта за 30 секунд, без звонков</p>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex items-baseline justify-between">
+            <label for="calcArea" class="text-sm font-semibold text-slate-700">Площадь, м²</label>
+            <output id="calcAreaOut" for="calcArea" class="font-heading font-extrabold text-brand-700 text-lg">60 м²</output>
+          </div>
+          <input id="calcArea" type="range" min="20" max="300" step="5" value="60" class="w-full mt-2 h-6 cursor-pointer" aria-label="Площадь помещения в квадратных метрах">
+          <div class="flex justify-between text-xs text-slate-400"><span>20</span><span>300 м²</span></div>
+        </div>
+
+        <div class="mt-4 grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="calcType" class="text-sm font-semibold text-slate-700">Тип объекта</label>
+            <select id="calcType" class="mt-1.5 w-full min-h-[48px] rounded-2xl border-2 border-brand-100 bg-brand-50/50 px-4 text-[15px] font-medium text-brand-900 focus:border-brand-500 focus:outline-none">
+              <option value="flat" selected>Квартира — 55 ₽/м²</option>
+              <option value="house">Частный дом — 65 ₽/м²</option>
+              <option value="office">Офис — 60 ₽/м²</option>
+              <option value="loft">Апартаменты / лофт — 58 ₽/м²</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcMode" class="text-sm font-semibold text-slate-700">Вид уборки</label>
+            <select id="calcMode" class="mt-1.5 w-full min-h-[48px] rounded-2xl border-2 border-brand-100 bg-brand-50/50 px-4 text-[15px] font-medium text-brand-900 focus:border-brand-500 focus:outline-none">
+              <option value="support" selected>Поддерживающая ×1</option>
+              <option value="general">Генеральная ×1.6</option>
+              <option value="after">После ремонта ×1.9</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="mt-5">
+          <legend class="text-sm font-semibold text-slate-700">Дополнительно</legend>
+          <div class="mt-2 grid sm:grid-cols-3 gap-2">
+            <label class="flex items-center gap-2.5 rounded-2xl border-2 border-brand-100 px-3 py-2.5 cursor-pointer hover:border-brand-300 transition-colors text-sm">
+              <input id="calcWindows" type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+              <span>Окна <span class="text-slate-400">+800 ₽</span></span>
+            </label>
+            <label class="flex items-center gap-2.5 rounded-2xl border-2 border-brand-100 px-3 py-2.5 cursor-pointer hover:border-brand-300 transition-colors text-sm">
+              <input id="calcFridge" type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+              <span>Холодильник <span class="text-slate-400">+500 ₽</span></span>
+            </label>
+            <label class="flex items-center gap-2.5 rounded-2xl border-2 border-brand-100 px-3 py-2.5 cursor-pointer hover:border-brand-300 transition-colors text-sm">
+              <input id="calcGlaze" type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+              <span>Глажка <span class="text-slate-400">+600 ₽</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="mt-6 rounded-3xl bg-gradient-to-r from-brand-600 to-brand-500 text-white px-6 py-5 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm text-brand-100">Стоимость уборки</p>
+            <p id="calcResult" class="font-heading font-black text-3xl tabular-nums" aria-live="polite">3 300 ₽</p>
+          </div>
+          <a href="#zayavka" class="shrink-0 inline-flex items-center justify-center min-h-[48px] px-5 rounded-full bg-white text-brand-700 font-heading font-bold hover:bg-brand-50 transition-colors">Забрать смету</a>
+        </div>
+        <p class="mt-3 text-xs text-slate-400">Точную цену бригадир подтвердит после бесплатного осмотра. Скидка 10% на первую уборку по промокоду ЧИСТО.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПАКЕТЫ УСЛУГ ===== -->
+<section id="uslugi" class="relative py-16 md:py-24 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="font-heading font-bold text-brand-500 uppercase tracking-widest text-sm">Пакеты услуг</p>
+      <h2 class="mt-2 font-heading font-black text-3xl sm:text-4xl text-brand-900">Три формата чистого дома</h2>
+      <p class="mt-3 text-slate-600">Фиксированная цена за уборку до 60 м². Больше площадь — считайте в калькуляторе выше: ни одного скрытого доплат «по факту».</p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-6 lg:gap-8">
+      <!-- Пакет 1 -->
+      <article class="card-wave-r bg-white border-2 border-brand-100 shadow-card p-7 flex flex-col hover:shadow-soft hover:-translate-y-1 transition-all">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-3xl bg-brand-50 text-brand-600" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M12 10h.01M15 10h.01M9 13h.01M12 13h.01M15 13h.01"/></svg>
+        </span>
+        <h3 class="mt-5 font-heading font-extrabold text-2xl text-brand-900">Лёгкая неделя</h3>
+        <p class="mt-1 text-slate-500 text-sm">Поддерживающая уборка для тех, кто ценит порядок</p>
+        <p class="mt-4 font-heading font-black text-3xl text-brand-700">2 900 ₽<span class="text-base font-semibold text-slate-400"> / уборка</span></p>
+        <ul class="mt-5 space-y-2.5 text-[15px] flex-1">
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Пылесос и влажная уборка всех комнат</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Кухня, сантехника, зеркала</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Проветривание и протирание пыли</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Своя эко-химия без запаха хлора</li>
+        </ul>
+        <a href="#zayavka" class="mt-6 inline-flex items-center justify-center min-h-[48px] rounded-full border-2 border-brand-200 text-brand-700 font-heading font-bold hover:border-brand-500 hover:bg-brand-50 transition-colors">Выбрать пакет</a>
+      </article>
+
+      <!-- Пакет 2 (популярный) -->
+      <article class="relative card-wave bg-gradient-to-b from-brand-600 to-brand-700 text-white shadow-float p-7 flex flex-col md:-mt-4 md:mb-4">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-amber-300 text-amber-900 text-xs font-bold px-4 py-1.5 shadow">Чаще всего выбирают</span>
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-3xl bg-white/15 text-white" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
+        </span>
+        <h3 class="mt-5 font-heading font-extrabold text-2xl">Генеральный блеск</h3>
+        <p class="mt-1 text-brand-100 text-sm">Глубокая уборка раз в месяц или после гостей</p>
+        <p class="mt-4 font-heading font-black text-3xl">5 490 ₽<span class="text-base font-semibold text-brand-200"> / уборка</span></p>
+        <ul class="mt-5 space-y-2.5 text-[15px] flex-1">
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Всё из «Лёгкой недели»</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Мытьё окон изнутри, фасады мебели</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Плита, духовка, известковый налёт</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Парогенератор для дивана и матраса</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Фотоотчёт бригадира в мессенджер</li>
+        </ul>
+        <a href="#zayavka" class="mt-6 inline-flex items-center justify-center min-h-[48px] rounded-full bg-white text-brand-700 font-heading font-bold hover:bg-brand-50 transition-colors">Выбрать пакет</a>
+      </article>
+
+      <!-- Пакет 3 -->
+      <article class="card-wave-r bg-white border-2 border-brand-100 shadow-card p-7 flex flex-col hover:shadow-soft hover:-translate-y-1 transition-all">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-3xl bg-brand-50 text-brand-600" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.9L22 9.3l-5.4 4.9 1.7 7.2L12 17.7l-6.3 3.7 1.7-7.2L2 9.3l7.4-.4L12 2z"/></svg>
+        </span>
+        <h3 class="mt-5 font-heading font-extrabold text-2xl text-brand-900">Белоснежный люкс</h3>
+        <p class="mt-1 text-slate-500 text-sm">Полный сервис: уборка, свежесть и уют «под ключ»</p>
+        <p class="mt-4 font-heading font-black text-3xl text-brand-700">8 900 ₽<span class="text-base font-semibold text-slate-400"> / уборка</span></p>
+        <ul class="mt-5 space-y-2.5 text-[15px] flex-1">
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Всё из «Генерального блеска»</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Химчистка дивана и ковров на дому</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Глажка белья до 10 изделий</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ароматизация и уход за растениями</li>
+          <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#bae6fd"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Персональный уборщик по расписанию</li>
+        </ul>
+        <a href="#zayavka" class="mt-6 inline-flex items-center justify-center min-h-[48px] rounded-full border-2 border-brand-200 text-brand-700 font-heading font-bold hover:border-brand-500 hover:bg-brand-50 transition-colors">Выбрать пакет</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЭТАПЫ ===== -->
+<section id="etapy" class="relative py-16 md:py-24 bg-white scroll-mt-20 overflow-hidden">
+  <svg class="bubble float-a w-56 h-56 -bottom-24 -right-16 opacity-40" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#e0f2fe"/></svg>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="font-heading font-bold text-brand-500 uppercase tracking-widest text-sm">Как проходит уборка</p>
+      <h2 class="mt-2 font-heading font-black text-3xl sm:text-4xl text-brand-900">От заявки до блеска — четыре шага</h2>
+    </div>
+    <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <li class="relative rounded-4xl bg-brand-50/70 border border-brand-100 p-6">
+        <span class="font-heading font-black text-5xl text-brand-200">01</span>
+        <h3 class="mt-2 font-heading font-extrabold text-lg text-brand-900">Оставляете заявку</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Звонок или форма на сайте. Подбираем удобное время — от 8 утра до 11 вечера.</p>
+      </li>
+      <li class="relative rounded-4xl bg-brand-50/70 border border-brand-100 p-6 sm:mt-6">
+        <span class="font-heading font-black text-5xl text-brand-200">02</span>
+        <h3 class="mt-2 font-heading font-extrabold text-lg text-brand-900">Бригада приезжает со всем</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Свой транспорт, техника, химия и расходники. С вас — только открыть дверь.</p>
+      </li>
+      <li class="relative rounded-4xl bg-brand-50/70 border border-brand-100 p-6">
+        <span class="font-heading font-black text-5xl text-brand-200">03</span>
+        <h3 class="mt-2 font-heading font-extrabold text-lg text-brand-900">Убираем по чек-листу</h3>
+        <p class="mt-1.5 text-sm text-slate-600">47 пунктов проверки на каждую типацию. Бригадир сверяется с вами на финише.</p>
+      </li>
+      <li class="relative rounded-4xl bg-brand-50/70 border border-brand-100 p-6 sm:mt-6">
+        <span class="font-heading font-black text-5xl text-brand-200">04</span>
+        <h3 class="mt-2 font-heading font-extrabold text-lg text-brand-900">Принимаете работу</h3>
+        <p class="mt-1.5 text-sm text-slate-600">Оплата после приёмки. Не понравилось — переделаем в тот же день бесплатно.</p>
+      </li>
+    </ol>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white border border-brand-100 shadow-card px-4 py-2 text-sm font-medium text-brand-800"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Договор и материальная ответственность</span>
+      <span class="inline-flex items-center gap-2 rounded-full bg-white border border-brand-100 shadow-card px-4 py-2 text-sm font-medium text-brand-800"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Проверенные уборщики с паспортом РФ</span>
+      <span class="inline-flex items-center gap-2 rounded-full bg-white border border-brand-100 shadow-card px-4 py-2 text-sm font-medium text-brand-800"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Работаем во всех округах Москвы и области до 30 км</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<section id="otzyvy" class="py-16 md:py-24 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-xl">
+        <p class="font-heading font-bold text-brand-500 uppercase tracking-widest text-sm">Отзывы</p>
+        <h2 class="mt-2 font-heading font-black text-3xl sm:text-4xl text-brand-900">Что говорят соседи</h2>
+      </div>
+      <div class="flex gap-2.5">
+        <button id="sliderPrev" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border-2 border-brand-200 text-brand-600 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors" aria-label="Предыдущий отзыв">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button id="sliderNext" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-600 text-white hover:bg-brand-700 transition-colors" aria-label="Следующий отзыв">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="slider" class="snap-x-custom mt-8 flex gap-5 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0" tabindex="0" aria-label="Слайдер отзывов, прокручивается вправо">
+      <!-- 1 -->
+      <figure class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-[calc((100%-2.5rem)/3)] card-wave bg-white border border-brand-100 shadow-card p-6 flex flex-col">
+        <svg width="90" height="16" viewBox="0 0 90 16" aria-label="Оценка 5 из 5" role="img">
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(0 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(19 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(38 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(57 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(76 0)"/>
+        </svg>
+        <blockquote class="mt-4 text-[15px] text-slate-600 flex-1">«Заказывала генеральную перед Новым годом — квартира 78 м² в Хамовниках. Бригада приехала вовремя, отмыли даже люстру и плинтусы. Через неделю после ремонта у свекрови убрали строительную пыль так, что блеск!»</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-100 font-heading font-extrabold text-brand-700" aria-hidden="true">АК</span>
+          <span><span class="block font-semibold text-brand-900">Анна Ковалёва</span><span class="block text-xs text-slate-400">Хамовники, генеральная уборка</span></span>
+        </figcaption>
+      </figure>
+      <!-- 2 -->
+      <figure class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-[calc((100%-2.5rem)/3)] card-wave bg-white border border-brand-100 shadow-card p-6 flex flex-col">
+        <svg width="90" height="16" viewBox="0 0 90 16" aria-label="Оценка 5 из 5" role="img">
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(19 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(38 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(57 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(76 0)"/>
+        </svg>
+        <blockquote class="mt-4 text-[15px] text-slate-600 flex-1">«Берём поддерживающую уборку дважды в месяц уже полгода. Один и тот же бригадир, знает наши привычки, всё привозит со своим. Офис 120 м² на Соколе всегда как после ремонтной съёмки.»</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-100 font-heading font-extrabold text-brand-700" aria-hidden="true">ДС</span>
+          <span><span class="block font-semibold text-brand-900">Дмитрий Соловьёв</span><span class="block text-xs text-slate-400">Сокол, абонемент на офис</span></span>
+        </figcaption>
+      </figure>
+      <!-- 3 -->
+      <figure class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-[calc((100%-2.5rem)/3)] card-wave bg-white border border-brand-100 shadow-card p-6 flex flex-col">
+        <svg width="90" height="16" viewBox="0 0 90 16" aria-label="Оценка 5 из 5" role="img">
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(19 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(38 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(57 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(76 0)"/>
+        </svg>
+        <blockquote class="mt-4 text-[15px] text-slate-600 flex-1">«Двое малышей, кот и работа на удалёнке — квартира вечно в боевом состоянии. После “Генерального блеска” впервые за год почувствовала запах свежести. Матрас чистый, кухня как с картинки.»</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-100 font-heading font-extrabold text-brand-700" aria-hidden="true">МГ</span>
+          <span><span class="block font-semibold text-brand-900">Мария Гуськова</span><span class="block text-xs text-slate-400">Марьино, генеральная уборка</span></span>
+        </figcaption>
+      </figure>
+      <!-- 4 -->
+      <figure class="snap-item shrink-0 w-[85%] sm:w-[60%] lg:w-[calc((100%-2.5rem)/3)] card-wave bg-white border border-brand-100 shadow-card p-6 flex flex-col">
+        <svg width="90" height="16" viewBox="0 0 90 16" aria-label="Оценка 5 из 5" role="img">
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(19 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(38 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(57 0)"/>
+          <path d="M8 0l2.2 4.9L16 5.5l-4 3.7 1 5.8L8 12l-5 3 1-5.8L0 5.5l5.8-.6L8 0z" fill="#f59e0b" transform="translate(76 0)"/>
+        </svg>
+        <blockquote class="mt-4 text-[15px] text-slate-600 flex-1">«Управляю апартамент-комплексом на DKI: заказываю уборку после каждого гостя. Приезжают быстро, работают по чек-листу, присылают фотоотчёт. За год — ни одной жалобы от арендаторов.»</blockquote>
+        <figcaption class="mt-5 flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-100 font-heading font-extrabold text-brand-700" aria-hidden="true">ТВ</span>
+          <span><span class="block font-semibold text-brand-900">Тимур Валиев</span><span class="block text-xs text-slate-400">Пресня, апартаменты под сдачу</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="py-16 md:py-24 bg-white scroll-mt-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center">
+      <p class="font-heading font-bold text-brand-500 uppercase tracking-widest text-sm">Частые вопросы</p>
+      <h2 class="mt-2 font-heading font-black text-3xl sm:text-4xl text-brand-900">Спрашивают почти каждый день</h2>
+    </div>
+    <div class="mt-10 space-y-4" id="faqList">
+      <div class="faq-item rounded-4xl border-2 border-brand-100 bg-brand-50/40">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-heading font-bold text-lg text-brand-900" aria-expanded="false">
+          Что нужно подготовить дома к уборке?
+          <svg class="faq-chev shrink-0 text-brand-500" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel"><div><p class="px-6 pb-5 text-slate-600 text-[15px]">Нет, ничего: бригада приезжает со всей техникой, химией, микрофиброй и расходниками. Единственное, о чём стоит позаботиться — убрать личные вещи с рабочих поверхностей, чтобы клинерам было удобнее.</p></div></div>
+      </div>
+      <div class="faq-item rounded-4xl border-2 border-brand-100 bg-brand-50/40">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-heading font-bold text-lg text-brand-900" aria-expanded="false">
+          Чем генеральная уборка отличается от поддерживающей?
+          <svg class="faq-chev shrink-0 text-brand-500" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel"><div><p class="px-6 pb-5 text-slate-600 text-[15px]">Поддерживающая — это регулярный порядок: пол, пыль, кухня, сантехника, зеркала. Генеральная добавляет окна, плинтусы, люстры, известковый налёт в санузле, фасады шкафов и глубокую обработку плиты. Обычно её заказывают раз в 1–3 месяца или после ремонта.</p></div></div>
+      </div>
+      <div class="faq-item rounded-4xl border-2 border-brand-100 bg-brand-50/40">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-heading font-bold text-lg text-brand-900" aria-expanded="false">
+          Безопасна ли химия для детей и животных?
+          <svg class="faq-chev shrink-0 text-brand-500" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel"><div><p class="px-6 pb-5 text-slate-600 text-[15px]">Да. Работаем на сертифицированных средствах без хлора и фосфатов, по запросу — полностью на гипоаллергенной линейке. После уборки можно выходить через час, а можно и сразу: запаха хлора у нас нет в принципе.</p></div></div>
+      </div>
+      <div class="faq-item rounded-4xl border-2 border-brand-100 bg-brand-50/40">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-heading font-bold text-lg text-brand-900" aria-expanded="false">
+          Как оплатить и можно ли по безналу для юрлица?
+          <svg class="faq-chev shrink-0 text-brand-500" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel"><div><p class="px-6 pb-5 text-slate-600 text-[15px]">Наличными, картой курьеру или переводом — на выбор. Для компаний работаем по договору: счёт-фактура и закрывающие документы по ЭДО. Абонентским клиентам — скидка 15% на каждую уборку по расписанию.</p></div></div>
+      </div>
+      <div class="faq-item rounded-4xl border-2 border-brand-100 bg-brand-50/40">
+        <button class="faq-btn w-full flex items-center justify-between gap-4 text-left px-6 py-5 font-heading font-bold text-lg text-brand-900" aria-expanded="false">
+          Что если что-то не понравится после уборки?
+          <svg class="faq-chev shrink-0 text-brand-500" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel"><div><p class="px-6 pb-5 text-slate-600 text-[15px]">Гарантия переделки 24 часа: напишите или позвоните — бригадир вернётся и устранит замечания бесплатно. За три года работы доля таких обращений меньше 1%: мы её очень любим и ценим.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA + ФОРМА ===== -->
+<section id="zayavka" class="relative py-16 md:py-24 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="relative overflow-hidden rounded-5xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 text-white shadow-float">
+      <svg class="bubble float-a w-64 h-64 -top-20 -right-16 opacity-15" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#ffffff"/></svg>
+      <svg class="bubble float-b w-32 h-32 bottom-8 left-8 opacity-10" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#ffffff"/></svg>
+      <div class="relative grid lg:grid-cols-2 gap-10 p-8 sm:p-12 lg:p-16 items-center">
+        <div>
+          <h2 class="font-heading font-black text-3xl sm:text-4xl leading-tight">Первая уборка со скидкой 10%<br>по промокоду ЧИСТО</h2>
+          <p class="mt-4 text-brand-100 text-lg max-w-md">Оставьте номер — перезвоним в течение 15 минут, подтвердим смету из калькулятора и подберём время. Без спама и навязчивых СМС.</p>
+          <ul class="mt-6 space-y-3 text-[15px]">
+            <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Фиксируем цену в заявке — она не вырастет</li>
+            <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Свободные окна уже на этой неделе</li>
+            <li class="flex gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" fill-opacity=".25"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Отмена бесплатно за 3 часа до уборки</li>
+          </ul>
+        </div>
+        <form id="orderForm" class="bg-white text-slate-700 rounded-4xl shadow-float p-6 sm:p-8" novalidate>
+          <h3 class="font-heading font-extrabold text-2xl text-brand-900">Заявка на уборку</h3>
+          <p class="mt-1 text-sm text-slate-500">Ответим за 15 минут в рабочее время 8:00–23:00</p>
+          <div class="mt-5">
+            <label for="nameInput" class="text-sm font-semibold">Ваше имя</label>
+            <input id="nameInput" name="name" type="text" autocomplete="name" placeholder="Например, Ольга" class="mt-1.5 w-full min-h-[48px] rounded-2xl border-2 border-brand-100 bg-brand-50/50 px-4 focus:border-brand-500 focus:outline-none">
+            <p id="nameError" class="hidden mt-1.5 text-sm text-red-600" role="alert">Пожалуйста, укажите имя</p>
+          </div>
+          <div class="mt-4">
+            <label for="phoneInput" class="text-sm font-semibold">Телефон для связи</label>
+            <input id="phoneInput" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="mt-1.5 w-full min-h-[48px] rounded-2xl border-2 border-brand-100 bg-brand-50/50 px-4 focus:border-brand-500 focus:outline-none" aria-describedby="phoneError">
+            <p id="phoneError" class="hidden mt-1.5 text-sm text-red-600" role="alert">Введите телефон не короче 10 цифр</p>
+          </div>
+          <div class="mt-4">
+            <label for="commentInput" class="text-sm font-semibold">Комментарий <span class="text-slate-400 font-normal">(необязательно)</span></label>
+            <textarea id="commentInput" name="comment" rows="2" placeholder="Адрес, площадь, удобное время…" class="mt-1.5 w-full rounded-2xl border-2 border-brand-100 bg-brand-50/50 px-4 py-3 focus:border-brand-500 focus:outline-none resize-none"></textarea>
+          </div>
+          <button type="submit" class="mt-6 w-full inline-flex items-center justify-center min-h-[52px] rounded-full bg-brand-600 text-white font-heading font-bold text-lg shadow-soft hover:bg-brand-700 hover:-translate-y-0.5 transition-all">Получить скидку 10%</button>
+          <p class="mt-3 text-xs text-slate-400 text-center">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== ФУТЕР ===== -->
+<footer class="bg-brand-900 text-brand-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <a href="#top" class="flex items-center gap-2.5">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0ea5e9"/><circle cx="23" cy="25" r="9" fill="#e0f2fe"/><circle cx="41" cy="41" r="13" fill="#bae6fd"/><circle cx="38" cy="20" r="5" fill="#f0f9ff"/></svg>
+        <span class="font-heading font-extrabold text-xl text-white">ЧистоДом<span class="text-brand-300">.</span></span>
+      </a>
+      <p class="mt-4 text-sm text-brand-200 max-w-sm">Клининговая служба полного цикла в Москве. Убираем квартиры, дома, офисы и апартаменты с 2016 года. Работаем ежедневно с 8:00 до 23:00.</p>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <h3 class="font-heading font-bold text-white">Разделы</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href="#uslugi" class="hover:text-white transition-colors py-1 inline-block">Пакеты услуг</a></li>
+        <li><a href="#kalkulyator" class="hover:text-white transition-colors py-1 inline-block">Калькулятор</a></li>
+        <li><a href="#otzyvy" class="hover:text-white transition-colors py-1 inline-block">Отзывы</a></li>
+        <li><a href="#faq" class="hover:text-white transition-colors py-1 inline-block">Вопросы и ответы</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3 class="font-heading font-bold text-white">Контакты</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href="tel:+74951234567" class="hover:text-white transition-colors py-1 inline-block">+7 (495) 123-45-67</a></li>
+        <li><a href="mailto:hello@chistodom.example" class="hover:text-white transition-colors py-1 inline-block">hello@chistodom.example</a></li>
+        <li class="text-brand-200">Москва, пр-т Мира, 103, стр. 2</li>
+        <li class="text-brand-200">Ежедневно 8:00–23:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-brand-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-brand-300">
+      <p>© 2026 Клининговая служба «ЧистоДом». Демонстрационный сайт-пример. Все данные вымышленные.</p>
+      <p>Дизайн и вёрстка — портфолио фронтенд-мастерской</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== ТОСТ ===== -->
+<div id="toast" class="toast-hide fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md rounded-3xl bg-brand-900 text-white px-5 py-4 shadow-float flex items-start gap-3" role="status" aria-live="polite">
+  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-500 shrink-0 mt-0.5" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  </span>
+  <p class="text-sm font-medium leading-snug">Демонстрационный режим: реальная заявка уйдёт владельцу студии</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Мобильное меню ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var iconOpen = document.getElementById('menuIconOpen');
+  var iconClose = document.getElementById('menuIconClose');
+
+  function setMenu(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  menuBtn.addEventListener('click', function () {
+    setMenu(mobileMenu.classList.contains('hidden'));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mobile-link'), function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+  });
+
+  /* ---------- Калькулятор ---------- */
+  var RATES = { flat: 55, house: 65, office: 60, loft: 58 };
+  var MODES = { support: 1, general: 1.6, after: 1.9 };
+  var EXTRAS = { calcWindows: 800, calcFridge: 500, calcGlaze: 600 };
+  var MIN_PRICE = 1900;
+
+  var calcArea = document.getElementById('calcArea');
+  var calcAreaOut = document.getElementById('calcAreaOut');
+  var calcType = document.getElementById('calcType');
+  var calcMode = document.getElementById('calcMode');
+  var calcResult = document.getElementById('calcResult');
+  var calcControls = [calcArea, calcType, calcMode,
+    document.getElementById('calcWindows'),
+    document.getElementById('calcFridge'),
+    document.getElementById('calcGlaze')];
+
+  function money(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+
+  function updateCalc() {
+    var area = parseInt(calcArea.value, 10);
+    calcAreaOut.textContent = area + ' м²';
+    var base = RATES[calcType.value] * area * MODES[calcMode.value];
+    var extras = 0;
+    Object.keys(EXTRAS).forEach(function (id) {
+      if (document.getElementById(id).checked) extras += EXTRAS[id];
+    });
+    var total = Math.max(MIN_PRICE, base + extras);
+    calcResult.textContent = money(total);
+  }
+  calcControls.forEach(function (el) {
+    el.addEventListener('input', updateCalc);
+    el.addEventListener('change', updateCalc);
+  });
+  updateCalc();
+
+  /* ---------- Слайдер отзывов ---------- */
+  var slider = document.getElementById('slider');
+  var prevBtn = document.getElementById('sliderPrev');
+  var nextBtn = document.getElementById('sliderNext');
+
+  function stepSize() {
+    var card = slider.querySelector('.snap-item');
+    if (!card) return 320;
+    var style = getComputedStyle(slider);
+    var gap = parseFloat(style.columnGap || style.gap || '0') || 20;
+    return card.getBoundingClientRect().width + gap;
+  }
+  prevBtn.addEventListener('click', function () {
+    slider.scrollBy({ left: -stepSize(), behavior: 'smooth' });
+  });
+  nextBtn.addEventListener('click', function () {
+    slider.scrollBy({ left: stepSize(), behavior: 'smooth' });
+  });
+
+  /* ---------- FAQ-аккордеон ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      Array.prototype.forEach.call(document.querySelectorAll('.faq-btn'), function (other) {
+        other.setAttribute('aria-expanded', 'false');
+        other.nextElementSibling.classList.remove('open');
+        other.querySelector('.faq-chev').classList.remove('rot');
+      });
+      if (!expanded) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.nextElementSibling.classList.add('open');
+        btn.querySelector('.faq-chev').classList.add('rot');
+      }
+    });
+  });
+
+  /* ---------- Форма заявки + тост ---------- */
+  var orderForm = document.getElementById('orderForm');
+  var nameInput = document.getElementById('nameInput');
+  var phoneInput = document.getElementById('phoneInput');
+  var nameError = document.getElementById('nameError');
+  var phoneError = document.getElementById('phoneError');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast() {
+    toast.classList.remove('toast-hide');
+    toast.classList.add('toast-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('toast-show');
+      toast.classList.add('toast-hide');
+    }, 4200);
+  }
+  function setError(input, errorEl, show) {
+    errorEl.classList.toggle('hidden', !show);
+    input.classList.toggle('border-red-500', show);
+    input.classList.toggle('border-brand-100', !show);
+    input.setAttribute('aria-invalid', String(show));
+  }
+  function phoneDigitsOK() {
+    return (phoneInput.value.match(/\d/g) || []).length >= 10;
+  }
+  nameInput.addEventListener('input', function () {
+    if (nameInput.value.trim().length >= 2) setError(nameInput, nameError, false);
+  });
+  phoneInput.addEventListener('input', function () {
+    if (phoneDigitsOK()) setError(phoneInput, phoneError, false);
+  });
+  orderForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nameBad = nameInput.value.trim().length < 2;
+    var phoneBad = !phoneDigitsOK();
+    setError(nameInput, nameError, nameBad);
+    setError(phoneInput, phoneError, phoneBad);
+    if (nameBad) { nameInput.focus(); return; }
+    if (phoneBad) { phoneInput.focus(); return; }
+    orderForm.reset();
+    showToast();
+  });
+})();
+</script>
+</body>
+</html>

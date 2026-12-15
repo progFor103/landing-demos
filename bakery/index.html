@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пекарня «Тёплый хлеб» в Москве — свежий хлеб на закваске, выпечка и пироги</title>
+<meta name="description" content="Пекарня «Тёплый хлеб» в Москве: ржаной и пшеничный хлеб на закваске, слойки, булочки и пироги из печей каждое утро. Самовывоз с выбором времени и доставка по округам Москвы.">
+<meta property="og:title" content="Пекарня «Тёплый хлеб» — хлеб на закваске в Москве">
+<meta property="og:description" content="Печём с 6 утра: ржаной на закваске, слойки, сочни и пироги. Самовывоз и доставка по Москве. Закажите завтрашнюю корзинку.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#292018">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23292018'/%3E%3Cpath d='M14 42 Q32 22 50 42 L50 46 Q32 52 14 46 Z' fill='%23e8c99b'/%3E%3Cpath d='M22 40 q10 -10 20 0' stroke='%23a5622a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        bread:   '#292018',
+        crust:   '#3d2f22',
+        cream:   '#f5e9d9',
+        parchment:'#fbf5ec',
+        crusto:  '#c8823c',
+        caramel: '#a5622a',
+        wheat:   '#e8c99b',
+        rye:     '#7a5a3a'
+      },
+      fontFamily: {
+        serif: ['"PT Serif"', 'Georgia', 'serif'],
+        sans:  ['Nunito', 'system-ui', 'sans-serif']
+      },
+      borderRadius: {
+        arch: '999px 999px 18px 18px'
+      },
+      boxShadow: {
+        cozy: '0 12px 32px -12px rgba(41,32,24,.35)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #fbf5ec; }
+  .arch-top { border-radius: 160px 160px 18px 18px; }
+  .focus-ring:focus-visible { outline: 3px solid #c8823c; outline-offset: 2px; }
+  #toast { transition: opacity .3s ease, transform .3s ease; }
+  .faq-panel { display: none; }
+  .faq-item[data-open="true"] .faq-panel { display: block; }
+  .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+  .faq-chevron { transition: transform .28s ease; }
+  .menu-tab[aria-selected="true"] { background: #292018; color: #f5e9d9; border-color: #292018; }
+  .zone-item[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .faq-chevron, #toast { transition: none; }
+  }
+</style>
+</head>
+<body class="font-sans text-bread antialiased">
+
+<!-- ======= ШАПКА ======= -->
+<header id="siteHeader" class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-wheat/60">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#hero" class="flex items-center gap-2.5 focus-ring rounded-lg shrink-0">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#292018"/>
+        <path d="M14 42 Q32 22 50 42 L50 46 Q32 52 14 46 Z" fill="#e8c99b"/>
+        <path d="M22 40 q10 -10 20 0" stroke="#a5622a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="font-serif font-bold text-lg leading-none">Тёплый хлеб</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold" aria-label="Основная навигация">
+      <a href="#products" class="hover:text-caramel transition-colors focus-ring rounded">Наша выпечка</a>
+      <a href="#menu" class="hover:text-caramel transition-colors focus-ring rounded">Меню и цены</a>
+      <a href="#pickup" class="hover:text-caramel transition-colors focus-ring rounded">Самовывоз</a>
+      <a href="#delivery" class="hover:text-caramel transition-colors focus-ring rounded">Доставка</a>
+      <a href="#reviews" class="hover:text-caramel transition-colors focus-ring rounded">Отзывы</a>
+      <a href="#faq" class="hover:text-caramel transition-colors focus-ring rounded">Вопросы</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="tel:+7495000000" class="hidden md:inline-flex items-center min-h-[44px] px-2 py-2 text-sm font-bold hover:text-caramel transition-colors focus-ring rounded">+7 (495) 000-00-00</a>
+      <a href="#order" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full bg-crusto text-bread font-bold hover:bg-caramel hover:text-cream transition-colors focus-ring">Заказать</a>
+      <button id="burgerBtn" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-rye/40 focus-ring" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-wheat/60 bg-cream">
+    <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1 text-base font-semibold" aria-label="Мобильная навигация">
+      <a href="#products" class="mobile-link py-3 px-3 rounded-lg hover:bg-wheat/50 focus-ring">Наша выпечка</a>
+      <a href="#menu" class="mobile-link py-3 px-3 rounded-lg hover:bg-wheat/50 focus-ring">Меню и цены</a>
+      <a href="#pickup" class="mobile-link py-3 px-3 rounded-lg hover:bg-wheat/50 focus-ring">Самовывоз</a>
+      <a href="#delivery" class="mobile-link py-3 px-3 rounded-lg hover:bg-wheat/50 focus-ring">Доставка</a>
+      <a href="#reviews" class="mobile-link py-3 px-3 rounded-lg hover:bg-wheat/50 focus-ring">Отзывы</a>
+      <a href="#faq" class="mobile-link py-3 px-3 rounded-lg hover:bg-wheat/50 focus-ring">Вопросы</a>
+      <a href="tel:+7495000000" class="mobile-link py-3 px-3 rounded-lg font-bold focus-ring">+7 (495) 000-00-00</a>
+      <a href="#order" class="mobile-link mt-2 inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-full bg-crusto text-bread font-bold focus-ring">Заказать</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ======= ГЕРОЙ ======= -->
+<section id="hero" class="relative overflow-hidden bg-cream">
+  <svg class="absolute inset-x-0 top-0 w-full h-24 text-wheat/40" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 0h1440v20c-60 44-120 44-180 0S1140 20 1080 44s-120 24-180 0S780 20 720 44s-120 24-180 0S420 20 360 44s-120 24-180 0S60 20 0 44Z"/>
+  </svg>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-caramel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Печём с 6 утра, в центре Москвы
+      </p>
+      <h1 class="mt-4 font-serif text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] font-bold">
+        Хлеб, от которого<br><span class="italic text-caramel">пахнет детством</span><br>и тёплой плитой
+      </h1>
+      <p class="mt-6 text-lg text-crust max-w-md">
+        Ржаная закваска живёт у нас с 1998-го, мука локального помола, никаких улучшителей.
+        Успейте до первой партии — к обеду разлетается.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#order" class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-bread text-cream font-bold hover:bg-crust transition-colors focus-ring">Забронировать корзинку</a>
+        <a href="#menu" class="inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full border-2 border-bread/70 font-bold hover:bg-bread hover:text-cream transition-colors focus-ring">Смотреть меню</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+        <div class="border-l-4 border-crusto pl-3">
+          <dt class="text-sm text-crust">часов на расстойку</dt>
+          <dd class="font-serif text-2xl font-bold">18</dd>
+        </div>
+        <div class="border-l-4 border-crusto pl-3">
+          <dt class="text-sm text-crust">сортов в печах</dt>
+          <dd class="font-serif text-2xl font-bold">14</dd>
+        </div>
+        <div class="border-l-4 border-crusto pl-3">
+          <dt class="text-sm text-crust">лет закваске</dt>
+          <dd class="font-serif text-2xl font-bold">27</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Иллюстрация: арка + корзиночка булок -->
+    <div class="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
+      <svg viewBox="0 0 480 500" class="w-full h-auto drop-shadow-cozy" role="img" aria-label="Корзиночка со свежими булочками на фоне хлебной арки">
+        <defs>
+          <radialGradient id="ovenGlow" cx="50%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#f5e9d9"/>
+            <stop offset="72%" stop-color="#e8c99b"/>
+            <stop offset="100%" stop-color="#d9b078"/>
+          </radialGradient>
+        </defs>
+        <!-- арка-ниша -->
+        <path d="M40 490 L40 250 Q240 30 440 250 L440 490 Z" fill="#292018"/>
+        <path d="M62 490 L62 258 Q240 60 418 258 L418 490 Z" fill="url(#ovenGlow)"/>
+        <!-- кирпичная кладка арки -->
+        <g stroke="#3d2f22" stroke-width="3" fill="none" opacity=".85">
+          <path d="M62 300 Q150 170 240 160"/>
+          <path d="M418 300 Q330 170 240 160"/>
+          <path d="M96 380 h-30 M96 330 h-34 M130 288 h-34 M170 252 h-34 M214 228 h-34"/>
+          <path d="M384 380 h30 M384 330 h34 M350 288 h34 M310 252 h34 M266 228 h34"/>
+        </g>
+        <!-- полка -->
+        <rect x="70" y="404" width="340" height="18" rx="9" fill="#7a5a3a"/>
+        <rect x="70" y="404" width="340" height="7" rx="3.5" fill="#96714a"/>
+        <!-- корзиночка -->
+        <g>
+          <path d="M138 356 Q240 322 342 356 L330 402 Q240 424 150 402 Z" fill="#a5622a"/>
+          <path d="M138 356 Q240 322 342 356 L338 372 Q240 340 142 372 Z" fill="#c8823c"/>
+          <g stroke="#7a4a1e" stroke-width="3" fill="none" opacity=".7">
+            <path d="M156 384 l-6 16 M192 390 l-4 16 M228 392 v16 M264 390 l4 16 M300 386 l6 16"/>
+            <path d="M150 372 Q240 396 330 372"/>
+          </g>
+          <!-- салфетка -->
+          <path d="M150 352 Q240 316 330 352 L322 366 Q240 336 158 366 Z" fill="#fbf5ec"/>
+          <!-- булочки -->
+          <g stroke="#a5622a" stroke-width="3" fill="#e8c99b">
+            <ellipse cx="186" cy="330" rx="34" ry="26"/>
+            <ellipse cx="248" cy="318" rx="36" ry="27"/>
+            <ellipse cx="306" cy="334" rx="30" ry="24"/>
+          </g>
+          <g stroke="#fbf5ec" stroke-width="4" fill="none" stroke-linecap="round">
+            <path d="M172 322 q14 -10 28 0"/>
+            <path d="M234 310 q14 -10 28 0"/>
+            <path d="M294 328 q12 -9 24 0"/>
+          </g>
+          <!-- кунжут -->
+          <g fill="#fbf5ec">
+            <ellipse cx="240" cy="300" rx="3.4" ry="2"/>
+            <ellipse cx="258" cy="304" rx="3.4" ry="2"/>
+            <ellipse cx="176" cy="314" rx="3" ry="1.8"/>
+          </g>
+        </g>
+        <!-- колоски -->
+        <g stroke="#7a5a3a" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M96 490 Q92 440 104 408"/>
+          <path d="M388 490 Q392 442 380 410"/>
+        </g>
+        <g fill="#e8c99b" stroke="#a5622a" stroke-width="2.5">
+          <ellipse cx="104" cy="404" rx="8" ry="13" transform="rotate(12 104 404)"/>
+          <ellipse cx="92" cy="424" rx="7" ry="11" transform="rotate(-24 92 424)"/>
+          <ellipse cx="114" cy="426" rx="7" ry="11" transform="rotate(30 114 426)"/>
+          <ellipse cx="380" cy="406" rx="8" ry="13" transform="rotate(-12 380 406)"/>
+          <ellipse cx="392" cy="426" rx="7" ry="11" transform="rotate(24 392 426)"/>
+          <ellipse cx="368" cy="428" rx="7" ry="11" transform="rotate(-30 368 428)"/>
+        </g>
+        <!-- пар -->
+        <g stroke="#fbf5ec" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8">
+          <path d="M212 268 q10 -14 0 -28 q-10 -14 0 -26"/>
+          <path d="M262 262 q10 -14 0 -28 q-10 -14 0 -26"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- арочный разделитель -->
+  <svg class="block w-full h-10 sm:h-14 text-parchment" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 56V30c90-30 150-30 240 0s150 30 240 0 150-30 240 0 150 30 240 0 150-30 240 0v26Z"/>
+  </svg>
+</section>
+
+<!-- ======= ПРЕИМУЩЕСТВА ======= -->
+<section class="bg-parchment" aria-label="Почему нас выбирают">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="flex gap-4 items-start">
+      <svg class="shrink-0 mt-0.5" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="14" fill="#e8c99b"/><path d="M14 30q10-12 20 0" stroke="#292018" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="18" r="3" fill="#a5622a"/></svg>
+      <div><h3 class="font-serif font-bold text-lg">Живая закваска</h3><p class="text-crust text-sm mt-1">Без дрожжей и разрыхлителей — только мука, вода, соль и время.</p></div>
+    </div>
+    <div class="flex gap-4 items-start">
+      <svg class="shrink-0 mt-0.5" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="14" fill="#e8c99b"/><circle cx="24" cy="24" r="10" stroke="#292018" stroke-width="3"/><path d="M24 18v6l4 4" stroke="#292018" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><h3 class="font-serif font-bold text-lg">Две партии в день</h3><p class="text-crust text-sm mt-1">Выход из печи в 7:00 и 15:30 — всё всегда свежее, черствого не бывает.</p></div>
+    </div>
+    <div class="flex gap-4 items-start">
+      <svg class="shrink-0 mt-0.5" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="14" fill="#e8c99b"/><path d="M12 32l8-16 6 10 4-6 6 12" stroke="#292018" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h3 class="font-serif font-bold text-lg">Мука с локальных полей</h3><p class="text-crust text-sm mt-1">Работаем с хозяйством под Суздалем, мука мелется раз в неделю.</p></div>
+    </div>
+    <div class="flex gap-4 items-start">
+      <svg class="shrink-0 mt-0.5" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="14" fill="#e8c99b"/><path d="M24 12c-6 8-9 12-9 17a9 9 0 0018 0c0-5-3-9-9-17z" stroke="#292018" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div><h3 class="font-serif font-bold text-lg">Вечерние скидки 30%</h3><p class="text-crust text-sm mt-1">После 20:00 — минус 30% на всё, что осталось с дневной выпечки.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ВЫПЕЧКА / КАРТОЧКИ ======= -->
+<section id="products" class="bg-parchment scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-sm font-bold uppercase tracking-wider text-caramel">Что из печей</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">Четыре причины зайти к нам сегодня</h2>
+    </div>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="arch-top bg-cream border border-wheat p-6 pt-10 text-center shadow-cozy">
+        <svg class="mx-auto" width="88" height="72" viewBox="0 0 88 72" aria-hidden="true">
+          <path d="M10 50 Q44 16 78 50 L78 56 Q44 66 10 56 Z" fill="#e8c99b" stroke="#a5622a" stroke-width="3"/>
+          <path d="M26 46 q18 -14 36 0" stroke="#fbf5ec" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h3 class="mt-4 font-serif text-xl font-bold">Хлеб на закваске</h3>
+        <p class="mt-2 text-sm text-crust">Ржаной, бородинский, пшеничный подовый. Хрустящая корка, мякиш с влажным бликом.</p>
+      </article>
+      <article class="arch-top bg-cream border border-wheat p-6 pt-10 text-center shadow-cozy">
+        <svg class="mx-auto" width="88" height="72" viewBox="0 0 88 72" aria-hidden="true">
+          <path d="M18 54 q6-26 26-30 q20 4 26 30 q-26 10 -52 0z" fill="#e8c99b" stroke="#a5622a" stroke-width="3"/>
+          <path d="M30 44 q14-12 28 0 M34 50 q10-8 20 0" stroke="#fbf5ec" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h3 class="mt-4 font-serif text-xl font-bold">Слойки и булочки</h3>
+        <p class="mt-2 text-sm text-crust">С яблоком, корицей, маком и вишней. Лепим вручную с пяти часов утра.</p>
+      </article>
+      <article class="arch-top bg-cream border border-wheat p-6 pt-10 text-center shadow-cozy">
+        <svg class="mx-auto" width="88" height="72" viewBox="0 0 88 72" aria-hidden="true">
+          <ellipse cx="44" cy="52" rx="32" ry="10" fill="#7a5a3a"/>
+          <path d="M14 50 q4-22 30-22 q26 0 30 22 q-30 12 -60 0z" fill="#e8c99b" stroke="#a5622a" stroke-width="3"/>
+          <path d="M32 38 q12 -8 24 0" stroke="#a5622a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h3 class="mt-4 font-serif text-xl font-bold">Пироги к столу</h3>
+        <p class="mt-2 text-sm text-crust">Вишнёвый, с картошкой и грибами, осетинский. Едьте на выходных с пирогом.</p>
+      </article>
+      <article class="arch-top bg-cream border border-wheat p-6 pt-10 text-center shadow-cozy">
+        <svg class="mx-auto" width="88" height="72" viewBox="0 0 88 72" aria-hidden="true">
+          <path d="M24 26 h34 v24 a10 10 0 01-10 10 h-14 a10 10 0 01-10-10z" fill="#e8c99b" stroke="#a5622a" stroke-width="3"/>
+          <path d="M58 32 h8 a6 6 0 010 12 h-8" stroke="#a5622a" stroke-width="3" fill="none"/>
+          <path d="M32 16 q4-6 0-10 M42 16 q4-6 0-10" stroke="#a5622a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h3 class="mt-4 font-serif text-xl font-bold">Кофе и какао</h3>
+        <p class="mt-2 text-sm text-crust">Зерно обжаривают в пять километрах от нас. С булочкой — ровно то, что нужно.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= МЕНЮ ======= -->
+<section id="menu" class="bg-bread text-cream scroll-mt-20 relative overflow-hidden">
+  <svg class="absolute -top-2 left-1/2 -translate-x-1/2 w-[1200px] max-w-none h-16 text-parchment" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 0h1200v14c-80 34-160 34-240 0s-160-34-240 0-160 34-240 0-160-34-240 0v50H0Z"/>
+  </svg>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-sm font-bold uppercase tracking-wider text-wheat">Меню пекарни</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">Цены и вес — как на витрине</h2>
+      <p class="mt-3 text-cream/85">Выберите раздел. Цены действительны в лавке на Большой Никитской и при онлайн-брони.</p>
+    </div>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-3" role="tablist" aria-label="Разделы меню">
+      <button class="menu-tab focus-ring min-h-[44px] px-5 py-2.5 rounded-full border border-wheat/50 font-bold text-sm transition-colors" role="tab" id="tab-bread" aria-controls="panel-bread" aria-selected="true" data-target="panel-bread">Хлеб</button>
+      <button class="menu-tab focus-ring min-h-[44px] px-5 py-2.5 rounded-full border border-wheat/50 font-bold text-sm transition-colors" role="tab" id="tab-pastry" aria-controls="panel-pastry" aria-selected="false" data-target="panel-pastry">Выпечка</button>
+      <button class="menu-tab focus-ring min-h-[44px] px-5 py-2.5 rounded-full border border-wheat/50 font-bold text-sm transition-colors" role="tab" id="tab-pies" aria-controls="panel-pies" aria-selected="false" data-target="panel-pies">Пироги</button>
+      <button class="menu-tab focus-ring min-h-[44px] px-5 py-2.5 rounded-full border border-wheat/50 font-bold text-sm transition-colors" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" data-target="panel-drinks">Напитки</button>
+    </div>
+
+    <div class="mt-8 max-w-3xl mx-auto bg-crust rounded-arch border border-wheat/25 p-5 sm:p-8">
+      <ul id="panel-bread" class="menu-panel divide-y divide-wheat/15" role="tabpanel" aria-labelledby="tab-bread">
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Ржаной на закваске</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">450 г</span><span class="font-serif font-bold text-lg shrink-0">120 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Пшеничный подовый</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">500 г</span><span class="font-serif font-bold text-lg shrink-0">95 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Бородинский с кориандром</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">400 г</span><span class="font-serif font-bold text-lg shrink-0">110 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Багет парижский</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">300 г</span><span class="font-serif font-bold text-lg shrink-0">80 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Чиабатта с оливками</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">350 г</span><span class="font-serif font-bold text-lg shrink-0">140 ₽</span></li>
+      </ul>
+      <ul id="panel-pastry" class="menu-panel hidden divide-y divide-wheat/15" role="tabpanel" aria-labelledby="tab-pastry">
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Слойка с яблоками</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">120 г</span><span class="font-serif font-bold text-lg shrink-0">90 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Слойка с корицей</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">110 г</span><span class="font-serif font-bold text-lg shrink-0">95 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Булочка с маком</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">100 г</span><span class="font-serif font-bold text-lg shrink-0">75 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Пирожок с капустой</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">130 г</span><span class="font-serif font-bold text-lg shrink-0">70 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Сочник со сметаной</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">140 г</span><span class="font-serif font-bold text-lg shrink-0">110 ₽</span></li>
+      </ul>
+      <ul id="panel-pies" class="menu-panel hidden divide-y divide-wheat/15" role="tabpanel" aria-labelledby="tab-pies">
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Пирог с вишней</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">900 г</span><span class="font-serif font-bold text-lg shrink-0">690 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Пирог с картошкой и грибами</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">1000 г</span><span class="font-serif font-bold text-lg shrink-0">640 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Осетинский с сыром</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">800 г</span><span class="font-serif font-bold text-lg shrink-0">590 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Пирог с курицей и луком</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">950 г</span><span class="font-serif font-bold text-lg shrink-0">720 ₽</span></li>
+      </ul>
+      <ul id="panel-drinks" class="menu-panel hidden divide-y divide-wheat/15" role="tabpanel" aria-labelledby="tab-drinks">
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Какао на топлёном молоке</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">300 мл</span><span class="font-serif font-bold text-lg shrink-0">160 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Раф-кофе с облепихой</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">300 мл</span><span class="font-serif font-bold text-lg shrink-0">190 ₽</span></li>
+        <li class="py-3.5 flex items-baseline justify-between gap-4"><span class="font-bold">Облепиховый чай с мятой</span><span class="grow border-b border-dotted border-wheat/40"></span><span class="text-cream/70 text-sm shrink-0">400 мл</span><span class="font-serif font-bold text-lg shrink-0">180 ₽</span></li>
+      </ul>
+      <p class="mt-6 text-sm text-cream/70">Выпечка меняется по сезону: в декабре вернутся пряники и гоголь-могол с яблоком.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ЭТАПЫ ======= -->
+<section id="steps" class="bg-parchment scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-sm font-bold uppercase tracking-wider text-caramel">Как это работает</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">От брони до корзинки — один день</h2>
+    </div>
+    <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <li class="relative bg-cream border border-wheat rounded-2xl p-6">
+        <span class="absolute -top-4 -left-2 w-10 h-10 rounded-full bg-bread text-cream font-serif font-bold flex items-center justify-center" aria-hidden="true">1</span>
+        <h3 class="font-serif font-bold text-lg">Бронируете заказ</h3>
+        <p class="mt-2 text-sm text-crust">Через форму на сайте или по телефону. Подтверждаем в течение получаса.</p>
+      </li>
+      <li class="relative bg-cream border border-wheat rounded-2xl p-6">
+        <span class="absolute -top-4 -left-2 w-10 h-10 rounded-full bg-bread text-cream font-serif font-bold flex items-center justify-center" aria-hidden="true">2</span>
+        <h3 class="font-serif font-bold text-lg">Печём под заказ</h3>
+        <p class="mt-2 text-sm text-crust">Тесто на закваске расстаивается 18 часов, ваша партия выходит из печи к назначенному времени.</p>
+      </li>
+      <li class="relative bg-cream border border-wheat rounded-2xl p-6">
+        <span class="absolute -top-4 -left-2 w-10 h-10 rounded-full bg-bread text-cream font-serif font-bold flex items-center justify-center" aria-hidden="true">3</span>
+        <h3 class="font-serif font-bold text-lg">Забираете или получаете</h3>
+        <p class="mt-2 text-sm text-crust">Самовывоз с Большой Никитской, 17 или курьер по Москве в выбранный интервал.</p>
+      </li>
+      <li class="relative bg-cream border border-wheat rounded-2xl p-6">
+        <span class="absolute -top-4 -left-2 w-10 h-10 rounded-full bg-bread text-cream font-serif font-bold flex items-center justify-center" aria-hidden="true">4</span>
+        <h3 class="font-serif font-bold text-lg">Делитесь впечатлениями</h3>
+        <p class="mt-2 text-sm text-crust">Расскажите, что испеклось лучше всего — по вашим отзывам мы ставим новые партии.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======= САМОВЫВОЗ ======= -->
+<section id="pickup" class="bg-cream scroll-mt-20 relative overflow-hidden">
+  <svg class="block w-full h-10 sm:h-12 text-parchment rotate-180" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 56V30c90-30 150-30 240 0s150 30 240 0 150-30 240 0 150 30 240 0 150-30 240 0v26Z"/>
+  </svg>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-wider text-caramel">Самовывоз</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">Забронировать и забрать к назначенному времени</h2>
+      <p class="mt-4 text-crust max-w-md">Лавка работает на Большой Никитской, 17, ежедневно с 7:00 до 21:00. Забронированная партия ждёт вас на полке «предзаказ» — без очереди.</p>
+      <ul class="mt-6 space-y-3 text-sm">
+        <li class="flex items-start gap-3">
+          <svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Метро «Арбатская» и «Смоленская» — 4 минуты пешком</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Паркуйтесь у входа со стороны Пятницкой — первые два часа за наш счёт</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Свой контейнер? Нальём кофе и хлеба в него со скидкой 20 ₽</span>
+        </li>
+      </ul>
+    </div>
+
+    <form id="pickupForm" class="bg-parchment border border-wheat rounded-arch p-6 sm:p-8 shadow-cozy" novalidate>
+      <h3 class="font-serif text-2xl font-bold">Бронь на самовывоз</h3>
+      <p class="mt-1 text-sm text-crust">Перезвоним, подтвердим состав и время.</p>
+      <div class="mt-6 space-y-4">
+        <div>
+          <label for="pickupName" class="block text-sm font-bold mb-1.5">Ваше имя</label>
+          <input id="pickupName" name="name" type="text" required autocomplete="name" placeholder="Например, Анна" class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-cream border border-rye/40 focus-ring placeholder:text-crust/50" aria-describedby="pickupNameErr">
+          <p id="pickupNameErr" class="hidden mt-1.5 text-sm font-semibold text-red-700" role="alert"></p>
+        </div>
+        <div>
+          <label for="pickupPhone" class="block text-sm font-bold mb-1.5">Телефон</label>
+          <input id="pickupPhone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-cream border border-rye/40 focus-ring placeholder:text-crust/50" aria-describedby="pickupPhoneErr">
+          <p id="pickupPhoneErr" class="hidden mt-1.5 text-sm font-semibold text-red-700" role="alert"></p>
+        </div>
+        <div>
+          <label for="pickupTime" class="block text-sm font-bold mb-1.5">Время самовывоза</label>
+          <select id="pickupTime" name="time" required class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-cream border border-rye/40 focus-ring">
+            <option value="" selected disabled>Выберите интервал…</option>
+            <option>Сегодня, 16:00–18:00</option>
+            <option>Сегодня, 18:00–20:00</option>
+            <option>Завтра, 8:00–10:00 (первая партия)</option>
+            <option>Завтра, 10:00–12:00</option>
+            <option>Завтра, 15:30–17:00 (вечерняя партия)</option>
+            <option>Завтра, 19:00–20:30</option>
+          </select>
+          <p id="pickupTimeErr" class="hidden mt-1.5 text-sm font-semibold text-red-700" role="alert"></p>
+        </div>
+        <div>
+          <label for="pickupComment" class="block text-sm font-bold mb-1.5">Что берёте <span class="font-normal text-crust">(по желанию)</span></label>
+          <textarea id="pickupComment" name="comment" rows="2" placeholder="Например: ржаной — 1, сочник — 2, кофе с собой" class="w-full px-4 py-3 rounded-xl bg-cream border border-rye/40 focus-ring placeholder:text-crust/50 resize-y"></textarea>
+        </div>
+        <button type="submit" class="w-full min-h-[48px] px-6 py-3 rounded-full bg-bread text-cream font-bold hover:bg-crust transition-colors focus-ring">Забронировать</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ======= ДОСТАВКА ======= -->
+<section id="delivery" class="bg-parchment scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-sm font-bold uppercase tracking-wider text-caramel">Доставка по Москве</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">Привезём тёплым в любой округ</h2>
+      <p class="mt-3 text-crust">Введите улицу или станцию метро — покажем подходящую зону доставки.</p>
+    </div>
+
+    <div class="mt-8 max-w-xl mx-auto">
+      <label for="zoneSearch" class="sr-only">Поиск зоны доставки</label>
+      <div class="relative">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-caramel" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="zoneSearch" type="search" placeholder="Например, Хамовники или Таганская" class="w-full min-h-[48px] pl-12 pr-4 py-3 rounded-full bg-cream border border-rye/40 focus-ring placeholder:text-crust/50">
+      </div>
+      <p id="zoneEmpty" class="hidden mt-4 text-center text-crust">Такой зоны пока нет — позвоните, договоримся об индивидуальной доставке.</p>
+    </div>
+
+    <ul id="zoneList" class="mt-10 grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+      <li class="zone-item bg-cream border border-wheat rounded-2xl p-5 flex items-start gap-4">
+        <svg class="shrink-0 mt-1" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><h3 class="font-bold">Внутри Садового кольца</h3><p class="text-sm text-crust mt-1">Арбат, Хамовники, Якиманка, Замоскворечье, Басманный, Тверской</p><p class="text-sm font-semibold mt-2 text-bread">45 минут · бесплатно от 1 500 ₽</p></div>
+      </li>
+      <li class="zone-item bg-cream border border-wheat rounded-2xl p-5 flex items-start gap-4">
+        <svg class="shrink-0 mt-1" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><h3 class="font-bold">Северный и Северо-Восточный</h3><p class="text-sm text-crust mt-1">Останкино, Тимирязевский, Бутырский, Марьина Роща</p><p class="text-sm font-semibold mt-2 text-bread">90 минут · от 400 ₽</p></div>
+      </li>
+      <li class="zone-item bg-cream border border-wheat rounded-2xl p-5 flex items-start gap-4">
+        <svg class="shrink-0 mt-1" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><h3 class="font-bold">Западный округ</h3><p class="text-sm text-crust mt-1">Пресненский, Щукино, Строгино, Раменки, Проспект Вернадского</p><p class="text-sm font-semibold mt-2 text-bread">80 минут · от 350 ₽</p></div>
+      </li>
+      <li class="zone-item bg-cream border border-wheat rounded-2xl p-5 flex items-start gap-4">
+        <svg class="shrink-0 mt-1" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><h3 class="font-bold">Юг и Юго-Запад</h3><p class="text-sm text-crust mt-1">Даниловский, Донской, Нагатино, Черёмушки, Коньково</p><p class="text-sm font-semibold mt-2 text-bread">90 минут · от 400 ₽</p></div>
+      </li>
+      <li class="zone-item bg-cream border border-wheat rounded-2xl p-5 flex items-start gap-4">
+        <svg class="shrink-0 mt-1" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><h3 class="font-bold">Восточный округ</h3><p class="text-sm text-crust mt-1">Таганский, Соколиная Гора, Новогиреево, Люблино, Перово</p><p class="text-sm font-semibold mt-2 text-bread">90 минут · от 400 ₽</p></div>
+      </li>
+      <li class="zone-item bg-cream border border-wheat rounded-2xl p-5 flex items-start gap-4">
+        <svg class="shrink-0 mt-1" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5622a" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><h3 class="font-bold">За МКАД, до 10 км</h3><p class="text-sm text-crust mt-1">Химки, Лобня, Красногорск, Мытищи — по вторникам и пятницам</p><p class="text-sm font-semibold mt-2 text-bread">день в день · от 550 ₽</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======= ОТЗЫВЫ ======= -->
+<section id="reviews" class="bg-cream scroll-mt-20 relative overflow-hidden">
+  <svg class="block w-full h-10 sm:h-12 text-parchment" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 56V30c90-30 150-30 240 0s150 30 240 0 150-30 240 0 150 30 240 0 150-30 240 0v26Z"/>
+  </svg>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-sm font-bold uppercase tracking-wider text-caramel">Отзывы гостей</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">Что говорят те, кто уже пробовал</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <figure class="bg-parchment border border-wheat rounded-2xl rounded-tl-arch p-6 shadow-cozy">
+        <svg width="34" height="26" viewBox="0 0 34 26" fill="#e8c99b" aria-hidden="true"><path d="M0 26V14C0 6 5 1 13 0v5c-4 1-6 4-6 8h6v13H0zm19 0V14C19 6 24 1 32 0v5c-4 1-6 4-6 8h6v13H19z"/></svg>
+        <blockquote class="mt-3 text-crust">«Беру бородинский каждую субботу уже третий год. Корка трещит, мякиш как у бабушкиной — единственное, за чем езжу через полгорода».</blockquote>
+        <figcaption class="mt-4 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-crusto text-bread font-serif font-bold flex items-center justify-center" aria-hidden="true">ЕК</span><span><span class="font-bold block">Елена Ковалёва</span><span class="text-sm text-crust">Академическая</span></span></figcaption>
+      </figure>
+      <figure class="bg-parchment border border-wheat rounded-2xl rounded-tl-arch p-6 shadow-cozy">
+        <svg width="34" height="26" viewBox="0 0 34 26" fill="#e8c99b" aria-hidden="true"><path d="M0 26V14C0 6 5 1 13 0v5c-4 1-6 4-6 8h6v13H0zm19 0V14C19 6 24 1 32 0v5c-4 1-6 4-6 8h6v13H19z"/></svg>
+        <blockquote class="mt-3 text-crust">«Заказывал пирог с картошкой на дачу для гостей — опустошили за час. Спросил рецептуру, мне честно ответили: секрет в печи, а не в руках».</blockquote>
+        <figcaption class="mt-4 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-crusto text-bread font-serif font-bold flex items-center justify-center" aria-hidden="true">ДС</span><span><span class="font-bold block">Дмитрий Соловьёв</span><span class="text-sm text-crust">Марьино</span></span></figcaption>
+      </figure>
+      <figure class="bg-parchment border border-wheat rounded-2xl rounded-tl-arch p-6 shadow-cozy">
+        <svg width="34" height="26" viewBox="0 0 34 26" fill="#e8c99b" aria-hidden="true"><path d="M0 26V14C0 6 5 1 13 0v5c-4 1-6 4-6 8h6v13H0zm19 0V14C19 6 24 1 32 0v5c-4 1-6 4-6 8h6v13H19z"/></svg>
+        <blockquote class="mt-3 text-crust">«Бронирую утреннюю партию через сайт, захожу по пути на работу — всё всегда тёплое и готово. Слойка с корицей стала нашей семейной традицией».</blockquote>
+        <figcaption class="mt-4 flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-crusto text-bread font-serif font-bold flex items-center justify-center" aria-hidden="true">МГ</span><span><span class="font-bold block">Марина Гуськова</span><span class="text-sm text-crust">Тверская</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section id="faq" class="bg-parchment scroll-mt-20">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-20">
+    <div class="text-center">
+      <p class="text-sm font-bold uppercase tracking-wider text-caramel">Частые вопросы</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">Спрашивают чаще всего</h2>
+    </div>
+
+    <div class="mt-10 space-y-3">
+      <div class="faq-item bg-cream border border-wheat rounded-2xl" data-open="false">
+        <h3><button class="faq-btn focus-ring w-full min-h-[48px] px-5 py-4 flex items-center justify-between gap-4 text-left font-bold" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+          <span>Можно ли попробовать перед покупкой?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button></h3>
+        <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-btn-1"><div><p class="px-5 pb-5 text-crust">Каждое утро у витрины стоит поднос с нарезкой текущих партий — ржаной, бородинский и чиабатту. Угощайтесь свободно, мы за то, чтобы хлеб выбирали сердцем.</p></div></div>
+      </div>
+      <div class="faq-item bg-cream border border-wheat rounded-2xl" data-open="false">
+        <h3><button class="faq-btn focus-ring w-full min-h-[48px] px-5 py-4 flex items-center justify-between gap-4 text-left font-bold" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+          <span>Принимаете ли предзаказ на праздники?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button></h3>
+        <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-btn-2"><div><p class="px-5 pb-5 text-crust">Да, на Новый год, 8 Марта и дни рождения принимаем заказы за 7–10 дней: корзинки-ассорти, пироги на компанию и тематическая выпечка. Оформите заказ через форму ниже или позвоните нам.</p></div></div>
+      </div>
+      <div class="faq-item bg-cream border border-wheat rounded-2xl" data-open="false">
+        <h3><button class="faq-btn focus-ring w-full min-h-[48px] px-5 py-4 flex items-center justify-between gap-4 text-left font-bold" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+          <span>Есть ли безглютеновые позиции?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button></h3>
+        <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3"><div><p class="px-5 pb-5 text-crust">Полностью без глютена мы не печём: одна кухня — общая. Но есть бездрожжевой хлеб на гречневой муке и кукурузные маисовые лепёшки — уточняйте состав у бариста.</p></div></div>
+      </div>
+      <div class="faq-item bg-cream border border-wheat rounded-2xl" data-open="false">
+        <h3><button class="faq-btn focus-ring w-full min-h-[48px] px-5 py-4 flex items-center justify-between gap-4 text-left font-bold" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+          <span>Хлеб хранится долго? Можно ли без холодильника?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button></h3>
+        <div id="faq-panel-4" class="faq-panel" role="region" aria-labelledby="faq-btn-4"><div><p class="px-5 pb-5 text-crust">Ржаной на закваске лежит при комнатной температуре до пяти дней — молочная закваска естественно консервирует мякиш. В холодильнике он черствеет быстрее, лучше заверните его в льняную салфетку.</p></div></div>
+      </div>
+      <div class="faq-item bg-cream border border-wheat rounded-2xl" data-open="false">
+        <h3><button class="faq-btn focus-ring w-full min-h-[48px] px-5 py-4 flex items-center justify-between gap-4 text-left font-bold" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+          <span>Что с остатками после вечера?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button></h3>
+        <div id="faq-panel-5" class="faq-panel" role="region" aria-labelledby="faq-btn-5"><div><p class="px-5 pb-5 text-crust">После 20:00 отдаём вчерашнюю выпечку со скидкой 30% в социальные столовые и фонд «Дом на Заповедной». За неделю так уезжает около четырёхсот булочек — и ни одна не становится мусором.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA-БАННЕР + ФОРМА ЗАКАЗА ======= -->
+<section id="order" class="bg-bread text-cream scroll-mt-20 relative overflow-hidden">
+  <svg class="absolute inset-x-0 bottom-0 w-full h-20 text-parchment" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="currentColor" d="M0 80V40c120-40 200-40 320 0s200 40 320 0 200-40 320 0 200 40 320 0v40Z"/>
+  </svg>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-28 grid lg:grid-cols-2 gap-12 items-start">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-wider text-wheat">Заказ онлайн</p>
+      <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold">Оставьте заявку — соберём корзинку к вашему приходу</h2>
+      <p class="mt-4 text-cream/85 max-w-md">Один мастер-пекарь прочитает заявку и соберёт заказ вручную: взвесит, завернет в крафт и подпишет состав. Оплата при получении — наличными или картой.</p>
+      <div class="mt-8 arch-top bg-crust border border-wheat/25 p-6 max-w-sm">
+        <p class="font-serif text-xl font-bold">Лавка на Большой Никитской</p>
+        <p class="mt-2 text-sm text-cream/80">Москва, ул. Большая Никитская, 17</p>
+        <p class="mt-1 text-sm text-cream/80">Ежедневно 7:00–21:00</p>
+        <p class="mt-4 font-bold text-wheat">+7 (495) 123-45-67</p>
+      </div>
+    </div>
+
+    <form id="orderForm" class="bg-crust border border-wheat/25 rounded-arch p-6 sm:p-8" novalidate>
+      <h3 class="font-serif text-2xl font-bold">Форма заказа</h3>
+      <p class="mt-1 text-sm text-cream/75">Свяжемся в течение 30 минут в рабочее время пекарни.</p>
+      <div class="mt-6 space-y-4">
+        <div>
+          <label for="orderName" class="block text-sm font-bold mb-1.5">Ваше имя</label>
+          <input id="orderName" name="name" type="text" required autocomplete="name" placeholder="Как к вам обращаться" class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-cream text-bread border border-transparent focus-ring placeholder:text-crust/50">
+          <p id="orderNameErr" class="hidden mt-1.5 text-sm font-semibold text-red-300" role="alert"></p>
+        </div>
+        <div>
+          <label for="orderPhone" class="block text-sm font-bold mb-1.5">Телефон</label>
+          <input id="orderPhone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-cream text-bread border border-transparent focus-ring placeholder:text-crust/50" aria-describedby="orderPhoneErr">
+          <p id="orderPhoneErr" class="hidden mt-1.5 text-sm font-semibold text-red-300" role="alert"></p>
+        </div>
+        <fieldset>
+          <legend class="block text-sm font-bold mb-2">Способ получения</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-2.5 min-h-[48px] px-4 py-3 rounded-xl bg-cream/10 border border-wheat/30 cursor-pointer has-[:checked]:border-crusto has-[:checked]:bg-crusto/15">
+              <input type="radio" name="method" value="pickup" checked class="w-5 h-5 accent-crusto">
+              <span class="text-sm font-semibold">Самовывоз</span>
+            </label>
+            <label class="flex items-center gap-2.5 min-h-[48px] px-4 py-3 rounded-xl bg-cream/10 border border-wheat/30 cursor-pointer has-[:checked]:border-crusto has-[:checked]:bg-crusto/15">
+              <input type="radio" name="method" value="delivery" class="w-5 h-5 accent-crusto">
+              <span class="text-sm font-semibold">Доставка</span>
+            </label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="orderItems" class="block text-sm font-bold mb-1.5">Пожелания к заказу</label>
+          <textarea id="orderItems" name="items" rows="3" placeholder="Например: бородинский, 4 слойки с корицей, пирог с вишней к празднику" class="w-full px-4 py-3 rounded-xl bg-cream text-bread border border-transparent focus-ring placeholder:text-crust/50 resize-y"></textarea>
+        </div>
+        <button type="submit" class="w-full min-h-[48px] px-6 py-3 rounded-full bg-crusto text-bread font-bold hover:bg-wheat transition-colors focus-ring">Отправить заказ</button>
+        <p class="text-xs text-cream/60 text-center">Нажимая кнопку, вы соглашаетесь на обработку данных для подтверждения заказа.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ======= ФУТЕР ======= -->
+<footer class="bg-parchment">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+      <a href="#hero" class="flex items-center gap-2.5 focus-ring rounded-lg">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#292018"/>
+          <path d="M14 42 Q32 22 50 42 L50 46 Q32 52 14 46 Z" fill="#e8c99b"/>
+          <path d="M22 40 q10 -10 20 0" stroke="#a5622a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="font-serif font-bold">Пекарня «Тёплый хлеб»</span>
+      </a>
+      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold" aria-label="Навигация в подвале">
+        <a href="#menu" class="hover:text-caramel focus-ring rounded">Меню</a>
+        <a href="#pickup" class="hover:text-caramel focus-ring rounded">Самовывоз</a>
+        <a href="#delivery" class="hover:text-caramel focus-ring rounded">Доставка</a>
+        <a href="#faq" class="hover:text-caramel focus-ring rounded">Вопросы</a>
+      </nav>
+    </div>
+    <div class="mt-8 pt-6 border-t border-wheat flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-crust">
+      <p>© 2026 Пекарня «Тёплый хлеб», Москва</p>
+      <p class="font-semibold">Демонстрационный сайт-пример. Все данные вымышленные.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ======= ТОСТ ======= -->
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-2rem)] px-5 py-3.5 rounded-full bg-bread text-cream text-sm font-semibold shadow-cozy opacity-0 translate-y-4 pointer-events-none">
+  Демонстрационный режим: реальная заявка уйдёт владельцу студии
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Липкая шапка: тень при прокрутке ---- */
+  var header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('shadow-cozy', window.scrollY > 8);
+  }, { passive: true });
+
+  /* ---- Бургер-меню ---- */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function closeMobile() {
+    mobileMenu.classList.add('hidden');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+  }
+  burgerBtn.addEventListener('click', function () {
+    var isOpen = !mobileMenu.classList.toggle('hidden');
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('.mobile-link').forEach(function (link) {
+    link.addEventListener('click', closeMobile);
+  });
+
+  /* ---- Вкладки меню ---- */
+  var tabs = document.querySelectorAll('.menu-tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.menu-panel').forEach(function (panel) {
+        panel.classList.toggle('hidden', panel.id !== tab.dataset.target);
+      });
+    });
+  });
+
+  /* ---- FAQ-аккордеон ---- */
+  var faqButtons = document.querySelectorAll('.faq-btn');
+  faqButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var wasOpen = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.faq-item').forEach(function (other) {
+        other.setAttribute('data-open', 'false');
+        other.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.setAttribute('data-open', 'true');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---- Поиск зон доставки ---- */
+  var zoneSearch = document.getElementById('zoneSearch');
+  var zoneItems = document.querySelectorAll('.zone-item');
+  var zoneEmpty = document.getElementById('zoneEmpty');
+  zoneSearch.addEventListener('input', function () {
+    var q = zoneSearch.value.trim().toLowerCase();
+    var visible = 0;
+    zoneItems.forEach(function (item) {
+      var match = item.textContent.toLowerCase().indexOf(q) !== -1;
+      item.hidden = !match;
+      if (match) visible++;
+    });
+    zoneEmpty.classList.toggle('hidden', visible > 0);
+  });
+
+  /* ---- Тост ---- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast() {
+    toast.classList.remove('opacity-0', 'translate-y-4');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.add('opacity-0', 'translate-y-4');
+    }, 3500);
+  }
+
+  /* ---- Валидация телефона (≥10 цифр) ---- */
+  function validatePhone(input, errEl) {
+    var digits = input.value.replace(/\D/g, '');
+    if (digits.length < 10) {
+      errEl.textContent = 'Укажите телефон: не меньше 10 цифр';
+      errEl.classList.remove('hidden');
+      input.setAttribute('aria-invalid', 'true');
+      return false;
+    }
+    errEl.classList.add('hidden');
+    errEl.textContent = '';
+    input.removeAttribute('aria-invalid');
+    return true;
+  }
+
+  function validateName(input, errEl) {
+    if (input.value.trim().length < 2) {
+      errEl.textContent = 'Пожалуйста, представьтесь — как к вам обращаться?';
+      errEl.classList.remove('hidden');
+      input.setAttribute('aria-invalid', 'true');
+      return false;
+    }
+    errEl.classList.add('hidden');
+    errEl.textContent = '';
+    input.removeAttribute('aria-invalid');
+    return true;
+  }
+
+  /* ---- Форма самовывоза ---- */
+  var pickupForm = document.getElementById('pickupForm');
+  var pickupPhone = document.getElementById('pickupPhone');
+  var pickupPhoneErr = document.getElementById('pickupPhoneErr');
+  var pickupName = document.getElementById('pickupName');
+  var pickupNameErr = document.getElementById('pickupNameErr');
+  var pickupTime = document.getElementById('pickupTime');
+  var pickupTimeErr = document.getElementById('pickupTimeErr');
+
+  pickupPhone.addEventListener('input', function () {
+    if (!pickupPhoneErr.classList.contains('hidden')) validatePhone(pickupPhone, pickupPhoneErr);
+  });
+  pickupName.addEventListener('input', function () {
+    if (!pickupNameErr.classList.contains('hidden')) validateName(pickupName, pickupNameErr);
+  });
+  pickupForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var okName = validateName(pickupName, pickupNameErr);
+    var okPhone = validatePhone(pickupPhone, pickupPhoneErr);
+    if (!okName) { pickupName.focus(); return; }
+    if (!okPhone) { pickupPhone.focus(); return; }
+    var okTime = true;
+    if (!pickupTime.value) {
+      pickupTimeErr.textContent = 'Выберите удобный интервал самовывоза';
+      pickupTimeErr.classList.remove('hidden');
+      okTime = false;
+    } else {
+      pickupTimeErr.classList.add('hidden');
+    }
+    if (!okTime) { pickupTime.focus(); return; }
+    showToast();
+    pickupForm.reset();
+  });
+
+  /* ---- Форма заказа ---- */
+  var orderForm = document.getElementById('orderForm');
+  var orderName = document.getElementById('orderName');
+  var orderNameErr = document.getElementById('orderNameErr');
+  var orderPhone = document.getElementById('orderPhone');
+  var orderPhoneErr = document.getElementById('orderPhoneErr');
+
+  orderPhone.addEventListener('input', function () {
+    if (!orderPhoneErr.classList.contains('hidden')) validatePhone(orderPhone, orderPhoneErr);
+  });
+  orderName.addEventListener('input', function () {
+    if (!orderNameErr.classList.contains('hidden')) validateName(orderName, orderNameErr);
+  });
+  orderForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var okName = validateName(orderName, orderNameErr);
+    var okPhone = validatePhone(orderPhone, orderPhoneErr);
+    if (!okName) { orderName.focus(); return; }
+    if (!okPhone) { orderPhone.focus(); return; }
+    showToast();
+    orderForm.reset();
+  });
+})();
+</script>
+</body>
+</html>

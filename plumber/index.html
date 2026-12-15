@@ -1,0 +1,792 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сантехник в Москве 24/7 — Сантехника «Мастер+» | Выезд за 40 минут</title>
+  <meta name="description" content="Сантехника «Мастер+» — аварийный сантехник в Москве и области 24/7. Устранение течей и засоров, установка сантехники, фиксированные цены, договор и гарантия 2 года. Выезд за 40 минут.">
+  <meta property="og:title" content="Сантехник в Москве 24/7 — Сантехника «Мастер+»">
+  <meta property="og:description" content="Аварийный выезд за 40 минут, фиксированные цены, гарантия 2 года. Москва и область, круглосуточно.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111827'/%3E%3Cpath d='M32 10c8 11 14 18 14 26a14 14 0 1 1-28 0c0-8 6-15 14-26z' fill='%23facc15'/%3E%3Cpath d='M26 36h12M32 30v12' stroke='%23111827' stroke-width='4' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              DEFAULT: '#111827',
+              deep: '#0b1120',
+              light: '#1f2937',
+              mid: '#374151',
+              soft: '#9ca3af'
+            },
+            brand: {
+              DEFAULT: '#facc15',
+              dark: '#eab308',
+              deep: '#854d0e'
+            }
+          },
+          fontFamily: {
+            head: ['"Russo One"', 'sans-serif'],
+            body: ['Rubik', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; }
+    /* угловатая форма кнопок */
+    .clip-btn {
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    }
+    /* угловатая форма карточек */
+    .clip-card {
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+    }
+    .clip-card-l {
+      clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%, 0 24px);
+    }
+    /* бегущая диагональная штриховка ленты */
+    @keyframes tapeMove {
+      from { background-position: 0 0; }
+      to { background-position: 48px 0; }
+    }
+    .tape-anim { animation: tapeMove 2.4s linear infinite; }
+    .faq-panel { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-open .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform .3s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .tape-anim { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="bg-graphite-deep font-body text-gray-200 overflow-x-hidden">
+
+  <!-- ======= ЛИПКАЯ ШАПКА ======= -->
+  <header class="sticky top-0 z-50 bg-graphite/95 backdrop-blur border-b border-graphite-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+      <a href="#top" class="flex items-center gap-3 group">
+        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" class="shrink-0">
+          <rect width="64" height="64" rx="10" fill="#1f2937"/>
+          <path d="M32 10c8 11 14 18 14 26a14 14 0 1 1-28 0c0-8 6-15 14-26z" fill="#facc15"/>
+          <path d="M26 36h12M32 30v12" stroke="#111827" stroke-width="4" stroke-linecap="square"/>
+        </svg>
+        <span class="font-head text-lg sm:text-xl text-white tracking-wide">
+          Мастер<span class="text-brand">+</span>
+          <span class="hidden sm:inline text-graphite-soft font-body font-medium text-sm">сантехника · Москва</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300" aria-label="Основная навигация">
+        <a href="#services" class="hover:text-brand transition-colors py-2">Услуги</a>
+        <a href="#prices" class="hover:text-brand transition-colors py-2">Цены</a>
+        <a href="#steps" class="hover:text-brand transition-colors py-2">Как работаем</a>
+        <a href="#reviews" class="hover:text-brand transition-colors py-2">Отзывы</a>
+        <a href="#faq" class="hover:text-brand transition-colors py-2">Вопросы</a>
+        <a href="#contacts" class="hover:text-brand transition-colors py-2">Контакты</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-4">
+        <a href="tel:+74950004567" class="font-head text-brand hover:text-brand-dark transition-colors py-2">+7 (495) 000-45-67</a>
+        <a href="#call" class="clip-btn bg-brand text-graphite font-head text-sm px-5 py-3 hover:bg-brand-dark transition-colors">ВЫЗВАТЬ МАСТЕРА</a>
+      </div>
+
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню"
+              class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-brand">
+        <svg id="iconBurger" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M3 7h22M3 14h22M3 21h22" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+        </svg>
+        <svg id="iconClose" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" class="hidden">
+          <path d="M6 6l16 16M22 6L6 22" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- мобильное меню -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-graphite-light bg-graphite">
+      <nav class="px-4 py-4 flex flex-col gap-1 text-gray-200" aria-label="Мобильная навигация">
+        <a href="#services" class="mobile-link py-3 px-2 rounded hover:bg-graphite-light transition-colors">Услуги</a>
+        <a href="#prices" class="mobile-link py-3 px-2 rounded hover:bg-graphite-light transition-colors">Цены</a>
+        <a href="#steps" class="mobile-link py-3 px-2 rounded hover:bg-graphite-light transition-colors">Как работаем</a>
+        <a href="#reviews" class="mobile-link py-3 px-2 rounded hover:bg-graphite-light transition-colors">Отзывы</a>
+        <a href="#faq" class="mobile-link py-3 px-2 rounded hover:bg-graphite-light transition-colors">Вопросы</a>
+        <a href="#contacts" class="mobile-link py-3 px-2 rounded hover:bg-graphite-light transition-colors">Контакты</a>
+        <a href="tel:+74950004567" class="mt-2 clip-btn bg-brand text-graphite font-head text-center py-3">+7 (495) 000-45-67</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======= ГЕРОЙ ======= -->
+    <section class="relative bg-graphite overflow-hidden" aria-label="Главное предложение">
+      <!-- индустриальная диагональная штриховка -->
+      <svg class="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <pattern id="stripesHero" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <rect width="10" height="28" fill="#facc15"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#stripesHero)"/>
+      </svg>
+      <!-- диагональный акцент -->
+      <svg class="absolute -right-24 -top-24 w-[420px] h-[420px] opacity-20 hidden md:block" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M0 200 L200 0 L200 200 Z" fill="none" stroke="#facc15" stroke-width="2"/>
+        <path d="M40 200 L200 40" stroke="#facc15" stroke-width="2" stroke-dasharray="8 10"/>
+      </svg>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10 lg:pt-20 lg:pb-16 grid lg:grid-cols-2 gap-10 lg:gap-8 items-center">
+        <div>
+          <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest text-brand border border-brand/40 px-3 py-2 clip-btn">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#facc15" stroke-width="2"/><path d="M7 4v3l2 2" stroke="#facc15" stroke-width="2" stroke-linecap="square"/></svg>
+            Москва и область · выезд за 40 минут
+          </p>
+          <h1 class="font-head text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mt-5">
+            Сантехник в Москве,<br>
+            который приходит <span class="text-brand">когда обещал</span>
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-gray-300 max-w-xl">
+            Течёт кран, потоп в соседях или забит стояк? Бригада «Мастер+» приедет за 40 минут,
+            назовёт фиксированную цену <span class="text-white font-semibold">до начала работ</span> и оставит гарантию 2 года в договоре.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#call" class="clip-btn bg-brand text-graphite font-head text-base px-7 py-4 hover:bg-brand-dark transition-colors inline-block">
+              ВЫЗВАТЬ МАСТЕРА
+            </a>
+            <a href="#prices" class="clip-btn border-2 border-gray-500 text-white font-head text-base px-7 py-4 hover:border-brand hover:text-brand transition-colors inline-block">
+              ФИКСИРОВАННЫЕ ЦЕНЫ
+            </a>
+          </div>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-300">
+            <li class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9l4 4 8-8" fill="none" stroke="#facc15" stroke-width="2.5"/></svg>
+              Цена фиксируется в смете
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9l4 4 8-8" fill="none" stroke="#facc15" stroke-width="2.5"/></svg>
+              Паспорта у каждого мастера
+            </li>
+            <li class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9l4 4 8-8" fill="none" stroke="#facc15" stroke-width="2.5"/></svg>
+              Оплата после приёмки
+            </li>
+          </ul>
+        </div>
+
+        <!-- нишевая SVG-иллюстрация: разведённая труба с вентилем -->
+        <div class="relative hidden lg:block" aria-hidden="true">
+          <svg viewBox="0 0 460 380" class="w-full max-w-[460px] ml-auto">
+            <rect x="30" y="30" width="400" height="320" fill="#1f2937" opacity="0.5"/>
+            <rect x="30" y="30" width="400" height="320" fill="none" stroke="#374151" stroke-width="2"/>
+            <!-- труба -->
+            <rect x="60" y="170" width="150" height="44" fill="#374151" stroke="#9ca3af" stroke-width="2"/>
+            <rect x="196" y="140" width="36" height="104" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/>
+            <rect x="232" y="170" width="110" height="44" fill="#374151" stroke="#9ca3af" stroke-width="2"/>
+            <!-- отвод вверх -->
+            <rect x="300" y="70" width="44" height="100" fill="#374151" stroke="#9ca3af" stroke-width="2"/>
+            <rect x="288" y="56" width="68" height="20" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/>
+            <!-- вентиль -->
+            <circle cx="322" cy="120" r="30" fill="#111827" stroke="#facc15" stroke-width="4"/>
+            <path d="M322 90v60M292 120h60" stroke="#facc15" stroke-width="4"/>
+            <circle cx="322" cy="120" r="8" fill="#facc15"/>
+            <!-- фланцы -->
+            <rect x="192" y="150" width="8" height="84" fill="#facc15"/>
+            <rect x="228" y="150" width="8" height="84" fill="#facc15"/>
+            <!-- капли -->
+            <path d="M120 232c6 10 10 16 10 21a10 10 0 1 1-20 0c0-5 4-11 10-21z" fill="#facc15"/>
+            <path d="M156 250c4 7 7 11 7 15a7 7 0 1 1-14 0c0-4 3-8 7-15z" fill="#facc15" opacity="0.7"/>
+            <!-- ключ -->
+            <g transform="rotate(-32 360 300)">
+              <rect x="300" y="288" width="120" height="18" rx="4" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/>
+              <rect x="288" y="278" width="26" height="38" fill="#9ca3af"/>
+              <rect x="294" y="286" width="14" height="22" fill="#111827"/>
+            </g>
+            <!-- подписи-размеры -->
+            <path d="M60 250h136M60 244v12M196 244v12" stroke="#9ca3af" stroke-width="1.5"/>
+            <text x="98" y="272" fill="#9ca3af" font-size="14" font-family="Rubik, sans-serif">Ø 32 мм</text>
+            <path d="M370 70v100M364 70h12M364 170h12" stroke="#9ca3af" stroke-width="1.5"/>
+            <text x="382" y="126" fill="#9ca3af" font-size="14" font-family="Rubik, sans-serif">DN 25</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ======= АВАРИЙНАЯ ЛЕНТА 24/7 ======= -->
+      <div class="relative overflow-hidden py-4" aria-label="Аварийная служба круглосуточно">
+        <div class="relative -rotate-1 bg-brand text-graphite shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          <!-- верхняя штриховая кромка -->
+          <svg class="w-full h-3 block" aria-hidden="true" preserveAspectRatio="none">
+            <defs>
+              <pattern id="stripesTapeTop" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="8" height="16" fill="#111827"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#stripesTapeTop)"/>
+          </svg>
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-head text-4xl sm:text-5xl leading-none text-graphite">24/7</span>
+              <div class="border-l-4 border-graphite pl-4">
+                <p class="font-head text-base sm:text-lg text-graphite leading-tight">АВАРИЙНАЯ САНТЕХНИКА — БЕЗ ВЫХОДНЫХ</p>
+                <p class="text-sm font-medium text-graphite/80">Ночь, праздник, пробка на Садовом — приедем</p>
+              </div>
+            </div>
+            <a href="tel:+74950004567"
+               class="clip-btn bg-graphite text-brand font-head text-base sm:text-lg px-6 py-4 min-h-[48px] inline-flex items-center gap-3 hover:bg-graphite-light transition-colors">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 3h4l2 5-2.5 1.5a11 11 0 0 0 4 4L12 11l5 2v4h-2C8.7 17 3 11.3 3 5V3z" fill="currentColor"/>
+              </svg>
+              ПОЗВОНИТЬ: +7 (495) 000-45-67
+            </a>
+          </div>
+          <!-- нижняя штриховая кромка -->
+          <svg class="w-full h-3 block" aria-hidden="true" preserveAspectRatio="none">
+            <defs>
+              <pattern id="stripesTapeBottom" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                <rect width="8" height="16" fill="#111827"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#stripesTapeBottom)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= УСЛУГИ ======= -->
+    <section id="services" class="scroll-mt-20 bg-graphite-deep py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex items-end justify-between flex-wrap gap-4">
+          <div>
+            <p class="text-brand font-semibold uppercase tracking-widest text-xs">Что делаем</p>
+            <h2 class="font-head text-2xl sm:text-3xl lg:text-4xl text-white mt-2">Услуги сантехника в Москве</h2>
+          </div>
+          <p class="text-graphite-soft text-sm max-w-sm">Любая сантехника: от заменки прокладки до монтажа котла. Цена — до начала работ.</p>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- карточка 1 -->
+          <article class="clip-card bg-graphite border border-graphite-light p-6 group hover:border-brand/60 transition-colors">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M8 30l14-14M22 8l6 6-4 4-6-6z" fill="none" stroke="#facc15" stroke-width="3"/>
+              <path d="M30 24l6 6M26 28l6 6" stroke="#9ca3af" stroke-width="3"/>
+            </svg>
+            <h3 class="font-head text-lg text-white mt-4">Аварийный вызов</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Течь под мойкой, лопнул шланг, сорвало смеситель. Приедем с запасом запчастей и решим за один выезд.</p>
+            <p class="mt-4 font-head text-brand">от 1 500 ₽</p>
+          </article>
+          <!-- карточка 2 -->
+          <article class="clip-card bg-graphite border border-graphite-light p-6 group hover:border-brand/60 transition-colors">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <rect x="12" y="6" width="20" height="32" rx="3" fill="none" stroke="#facc15" stroke-width="3"/>
+              <rect x="16" y="2" width="12" height="6" fill="#9ca3af"/>
+              <circle cx="22" cy="28" r="4" fill="none" stroke="#9ca3af" stroke-width="3"/>
+            </svg>
+            <h3 class="font-head text-lg text-white mt-4">Унитаз и инсталляция</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Установка, замена, перенос. Герметичные соединения, проверка раструбов, вывоз старой сантехники.</p>
+            <p class="mt-4 font-head text-brand">от 2 500 ₽</p>
+          </article>
+          <!-- карточка 3 -->
+          <article class="clip-card bg-graphite border border-graphite-light p-6 group hover:border-brand/60 transition-colors">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M10 20h16v-6a6 6 0 0 1 12 0" fill="none" stroke="#facc15" stroke-width="3"/>
+              <rect x="6" y="20" width="24" height="10" rx="2" fill="none" stroke="#9ca3af" stroke-width="3"/>
+              <path d="M18 30v8M12 38h12" stroke="#9ca3af" stroke-width="3"/>
+            </svg>
+            <h3 class="font-head text-lg text-white mt-4">Смесители и душевые</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Установка смесителей, душа, гидромассажа. Замена картриджей и аэраторов — тоже к нам.</p>
+            <p class="mt-4 font-head text-brand">от 1 400 ₽</p>
+          </article>
+          <!-- карточка 4 -->
+          <article class="clip-card-l bg-graphite border border-graphite-light p-6 group hover:border-brand/60 transition-colors">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <rect x="14" y="4" width="16" height="28" rx="8" fill="none" stroke="#facc15" stroke-width="3"/>
+              <path d="M22 32v8M16 40h12" stroke="#9ca3af" stroke-width="3"/>
+              <path d="M19 12l6 8h-6l6 8" fill="none" stroke="#9ca3af" stroke-width="2"/>
+            </svg>
+            <h3 class="font-head text-lg text-white mt-4">Водонагреватели</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Подключение и монтаж бойлеров, замена ТЭНов, профилактика от накипи. Накипь убивает ТЭН за год — мы продлим ему жизнь.</p>
+            <p class="mt-4 font-head text-brand">от 1 800 ₽</p>
+          </article>
+          <!-- карточка 5 -->
+          <article class="clip-card-l bg-graphite border border-graphite-light p-6 group hover:border-brand/60 transition-colors">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="14" fill="none" stroke="#facc15" stroke-width="3"/>
+              <path d="M22 8v6M22 30v6M8 22h6M30 22h6" stroke="#9ca3af" stroke-width="3"/>
+              <circle cx="22" cy="22" r="4" fill="#facc15"/>
+            </svg>
+            <h3 class="font-head text-lg text-white mt-4">Прочистка засоров</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Трубы, стояки, трапы. Механическая и гидродинамическая прочистка без разбора сантехники.</p>
+            <p class="mt-4 font-head text-brand">от 1 500 ₽</p>
+          </article>
+          <!-- карточка 6 -->
+          <article class="clip-card-l bg-graphite border border-graphite-light p-6 group hover:border-brand/60 transition-colors">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <rect x="6" y="10" width="32" height="24" rx="2" fill="none" stroke="#facc15" stroke-width="3"/>
+              <path d="M12 10v24M20 10v24M28 10v24" stroke="#9ca3af" stroke-width="3"/>
+            </svg>
+            <h3 class="font-head text-lg text-white mt-4">Отопление и радиаторы</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Замена радиаторов, перенос батарей, опрессовка. Готовим систему к сезону каждую осень.</p>
+            <p class="mt-4 font-head text-brand">от 6 900 ₽</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ФИКСИРОВАННЫЕ ЦЕНЫ ======= -->
+    <section id="prices" class="scroll-mt-20 bg-graphite py-16 lg:py-24 relative overflow-hidden">
+      <svg class="absolute left-0 bottom-0 w-72 h-72 opacity-[0.06]" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <pattern id="stripesPrices" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="24" fill="#facc15"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#stripesPrices)"/>
+      </svg>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+        <p class="text-brand font-semibold uppercase tracking-widest text-xs">Прайс-лист</p>
+        <h2 class="font-head text-2xl sm:text-3xl lg:text-4xl text-white mt-2">Фиксированные цены</h2>
+        <p class="text-gray-400 mt-3 max-w-2xl">Мастер называет итоговую сумму до начала работ и вписывает её в смету. Названная цена не бывает «внезапно дороже».</p>
+
+        <div class="mt-8 clip-card bg-graphite-deep border border-graphite-light overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm sm:text-base min-w-[560px]">
+              <thead>
+                <tr class="bg-graphite-light text-white font-head text-sm uppercase tracking-wide">
+                  <th scope="col" class="px-5 py-4">Работа</th>
+                  <th scope="col" class="px-5 py-4">Время</th>
+                  <th scope="col" class="px-5 py-4 text-right">Цена</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-graphite-light">
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Устранение течи (подводка, кран, сифон)</td>
+                  <td class="px-5 py-4 text-graphite-soft">20–40 мин</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 1 200 ₽</td>
+                </tr>
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Замена смесителя на кухне / в санузле</td>
+                  <td class="px-5 py-4 text-graphite-soft">40–60 мин</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 1 400 ₽</td>
+                </tr>
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Прочистка засора (раковина, ванна, унитаз)</td>
+                  <td class="px-5 py-4 text-graphite-soft">30–60 мин</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 1 500 ₽</td>
+                </tr>
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Подключение стиральной / посудомоечной машины</td>
+                  <td class="px-5 py-4 text-graphite-soft">40–70 мин</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 1 800 ₽</td>
+                </tr>
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Установка унитаза (с инсталляцией — по смете)</td>
+                  <td class="px-5 py-4 text-graphite-soft">1–1,5 ч</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 2 500 ₽</td>
+                </tr>
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Аварийный выезд в ночное время (22:00–7:00)</td>
+                  <td class="px-5 py-4 text-graphite-soft">—</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 2 900 ₽</td>
+                </tr>
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Установка водонагревателя (бойлера до 80 л)</td>
+                  <td class="px-5 py-4 text-graphite-soft">2–3 ч</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 3 500 ₽</td>
+                </tr>
+                <tr class="hover:bg-graphite-light/40 transition-colors">
+                  <td class="px-5 py-4 text-gray-200">Замена радиатора отопления с опрессовкой</td>
+                  <td class="px-5 py-4 text-graphite-soft">3–5 ч</td>
+                  <td class="px-5 py-4 text-right font-semibold text-brand">от 6 900 ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-5 py-4 bg-graphite-light/50 text-sm text-gray-400 border-t border-graphite-light">
+            Материалы оплачиваются отдельно по чекам магазина. Расходники мастера привозят со склада — наценка всего 10%, чек прикладываем к акту.
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#call" class="clip-btn bg-brand text-graphite font-head px-6 py-4 hover:bg-brand-dark transition-colors">УЗНАТЬ ТОЧНУЮ ЦЕНУ</a>
+          <p class="text-sm text-gray-400">Сомневаетесь в объёме? Мастер бесплатно оценивает по фото в мессенджере.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ФОРМА ВЫЗОВА МАСТЕРА ======= -->
+    <section id="call" class="scroll-mt-20 bg-graphite-deep py-16 lg:py-24 relative overflow-hidden">
+      <svg class="absolute -left-20 top-0 w-80 h-full opacity-[0.05]" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <pattern id="stripesForm" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <rect width="10" height="30" fill="#facc15"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#stripesForm)"/>
+      </svg>
+      <div class="relative max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-brand font-semibold uppercase tracking-widest text-xs">Заявка за 30 секунд</p>
+          <h2 class="font-head text-2xl sm:text-3xl lg:text-4xl text-white mt-2">Вызвать мастера</h2>
+          <p class="text-gray-400 mt-3">Перезвоним за 2 минуты, уточним проблему и назовём вилку цены. Без «мастера на час» и исчезнувших звонков.</p>
+        </div>
+
+        <form id="callForm" class="mt-10 clip-card bg-graphite border border-graphite-light p-6 sm:p-8" novalidate>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="nameInput" class="block text-sm font-medium text-gray-300 mb-2">Ваше имя</label>
+              <input id="nameInput" name="name" type="text" autocomplete="name" placeholder="Иван"
+                     class="w-full min-h-[48px] bg-graphite-deep border border-graphite-mid px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand transition-colors">
+            </div>
+            <div>
+              <label for="phoneInput" class="block text-sm font-medium text-gray-300 mb-2">Телефон</label>
+              <input id="phoneInput" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"
+                     class="w-full min-h-[48px] bg-graphite-deep border border-graphite-mid px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand transition-colors"
+                     aria-describedby="phoneError">
+              <p id="phoneError" class="hidden mt-2 text-sm text-red-400" role="alert">Введите телефон не короче 10 цифр</p>
+            </div>
+          </div>
+          <div class="mt-5">
+            <label for="issueSelect" class="block text-sm font-medium text-gray-300 mb-2">Что случилось?</label>
+            <select id="issueSelect" name="issue"
+                    class="w-full min-h-[48px] bg-graphite-deep border border-graphite-mid px-4 py-3 text-white focus:outline-none focus:border-brand transition-colors">
+              <option value="leak">Течёт — нужно остановить</option>
+              <option value="clog">Засор трубы или унитаза</option>
+              <option value="install">Установить сантехнику</option>
+              <option value="boiler">Бойлер / водонагреватель</option>
+              <option value="heating">Отопление / радиаторы</option>
+              <option value="other">Другое — расскажу по телефону</option>
+            </select>
+          </div>
+          <div class="mt-5">
+            <label for="commentInput" class="block text-sm font-medium text-gray-300 mb-2">Комментарий <span class="text-gray-500">(необязательно)</span></label>
+            <textarea id="commentInput" name="comment" rows="3" placeholder="Например: свистит смеситель на кухне, вода тёплая"
+                      class="w-full bg-graphite-deep border border-graphite-mid px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand transition-colors resize-y"></textarea>
+          </div>
+          <button type="submit"
+                  class="mt-7 w-full sm:w-auto clip-btn bg-brand text-graphite font-head text-base px-8 py-4 min-h-[48px] hover:bg-brand-dark transition-colors">
+            ОТПРАВИТЬ ЗАЯВКУ
+          </button>
+          <p class="mt-4 text-xs text-gray-500">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Звоним только по делу.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======= ЭТАПЫ РАБОТЫ ======= -->
+    <section id="steps" class="scroll-mt-20 bg-graphite py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <p class="text-brand font-semibold uppercase tracking-widest text-xs">Порядок работы</p>
+        <h2 class="font-head text-2xl sm:text-3xl lg:text-4xl text-white mt-2">От звонка до гарантии — 4 шага</h2>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="relative clip-card bg-graphite-deep border border-graphite-light p-6">
+            <span class="font-head text-5xl text-brand/25 absolute right-4 top-3" aria-hidden="true">01</span>
+            <h3 class="font-head text-base text-white">Заявка</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Звонок или форма на сайте. Диспетчер уточняет адрес и характер поломки.</p>
+          </div>
+          <div class="relative clip-card bg-graphite-deep border border-graphite-light p-6">
+            <span class="font-head text-5xl text-brand/25 absolute right-4 top-3" aria-hidden="true">02</span>
+            <h3 class="font-head text-base text-white">Выезд за 40 минут</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Ближайшая бригада на районе. Мастер звонит за 20 минут до приезда.</p>
+          </div>
+          <div class="relative clip-card bg-graphite-deep border border-graphite-light p-6">
+            <span class="font-head text-5xl text-brand/25 absolute right-4 top-3" aria-hidden="true">03</span>
+            <h3 class="font-head text-base text-white">Смета до работ</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Осматриваем, называем фиксированную цену. Не устроила — разойдёмся без платежей.</p>
+          </div>
+          <div class="relative clip-card bg-graphite-deep border border-graphite-light p-6">
+            <span class="font-head text-5xl text-brand/25 absolute right-4 top-3" aria-hidden="true">04</span>
+            <h3 class="font-head text-base text-white">Ремонт и гарантия</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">Убираем за собой, выдаём чек и гарантию 2 года в договоре.</p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-3 text-sm">
+          <span class="clip-btn border border-graphite-mid px-4 py-2 text-gray-300">Опыт бригад от 8 лет</span>
+          <span class="clip-btn border border-graphite-mid px-4 py-2 text-gray-300">Более 12 000 выездов</span>
+          <span class="clip-btn border border-graphite-mid px-4 py-2 text-gray-300">Свой инструмент и лестницы</span>
+          <span class="clip-btn border border-graphite-mid px-4 py-2 text-gray-300">Работаем с управляющими компаниями</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ОТЗЫВЫ ======= -->
+    <section id="reviews" class="scroll-mt-20 bg-graphite-deep py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <p class="text-brand font-semibold uppercase tracking-widest text-xs">Отзывы клиентов</p>
+        <h2 class="font-head text-2xl sm:text-3xl lg:text-4xl text-white mt-2">Нам доверяют протечки</h2>
+
+        <div class="mt-10 grid md:grid-cols-3 gap-5">
+          <figure class="clip-card bg-graphite border border-graphite-light p-6">
+            <svg width="22" height="22" viewBox="0 0 22 22" class="text-brand" aria-hidden="true"><path d="M4 12V6h6v6c0 4-2 6-5 7l-1-2c2-1 3-2 3-5H4zm10 0V6h6v6c0 4-2 6-5 7l-1-2c2-1 3-2 3-5h-3z" fill="currentColor"/></svg>
+            <blockquote class="mt-3 text-sm text-gray-300 leading-relaxed">Ночью лопнул гибкий шланг под мойкой. Позвонила в 2:10, мастер был в 2:50. Поменял шланг и кран, счёт вышел на 2 300 ₽ — ровно как по телефону.</blockquote>
+            <figcaption class="mt-4 text-sm"><span class="text-white font-semibold">Марина К.</span> <span class="text-graphite-soft">· Марьино</span></figcaption>
+          </figure>
+          <figure class="clip-card bg-graphite border border-graphite-light p-6">
+            <svg width="22" height="22" viewBox="0 0 22 22" class="text-brand" aria-hidden="true"><path d="M4 12V6h6v6c0 4-2 6-5 7l-1-2c2-1 3-2 3-5H4zm10 0V6h6v6c0 4-2 6-5 7l-1-2c2-1 3-2 3-5h-3z" fill="currentColor"/></svg>
+            <blockquote class="mt-3 text-sm text-gray-300 leading-relaxed">Ставили инсталляцию и подвесной унитаз. Аккуратные, пылесосили, мусор вывезли. Через полгода чуть не капало — приехали в тот же день, гарантийно починили.</blockquote>
+            <figcaption class="mt-4 text-sm"><span class="text-white font-semibold">Дмитрий С.</span> <span class="text-graphite-soft">· Хамовники</span></figcaption>
+          </figure>
+          <figure class="clip-card bg-graphite border border-graphite-light p-6">
+            <svg width="22" height="22" viewBox="0 0 22 22" class="text-brand" aria-hidden="true"><path d="M4 12V6h6v6c0 4-2 6-5 7l-1-2c2-1 3-2 3-5H4zm10 0V6h6v6c0 4-2 6-5 7l-1-2c2-1 3-2 3-5h-3z" fill="currentColor"/></svg>
+            <blockquote class="mt-3 text-sm text-gray-300 leading-relaxed">Заказывали прочистку стояка в старом фонде. Приехали с гидродинамикой, прочистили два стояка, взяли разумные деньги. Теперь на обслуживания только их.</blockquote>
+            <figcaption class="mt-4 text-sm"><span class="text-white font-semibold">Ольга В.</span> <span class="text-graphite-soft">· Кузьминки</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= FAQ ======= -->
+    <section id="faq" class="scroll-mt-20 bg-graphite py-16 lg:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-brand font-semibold uppercase tracking-widest text-xs">Частые вопросы</p>
+        <h2 class="font-head text-2xl sm:text-3xl lg:text-4xl text-white mt-2">Отвечаем честно</h2>
+
+        <div class="mt-10 space-y-3" id="faqList">
+          <div class="faq-item clip-card bg-graphite-deep border border-graphite-light">
+            <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faqPanel1" id="faqBtn1">
+              <span class="font-head text-base text-white">Как быстро приедет мастер?</span>
+              <svg class="faq-chevron shrink-0 text-brand" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            </button>
+            <div id="faqPanel1" class="faq-panel" role="region" aria-labelledby="faqBtn1">
+              <p class="px-5 sm:px-6 pb-5 text-sm text-gray-400 leading-relaxed">По Москве — в среднем 40 минут с момента звонка. В ночное время и в пробки называем честное окно выезда, а не обещаем «через 15 минут» ради галочки.</p>
+            </div>
+          </div>
+
+          <div class="faq-item clip-card bg-graphite-deep border border-graphite-light">
+            <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faqPanel2" id="faqBtn2">
+              <span class="font-head text-base text-white">Может ли цена вырасти после работ?</span>
+              <svg class="faq-chevron shrink-0 text-brand" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            </button>
+            <div id="faqPanel2" class="faq-panel" role="region" aria-labelledby="faqBtn2">
+              <p class="px-5 sm:px-6 pb-5 text-sm text-gray-400 leading-relaxed">Нет. Мастер фиксирует стоимость в смете до начала работ. Если в процессе найдётся скрытая проблема (например, гнилая труба за плиткой), мы остановимся и согласуем новые условия письменно.</p>
+            </div>
+          </div>
+
+          <div class="faq-item clip-card bg-graphite-deep border border-graphite-light">
+            <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faqPanel3" id="faqBtn3">
+              <span class="font-head text-base text-white">Какая гарантия на работы?</span>
+              <svg class="faq-chevron shrink-0 text-brand" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            </button>
+            <div id="faqPanel3" class="faq-panel" role="region" aria-labelledby="faqBtn3">
+              <p class="px-5 sm:px-6 pb-5 text-sm text-gray-400 leading-relaxed">2 года на все сантехнические работы, гарантия вписывается в договор и чек. Если что-то потекло по нашей вине — приедем и исправим бесплатно, даже в выходные.</p>
+            </div>
+          </div>
+
+          <div class="faq-item clip-card bg-graphite-deep border border-graphite-light">
+            <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faqPanel4" id="faqBtn4">
+              <span class="font-head text-base text-white">Работаете ли вы с управляющими компаниями?</span>
+              <svg class="faq-chevron shrink-0 text-brand" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            </button>
+            <div id="faqPanel4" class="faq-panel" role="region" aria-labelledby="faqBtn4">
+              <p class="px-5 sm:px-6 pb-5 text-sm text-gray-400 leading-relaxed">Да, обслуживаем аварийные заявки в ЖК и ТСЖ по договору: плановые осмотры, прочистка стояков, дежурство в ночь. Оплата по безналу, документы в порядке.</p>
+            </div>
+          </div>
+
+          <div class="faq-item clip-card bg-graphite-deep border border-graphite-light">
+            <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-5 text-left min-h-[48px]" aria-expanded="false" aria-controls="faqPanel5" id="faqBtn5">
+              <span class="font-head text-base text-white">Нужно ли покупать материалы заранее?</span>
+              <svg class="faq-chevron shrink-0 text-brand" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            </button>
+            <div id="faqPanel5" class="faq-panel" role="region" aria-labelledby="faqBtn5">
+              <p class="px-5 sm:px-6 pb-5 text-sm text-gray-400 leading-relaxed">Нет. У мастеров есть ходовые позиции: смесители, шланги, гибкие подводки, картриджи, сифоны. Если нужен ваш материал — мастер подскажет, что купить, и проверит при установке.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CTA-БАННЕР ======= -->
+    <section class="bg-brand relative overflow-hidden" aria-label="Призыв к действию">
+      <svg class="absolute inset-0 w-full h-full opacity-10" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <pattern id="stripesCta" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="12" height="32" fill="#111827"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#stripesCta)"/>
+      </svg>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-12 lg:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h2 class="font-head text-2xl sm:text-3xl text-graphite leading-tight">Воду обещаем закрыть,<br>цену — не поднимать</h2>
+          <p class="text-graphite/80 font-medium mt-2">Аварийная бригада на связи круглосуточно. Москва и ближнее Подмосковье.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+          <a href="tel:+74950004567" class="clip-btn bg-graphite text-brand font-head px-7 py-4 text-center hover:bg-graphite-light transition-colors inline-flex items-center justify-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h4l2 5-2.5 1.5a11 11 0 0 0 4 4L12 11l5 2v4h-2C8.7 17 3 11.3 3 5V3z" fill="currentColor"/></svg>
+            +7 (495) 000-45-67
+          </a>
+          <a href="#call" class="clip-btn border-2 border-graphite text-graphite font-head px-7 py-4 text-center hover:bg-graphite hover:text-brand transition-colors inline-flex items-center justify-center">
+            ОСТАВИТЬ ЗАЯВКУ
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= ФУТЕР ======= -->
+  <footer id="contacts" class="scroll-mt-20 bg-graphite-deep border-t border-graphite-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <p class="font-head text-lg text-white">Мастер<span class="text-brand">+</span></p>
+        <p class="text-sm text-gray-400 mt-3 leading-relaxed">Сантехника «Мастер+» — аварийно-ремонтная служба в Москве. Работаем с 2014 года.</p>
+      </div>
+      <div>
+        <p class="font-head text-sm text-white uppercase tracking-wide">Контакты</p>
+        <ul class="mt-3 space-y-2 text-sm text-gray-400">
+          <li><a href="tel:+74950004567" class="hover:text-brand transition-colors py-1 inline-block">+7 (495) 000-45-67</a></li>
+          <li><a href="mailto:zakaz@masterplus-demo.ru" class="hover:text-brand transition-colors py-1 inline-block">zakaz@masterplus-demo.ru</a></li>
+          <li class="py-1">Москва, ул. Промышленная, 12, офис 4</li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-head text-sm text-white uppercase tracking-wide">Режим работы</p>
+        <ul class="mt-3 space-y-2 text-sm text-gray-400">
+          <li class="py-1">Аварийная служба: 24/7</li>
+          <li class="py-1">Плановые работы: 8:00–22:00</li>
+          <li class="py-1">Выезд по Москве и МО до 30 км</li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-head text-sm text-white uppercase tracking-wide">Разделы</p>
+        <ul class="mt-3 space-y-2 text-sm text-gray-400">
+          <li><a href="#services" class="hover:text-brand transition-colors py-1 inline-block">Услуги</a></li>
+          <li><a href="#prices" class="hover:text-brand transition-colors py-1 inline-block">Цены</a></li>
+          <li><a href="#faq" class="hover:text-brand transition-colors py-1 inline-block">Вопросы</a></li>
+          <li><a href="#call" class="hover:text-brand transition-colors py-1 inline-block">Вызвать мастера</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-graphite-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+        <p>© 2026 Сантехника «Мастер+». Демонстрационный сайт-пример. Все данные вымышленные.</p>
+        <p>Сделано студией портфолио · графит + жёлтый</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======= ТОСТ ======= -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md clip-btn bg-brand text-graphite font-medium text-sm px-5 py-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)]" role="status" aria-live="polite">
+    Демонстрационный режим: реальная заявка уйдёт владельцу студии
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Мобильное бургер-меню ---------- */
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var iconBurger = document.getElementById('iconBurger');
+      var iconClose = document.getElementById('iconClose');
+
+      function toggleMenu(forceClose) {
+        var isOpen = forceClose ? false : mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconBurger.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      }
+
+      menuBtn.addEventListener('click', function () { toggleMenu(false); });
+      document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () { toggleMenu(true); });
+      });
+
+      /* ---------- FAQ-аккордеон ---------- */
+      var faqButtons = document.querySelectorAll('.faq-btn');
+      faqButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          var panel = document.getElementById(btn.getAttribute('aria-controls'));
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+
+          faqButtons.forEach(function (other) {
+            if (other === btn) return;
+            other.setAttribute('aria-expanded', 'false');
+            other.closest('.faq-item').classList.remove('faq-open');
+            document.getElementById(other.getAttribute('aria-controls')).style.maxHeight = '0px';
+          });
+
+          btn.setAttribute('aria-expanded', String(!expanded));
+          item.classList.toggle('faq-open', !expanded);
+          panel.style.maxHeight = expanded ? '0px' : panel.scrollHeight + 'px';
+        });
+      });
+
+      /* ---------- Форма вызова мастера ---------- */
+      var form = document.getElementById('callForm');
+      var nameInput = document.getElementById('nameInput');
+      var phoneInput = document.getElementById('phoneInput');
+      var phoneError = document.getElementById('phoneError');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function phoneDigits(value) {
+        return (value.match(/\d/g) || []).length;
+      }
+
+      function showPhoneError(message) {
+        phoneError.textContent = message;
+        phoneError.classList.remove('hidden');
+        phoneInput.classList.add('border-red-500');
+        phoneInput.setAttribute('aria-invalid', 'true');
+      }
+
+      function hidePhoneError() {
+        phoneError.classList.add('hidden');
+        phoneInput.classList.remove('border-red-500');
+        phoneInput.removeAttribute('aria-invalid');
+      }
+
+      phoneInput.addEventListener('input', function () {
+        if (!phoneError.classList.contains('hidden') && phoneDigits(phoneInput.value) >= 10) {
+          hidePhoneError();
+        }
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var valid = true;
+
+        if (nameInput.value.trim().length < 2) {
+          nameInput.classList.add('border-red-500');
+          nameInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          nameInput.classList.remove('border-red-500');
+          nameInput.removeAttribute('aria-invalid');
+        }
+
+        if (phoneDigits(phoneInput.value) < 10) {
+          showPhoneError('Введите телефон не короче 10 цифр');
+          valid = false;
+        } else {
+          hidePhoneError();
+        }
+
+        if (!valid) {
+          (nameInput.value.trim().length < 2 ? nameInput : phoneInput).focus();
+          return;
+        }
+
+        form.reset();
+        hidePhoneError();
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 4500);
+      });
+    })();
+  </script>
+</body>
+</html>

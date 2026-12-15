@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фитнес-клуб «Атлет» в Москве — абонементы от 2 900 ₽, пробное занятие бесплатно</title>
+<meta name="description" content="Сетевой фитнес-клуб «Атлет» в Москве: зал 2 400 м², олимпийские тренеры, групповые программы и CrossFit. Калькулятор абонемента, расписание и бесплатное пробное занятие.">
+<meta property="og:title" content="Фитнес-клуб «Атлет» — тренируйся на результат в Москве">
+<meta property="og:description" content="Зал 2 400 м² в центре Москвы, абонементы от 2 900 ₽/мес, пробное занятие бесплатно. Собственное расписание и калькулятор стоимости.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpath d='M14 26h6v12h-6zM44 26h6v12h-6zM20 22h4v20h-4zM40 22h4v20h-4zM24 29h16v6H24z' fill='%23a3e635'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#09090b',
+        coal: '#131316',
+        steel: '#1e1e23',
+        line: '#2c2c33',
+        lime: '#a3e635',
+        limedim: '#84cc16',
+        fog: '#a1a1aa',
+        snow: '#f4f4f5'
+      },
+      fontFamily: {
+        display: ['Oswald', 'sans-serif'],
+        body: ['Inter', 'sans-serif']
+      },
+      letterSpacing: {
+        widest2: '0.22em'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, sans-serif; background: #09090b; }
+  .font-display { font-family: Oswald, sans-serif; }
+  .huge-num { font-family: Oswald, sans-serif; font-weight: 700; line-height: 0.9; letter-spacing: -0.01em; }
+  .clip-card { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+  .clip-btn { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+  .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .faq-body > div { overflow: hidden; }
+  .faq-item[data-open="true"] .faq-body { grid-template-rows: 1fr; }
+  .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+  .faq-chevron { transition: transform .3s ease; }
+  .toast { transition: transform .3s ease, opacity .3s ease; }
+  input, select { color-scheme: dark; }
+  ::selection { background: #a3e635; color: #09090b; }
+</style>
+</head>
+<body class="bg-ink text-snow antialiased overflow-x-hidden">
+
+<!-- ШАПКА -->
+<header class="sticky top-0 z-50 bg-ink/90 backdrop-blur border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <a href="#top" class="flex items-center gap-2 shrink-0">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#a3e635"/><path d="M14 26h6v12h-6zM44 26h6v12h-6zM20 22h4v20h-4zM40 22h4v20h-4zM24 29h16v6H24z" fill="#09090b"/></svg>
+      <span class="font-display font-semibold text-xl uppercase tracking-wider">Атлет</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-fog" aria-label="Основная навигация">
+      <a href="#uslugi" class="hover:text-lime transition-colors min-h-[44px] inline-flex items-center">Зал</a>
+      <a href="#kalkulyator" class="hover:text-lime transition-colors min-h-[44px] inline-flex items-center">Абонемент</a>
+      <a href="#raspisanie" class="hover:text-lime transition-colors min-h-[44px] inline-flex items-center">Расписание</a>
+      <a href="#otzyvy" class="hover:text-lime transition-colors min-h-[44px] inline-flex items-center">Отзывы</a>
+      <a href="#faq" class="hover:text-lime transition-colors min-h-[44px] inline-flex items-center">Вопросы</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#probnaya" class="hidden sm:inline-flex clip-btn bg-lime text-ink font-display font-semibold uppercase tracking-wider text-sm px-5 py-3 hover:bg-limedim transition-colors min-h-[44px] items-center">Пробное — 0 ₽</a>
+      <button id="burger" class="md:hidden inline-flex items-center justify-center w-11 h-11 border border-line rounded-sm" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path id="burger-icon" d="M4 7h16M4 12h16M4 17h16" stroke="#a3e635" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-ink">
+    <nav class="px-4 py-4 flex flex-col gap-1 text-base font-medium" aria-label="Мобильная навигация">
+      <a href="#uslugi" class="mobile-link py-3 border-b border-line/60 text-fog hover:text-lime">Зал и направления</a>
+      <a href="#kalkulyator" class="mobile-link py-3 border-b border-line/60 text-fog hover:text-lime">Калькулятор абонемента</a>
+      <a href="#raspisanie" class="mobile-link py-3 border-b border-line/60 text-fog hover:text-lime">Расписание</a>
+      <a href="#otzyvy" class="mobile-link py-3 border-b border-line/60 text-fog hover:text-lime">Отзывы</a>
+      <a href="#faq" class="mobile-link py-3 border-b border-line/60 text-fog hover:text-lime">Вопросы</a>
+      <a href="#probnaya" class="mobile-link clip-btn bg-lime text-ink font-display font-semibold uppercase tracking-wider text-sm px-5 py-3 mt-3 text-center">Пробное — 0 ₽</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ГЕРОЙ -->
+<section class="relative min-h-[calc(100svh-64px)] flex items-center overflow-hidden border-b border-line">
+  <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+        <path d="M72 0H0v72" fill="none" stroke="#1e1e23" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1440" height="900" fill="url(#grid)"/>
+    <g stroke="#a3e635" stroke-width="3" opacity="0.5">
+      <path d="M1080 160h280M1080 220h180M1080 280h120"/>
+    </g>
+    <g fill="#1e1e23">
+      <circle cx="1180" cy="620" r="180"/>
+    </g>
+    <g stroke="#2c2c33" stroke-width="2" fill="none">
+      <circle cx="1180" cy="620" r="240"/>
+      <circle cx="1180" cy="620" r="300"/>
+    </g>
+    <g fill="#a3e635">
+      <rect x="120" y="700" width="10" height="60"/>
+      <rect x="140" y="680" width="10" height="80"/>
+      <rect x="160" y="655" width="10" height="105"/>
+      <rect x="180" y="690" width="10" height="70"/>
+    </g>
+  </svg>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 w-full">
+    <p class="text-lime font-semibold uppercase tracking-widest2 text-xs sm:text-sm mb-6">Фитнес-клуб · Москва · с 2014 года</p>
+    <h1 class="font-display font-bold uppercase leading-[0.92] text-[clamp(3rem,11vw,9.5rem)]">
+      Сила<br><span class="text-lime">в темпе</span><br>города
+    </h1>
+    <p class="mt-8 max-w-xl text-fog text-base sm:text-lg leading-relaxed">
+      2 400 м² железа, света и воздуха в 5 минутах от метро «Таганская». Тренируйся по утрам до работы,
+      по вечерам после — клуб работает с 06:00 до 24:00 без выходных.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a href="#probnaya" class="clip-btn bg-lime text-ink font-display font-semibold uppercase tracking-wider px-8 py-4 text-base hover:bg-limedim transition-colors min-h-[52px] inline-flex items-center">Записаться на пробное</a>
+      <a href="#kalkulyator" class="clip-btn border border-line text-snow font-display font-semibold uppercase tracking-wider px-8 py-4 text-base hover:border-lime hover:text-lime transition-colors min-h-[52px] inline-flex items-center">Посчитать абонемент</a>
+    </div>
+    <dl class="mt-16 grid grid-cols-3 gap-6 max-w-2xl">
+      <div class="border-l-2 border-lime pl-4">
+        <dt class="text-fog text-xs uppercase tracking-wider order-2">посетителей в месяц</dt>
+        <dd class="huge-num text-4xl sm:text-6xl">4 200</dd>
+      </div>
+      <div class="border-l-2 border-lime pl-4">
+        <dt class="text-fog text-xs uppercase tracking-wider">тренеров в штате</dt>
+        <dd class="huge-num text-4xl sm:text-6xl">28</dd>
+      </div>
+      <div class="border-l-2 border-lime pl-4">
+        <dt class="text-fog text-xs uppercase tracking-wider">направлений</dt>
+        <dd class="huge-num text-4xl sm:text-6xl">14</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="uslugi" class="py-20 sm:py-28 border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-end justify-between gap-6 mb-12">
+      <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-none">Зал<br><span class="text-lime">и направления</span></h2>
+      <p class="hidden sm:block text-fog max-w-xs text-sm leading-relaxed">Один абонемент — всё направление: от силовой зоны до йоги с видом на город.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <article class="clip-card bg-coal border border-line p-7 hover:border-lime transition-colors group">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 20h6v8H8zM34 20h6v8h-6zM14 15h5v18h-5zM29 15h5v18h-5zM19 22h10v4H19z" fill="#a3e635"/></svg>
+        <h3 class="font-display font-semibold uppercase text-2xl mt-5 group-hover:text-lime transition-colors">Тренажёрный зал</h3>
+        <p class="text-fog text-sm leading-relaxed mt-3">60+ машин Technogym и Hammer, свободные веса до 60 кг, три стойки для приседа и рамы для становой.</p>
+        <p class="mt-5 font-display uppercase tracking-wider text-sm"><span class="text-lime huge-num text-3xl mr-1">от 2 900 ₽</span><span class="text-fog">/ мес</span></p>
+      </article>
+      <article class="clip-card bg-coal border border-line p-7 hover:border-lime transition-colors group">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 6l4 8h-8l4-8zM16 42l5-14h6l5 14h-5l-3-9-3 9h-5z" fill="#a3e635"/><circle cx="24" cy="20" r="5" fill="none" stroke="#a3e635" stroke-width="2"/></svg>
+        <h3 class="font-display font-semibold uppercase text-2xl mt-5 group-hover:text-lime transition-colors">Групповые программы</h3>
+        <p class="text-fog text-sm leading-relaxed mt-3">Cycle- 사이кл, силовая Barre, стретчинг и функциональный тренинг — 40 слотов в неделю в двух залах.</p>
+        <p class="mt-5 font-display uppercase tracking-wider text-sm"><span class="text-lime huge-num text-3xl mr-1">350 ₽</span><span class="text-fog">/ занятие</span></p>
+      </article>
+      <article class="clip-card bg-coal border border-line p-7 hover:border-lime transition-colors group">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="22" width="28" height="5" rx="2" fill="#a3e635"/><rect x="6" y="16" width="6" height="17" rx="2" fill="#a3e635"/><rect x="36" y="16" width="6" height="17" rx="2" fill="#a3e635"/><rect x="13" y="19" width="4" height="11" rx="1" fill="#a3e635" opacity=".6"/><rect x="31" y="19" width="4" height="11" rx="1" fill="#a3e635" opacity=".6"/></svg>
+        <h3 class="font-display font-semibold uppercase text-2xl mt-5 group-hover:text-lime transition-colors">CrossFit-бокс</h3>
+        <p class="text-fog text-sm leading-relaxed mt-3">Отдельный зал 400 м²: раки, канаты, гребли,прыжки на тумбу. Группы по уровням — от новичка до competitive.</p>
+        <p class="mt-5 font-display uppercase tracking-wider text-sm"><span class="text-lime huge-num text-3xl mr-1">от 5 400 ₽</span><span class="text-fog">/ мес</span></p>
+      </article>
+      <article class="clip-card bg-coal border border-line p-7 hover:border-lime transition-colors group">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 8c6 6 10 10 10 17a10 10 0 0 1-20 0c0-7 4-11 10-17z" fill="none" stroke="#a3e635" stroke-width="2.5"/><path d="M24 36a6 6 0 0 1-6-6c0-3 2-5 6-9 4 4 6 6 6 9a6 6 0 0 1-6 6z" fill="#a3e635"/></svg>
+        <h3 class="font-display font-semibold uppercase text-2xl mt-5 group-hover:text-lime transition-colors">Сауна и восстановление</h3>
+        <p class="text-fog text-sm leading-relaxed mt-3">Финская сауна, хаммам и ледяной купел входят в гостевые и годовые абонементы — восстановление без доплат.</p>
+        <p class="mt-5 font-display uppercase tracking-wider text-sm"><span class="text-lime huge-num text-3xl mr-1">включено</span></p>
+      </article>
+      <article class="clip-card bg-coal border border-line p-7 hover:border-lime transition-colors group">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="14" r="6" fill="none" stroke="#a3e635" stroke-width="2.5"/><path d="M12 42c1-10 5-16 12-16s11 6 12 16" fill="none" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3 class="font-display font-semibold uppercase text-2xl mt-5 group-hover:text-lime transition-colors">Персональный тренинг</h3>
+        <p class="text-fog text-sm leading-relaxed mt-3">Составим план, ведём технику и держим прогресс в приложении клуба. Первый персональный — бесплатно.</p>
+        <p class="mt-5 font-display uppercase tracking-wider text-sm"><span class="text-lime huge-num text-3xl mr-1">от 2 400 ₽</span><span class="text-fog">/ тренировка</span></p>
+      </article>
+      <article class="clip-card bg-coal border border-line p-7 hover:border-lime transition-colors group">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 34l8-10 6 6 8-14 10 18" fill="none" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="24" r="2.5" fill="#a3e635"/><circle cx="30" cy="16" r="2.5" fill="#a3e635"/></svg>
+        <h3 class="font-display font-semibold uppercase text-2xl mt-5 group-hover:text-lime transition-colors">Анализ композиции тела</h3>
+        <p class="text-fog text-sm leading-relaxed mt-3">InBody-диагностика раз в месяц для всех абонентов: вес, жир, мышцы — и корректировка плана тренировок.</p>
+        <p class="mt-5 font-display uppercase tracking-wider text-sm"><span class="text-lime huge-num text-3xl mr-1">900 ₽</span><span class="text-fog">/ замер</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section id="kalkulyator" class="py-20 sm:py-28 border-b border-line bg-coal/40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-start">
+    <div>
+      <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-none">Калькулятор<br><span class="text-lime">абонемента</span></h2>
+      <p class="text-fog mt-6 max-w-md leading-relaxed">Выбери срок и количество тренировок в неделю — посчитаем стоимость месяца и скидку за длинный абонемент. Без скрытых пунктов: вступительный взнос — 0 ₽.</p>
+      <div class="mt-10">
+        <p class="font-display uppercase tracking-widest2 text-sm text-fog mb-4">01 · Срок абонемента</p>
+        <div class="grid grid-cols-4 gap-2" role="group" aria-label="Срок абонемента">
+          <button type="button" data-period="1" class="period-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">1 мес</button>
+          <button type="button" data-period="3" class="period-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">3 мес</button>
+          <button type="button" data-period="6" class="period-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">6 мес</button>
+          <button type="button" data-period="12" class="period-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">12 мес</button>
+        </div>
+      </div>
+      <div class="mt-10">
+        <p class="font-display uppercase tracking-widest2 text-sm text-fog mb-4">02 · Посещений в неделю</p>
+        <div class="grid grid-cols-5 gap-2" role="group" aria-label="Количество посещений в неделю">
+          <button type="button" data-freq="2" class="freq-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">2</button>
+          <button type="button" data-freq="3" class="freq-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">3</button>
+          <button type="button" data-freq="4" class="freq-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">4</button>
+          <button type="button" data-freq="5" class="freq-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">5</button>
+          <button type="button" data-freq="7" class="freq-btn clip-btn min-h-[52px] font-display uppercase tracking-wider text-sm border border-line hover:border-lime transition-colors bg-steel" aria-pressed="false">7</button>
+        </div>
+      </div>
+      <p id="calc-hint" class="mt-6 text-sm text-fog">Выбери срок и частоту — цена появится справа.</p>
+    </div>
+    <div class="clip-card bg-ink border border-lime/40 p-8 sm:p-10 relative overflow-hidden">
+      <svg class="absolute -right-8 -top-8 opacity-10" width="200" height="200" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 20h6v8H8zM34 20h6v8h-6zM14 15h5v18h-5zM29 15h5v18h-5zM19 22h10v4H19z" fill="#a3e635"/></svg>
+      <p class="font-display uppercase tracking-widest2 text-sm text-fog">Твой абонемент</p>
+      <p class="huge-num text-6xl sm:text-7xl mt-4 text-lime"><span id="calc-price">—</span></p>
+      <p class="text-fog text-sm mt-2" id="calc-price-note">за весь период</p>
+      <ul class="mt-8 space-y-3 text-sm border-t border-line pt-6">
+        <li class="flex justify-between"><span class="text-fog">Срок</span><span id="calc-period-val" class="font-semibold">—</span></li>
+        <li class="flex justify-between"><span class="text-fog">Тренировок в неделю</span><span id="calc-freq-val" class="font-semibold">—</span></li>
+        <li class="flex justify-between"><span class="text-fog">Стоимость месяца</span><span id="calc-month-val" class="font-semibold">—</span></li>
+        <li class="flex justify-between"><span class="text-fog">Скидка за срок</span><span id="calc-discount-val" class="font-semibold text-lime">—</span></li>
+        <li class="flex justify-between"><span class="text-fog">Цена одной тренировки</span><span id="calc-per-visit" class="font-semibold">—</span></li>
+      </ul>
+      <a href="#probnaya" class="clip-btn mt-8 w-full bg-lime text-ink font-display font-semibold uppercase tracking-wider px-6 py-4 text-center hover:bg-limedim transition-colors min-h-[52px] inline-block">Забрать этот тариф</a>
+    </div>
+  </div>
+</section>
+
+<!-- РАСПИСАНИЕ -->
+<section id="raspisanie" class="py-20 sm:py-28 border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-none mb-10">Расписание<br><span class="text-lime">групповых программ</span></h2>
+    <div class="flex gap-2 mb-8" role="tablist" aria-label="Тип дней">
+      <button type="button" id="tab-weekdays" class="tab-btn clip-btn font-display uppercase tracking-wider text-sm px-6 py-3 border border-line bg-steel min-h-[44px]" role="tab" aria-selected="true" aria-controls="panel-schedule">Будни</button>
+      <button type="button" id="tab-weekends" class="tab-btn clip-btn font-display uppercase tracking-wider text-sm px-6 py-3 border border-line bg-steel text-fog min-h-[44px]" role="tab" aria-selected="false" aria-controls="panel-schedule">Выходные</button>
+    </div>
+    <div id="panel-schedule" role="tabpanel" aria-labelledby="tab-weekdays" class="grid md:grid-cols-2 gap-px bg-line border border-line">
+      <div class="bg-ink p-5 flex items-baseline justify-between gap-4">
+        <div><p class="font-display font-semibold uppercase text-lg">07:00 · Утренний цикл</p><p class="text-fog text-sm mt-1">Cycle-зал · Ирина Соколова</p></div>
+        <span class="text-lime font-display text-sm uppercase tracking-wider shrink-0">45 мин</span>
+      </div>
+      <div class="bg-ink p-5 flex items-baseline justify-between gap-4">
+        <div><p class="font-display font-semibold uppercase text-lg">12:30 · Экспресс-сила</p><p class="text-fog text-sm mt-1">Зал свободных весов · Павел Дёмин</p></div>
+        <span class="text-lime font-display text-sm uppercase tracking-wider shrink-0">40 мин</span>
+      </div>
+      <div class="bg-ink p-5 flex items-baseline justify-between gap-4">
+        <div><p class="font-display font-semibold uppercase text-lg">18:30 · Func-30</p><p class="text-fog text-sm mt-1">Функциональный зал · Артём Гусев</p></div>
+        <span class="text-lime font-display text-sm uppercase tracking-wider shrink-0">55 мин</span>
+      </div>
+      <div class="bg-ink p-5 flex items-baseline justify-between gap-4">
+        <div><p class="font-display font-semibold uppercase text-lg">20:00 · Стретчинг</p><p class="text-fog text-sm mt-1">Йога-зал · Мария Ланская</p></div>
+        <span class="text-lime font-display text-sm uppercase tracking-wider shrink-0">60 мин</span>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-fog">Полное расписание на неделю — в приложении клуба и на стойке информации.</p>
+  </div>
+</section>
+
+<!-- ЭТАПЫ -->
+<section class="py-20 sm:py-28 border-b border-line bg-coal/40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-none mb-14">Путь новичка<br><span class="text-lime">за 4 шага</span></h2>
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <li class="border-t-2 border-lime pt-5">
+        <p class="huge-num text-5xl text-line" style="-webkit-text-stroke:1px #a3e635; color:transparent;">01</p>
+        <h3 class="font-display font-semibold uppercase text-xl mt-4">Пробное занятие</h3>
+        <p class="text-fog text-sm leading-relaxed mt-2">Бесплатно: экскурсия по залу, InBody-замер и вводная тренировка с тренером.</p>
+      </li>
+      <li class="border-t-2 border-lime pt-5">
+        <p class="huge-num text-5xl" style="-webkit-text-stroke:1px #a3e635; color:transparent;">02</p>
+        <h3 class="font-display font-semibold uppercase text-xl mt-4">План тренировок</h3>
+        <p class="text-fog text-sm leading-relaxed mt-2">Тренер собирает программу под твою цель и график — в приложении клуба.</p>
+      </li>
+      <li class="border-t-2 border-lime pt-5">
+        <p class="huge-num text-5xl" style="-webkit-text-stroke:1px #a3e635; color:transparent;">03</p>
+        <h3 class="font-display font-semibold uppercase text-xl mt-4">Абонемент</h3>
+        <p class="text-fog text-sm leading-relaxed mt-2">Оплата картой или частями на 4 платежа без переплаты. Заморозка — 14 дней в год.</p>
+      </li>
+      <li class="border-t-2 border-lime pt-5">
+        <p class="huge-num text-5xl" style="-webkit-text-stroke:1px #a3e635; color:transparent;">04</p>
+        <h3 class="font-display font-semibold uppercase text-xl mt-4">Результат</h3>
+        <p class="text-fog text-sm leading-relaxed mt-2">Каждый месяц — контрольный замер композиции тела. Средний плюс клуба: −4,2 кг жира за 6 мес.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section id="otzyvy" class="py-20 sm:py-28 border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-none mb-12">Отзывы <span class="text-lime">без цензуры</span></h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <figure class="clip-card bg-coal border border-line p-7">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12V7h5v5c0 4-2 6-5 6v-2c1.5-.5 2.5-1.5 2.5-3H5zM14 12V7h5v5c0 4-2 6-5 6v-2c1.5-.5 2.5-1.5 2.5-3H14z" fill="#a3e635"/></svg>
+        <blockquote class="mt-4 text-sm leading-relaxed">Пришла с тревожной мыслью «зал — не моё». Тренер на пробном не загрузил, а дал задачу на месяц. Через полгода жму 60 кг и хожу на цикл по средам.</blockquote>
+        <figcaption class="mt-5 text-sm"><span class="font-semibold">Ксения В.</span> <span class="text-fog">· 8 месяцев в клубе</span></figcaption>
+      </figure>
+      <figure class="clip-card bg-coal border border-line p-7">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12V7h5v5c0 4-2 6-5 6v-2c1.5-.5 2.5-1.5 2.5-3H5zM14 12V7h5v5c0 4-2 6-5 6v-2c1.5-.5 2.5-1.5 2.5-3H14z" fill="#a3e635"/></svg>
+        <blockquote class="mt-4 text-sm leading-relaxed">Работаю в три смены, ценил только круглые часы работы. Здесь реально 06:00–24:00, в 6 утра зал пустой и это законно. Сауна после — единственная причина не бросить.</blockquote>
+        <figcaption class="mt-5 text-sm"><span class="font-semibold">Дмитрий К.</span> <span class="text-fog">· 2 года в клубе</span></figcaption>
+      </figure>
+      <figure class="clip-card bg-coal border border-line p-7">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12V7h5v5c0 4-2 6-5 6v-2c1.5-.5 2.5-1.5 2.5-3H5zM14 12V7h5v5c0 4-2 6-5 6v-2c1.5-.5 2.5-1.5 2.5-3H14z" fill="#a3e635"/></svg>
+        <blockquote class="mt-4 text-sm leading-relaxed">Взял годовой с заморозкой на отпуск — оформили за 10 минут через приложение. CrossFit-группа новичков спасла от дивана, спринт по 100 метрам больше не пугает.</blockquote>
+        <figcaption class="mt-5 text-sm"><span class="font-semibold">Никита С.</span> <span class="text-fog">· годовой абонемент</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 sm:py-28 border-b border-line bg-coal/40">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-none mb-12">Частые <span class="text-lime">вопросы</span></h2>
+    <div class="divide-y divide-line border-y border-line">
+      <div class="faq-item" data-open="false">
+        <h3><button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left min-h-[52px]" aria-expanded="false" aria-controls="faq-a1">
+          <span class="font-display font-semibold uppercase text-lg tracking-wide">Что входит в пробное занятие?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button></h3>
+        <div class="faq-body" id="faq-a1" role="region"><div><p class="pb-5 text-fog text-sm leading-relaxed">Экскурсию по залу, замер композиции тела InBody, вводную тренировку 40 минут с тренером и план на первый месяц. Ничего покупать не нужно — решение примешь после.</p></div></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3><button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left min-h-[52px]" aria-expanded="false" aria-controls="faq-a2">
+          <span class="font-display font-semibold uppercase text-lg tracking-wide">Можно ли заморозить абонемент?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button></h3>
+        <div class="faq-body" id="faq-a2" role="region"><div><p class="pb-5 text-fog text-sm leading-relaxed">Да: 14 дней в год на абонементах от 3 месяцев — бесплатно, по болезни — до 30 дней по справке. Заморозка оформляется в приложении за пару минут.</p></div></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3><button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left min-h-[52px]" aria-expanded="false" aria-controls="faq-a3">
+          <span class="font-display font-semibold uppercase text-lg tracking-wide">Есть ли парковка и душ?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button></h3>
+        <div class="faq-body" id="faq-a3" role="region"><div><p class="pb-5 text-fog text-sm leading-relaxed">Подземная парковка на 40 мест для клиентов (первые 2 часа бесплатно), 24 душевых комнаты с феном и гель для душа в зале. Полотенца — бесплатно при годовых абонементах.</p></div></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3><button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left min-h-[52px]" aria-expanded="false" aria-controls="faq-a4">
+          <span class="font-display font-semibold uppercase text-lg tracking-wide">Подойдёт ли клуб новичку?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button></h3>
+        <div class="faq-body" id="faq-a4" role="region"><div><p class="pb-5 text-fog text-sm leading-relaxed">Более половины клиентов приходят «с нуля». На старте — бесплатная вводная тренировка, в первом месяце чат куратора в приложении и отдельные группы для новичков в групповых программах.</p></div></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3><button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left min-h-[52px]" aria-expanded="false" aria-controls="faq-a5">
+          <span class="font-display font-semibold uppercase text-lg tracking-wide">Как отменить или перенести запись на групповое?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button></h3>
+        <div class="faq-body" id="faq-a5" role="region"><div><p class="pb-5 text-fog text-sm leading-relaxed">Через приложение не позже чем за 2 часа до старта — слот уходит в лист ожидания другим. Опоздал — тренер впустит, если класс не на пике нагрузки.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA-БАННЕР + ФОРМА -->
+<section id="probnaya" class="py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="clip-card bg-lime text-ink p-8 sm:p-14 relative overflow-hidden">
+      <svg class="absolute right-0 bottom-0 opacity-15 hidden sm:block" width="320" height="200" viewBox="0 0 320 200" aria-hidden="true"><path d="M0 200L60 90l40 50 60-110 50 90 40-40 70 120z" fill="#09090b"/></svg>
+      <div class="grid lg:grid-cols-2 gap-10 items-center relative">
+        <div>
+          <p class="font-display font-bold uppercase text-4xl sm:text-5xl leading-[0.95]">Первая тренировка —<br>бесплатно. Всегда.</p>
+          <p class="mt-5 text-ink/80 max-w-md leading-relaxed">Оставь номер — администратор подберёт время, проведёт экскурсию и запишет на вводную тренировку с тренером. Без предоплаты и навязчивых звонков.</p>
+          <ul class="mt-6 space-y-2 text-sm font-medium">
+            <li class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" stroke="#09090b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Замер InBody в подарок</li>
+            <li class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" stroke="#09090b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Персональный тренер на вводной — 0 ₽</li>
+            <li class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" stroke="#09090b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ответим в течение 15 минут с 08:00 до 22:00</li>
+          </ul>
+        </div>
+        <form id="trial-form" class="bg-ink text-snow p-6 sm:p-8 clip-card" novalidate>
+          <p class="font-display font-semibold uppercase text-2xl">Запись на пробное</p>
+          <div class="mt-6">
+            <label for="trial-name" class="block text-sm text-fog mb-2">Имя</label>
+            <input id="trial-name" name="name" type="text" autocomplete="name" placeholder="Как к тебе обращаться" class="w-full bg-coal border border-line rounded-sm px-4 py-3 text-snow placeholder:text-fog/60 focus:border-lime focus:outline-none min-h-[48px]">
+            <p class="text-red-400 text-xs mt-1 hidden" id="trial-name-error">Укажи имя — хотя бы два символа.</p>
+          </div>
+          <div class="mt-4">
+            <label for="trial-phone" class="block text-sm text-fog mb-2">Телефон</label>
+            <input id="trial-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="w-full bg-coal border border-line rounded-sm px-4 py-3 text-snow placeholder:text-fog/60 focus:border-lime focus:outline-none min-h-[48px]" aria-describedby="trial-phone-error">
+            <p class="text-red-400 text-xs mt-1 hidden" id="trial-phone-error">Нужно минимум 10 цифр номера.</p>
+          </div>
+          <div class="mt-4">
+            <label for="trial-goal" class="block text-sm text-fog mb-2">Цель</label>
+            <select id="trial-goal" name="goal" class="w-full bg-coal border border-line rounded-sm px-4 py-3 text-snow focus:border-lime focus:outline-none min-h-[48px]">
+              <option value="strength">Сила и мышцы</option>
+              <option value="weight">Снижение веса</option>
+              <option value="endurance">Выносливость</option>
+              <option value="health">Здоровье и тонус</option>
+            </select>
+          </div>
+          <button type="submit" class="clip-btn w-full mt-6 bg-lime text-ink font-display font-semibold uppercase tracking-wider px-6 py-4 hover:bg-limedim transition-colors min-h-[52px]">Хочу на пробное</button>
+          <p class="text-fog/70 text-xs mt-3 leading-relaxed">Нажимая кнопку, ты соглашаешься на обработку данных. Это демо-форма — заявка никуда не уйдёт.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer class="border-t border-line bg-coal/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-3 gap-8 text-sm">
+    <div>
+      <p class="font-display font-semibold text-xl uppercase tracking-wider flex items-center gap-2">
+        <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#a3e635"/><path d="M14 26h6v12h-6zM44 26h6v12h-6zM20 22h4v20h-4zM40 22h4v20h-4zM24 29h16v6H24z" fill="#09090b"/></svg>
+        Атлет
+      </p>
+      <p class="text-fog mt-3 leading-relaxed">г. Москва, ул. Николоямская, 21, к1<br>06:00–24:00, без выходных</p>
+    </div>
+    <div>
+      <p class="font-display uppercase tracking-widest2 text-fog text-xs mb-3">Контакты</p>
+      <p class="space-y-2"><a href="tel:+74951234567" class="block hover:text-lime transition-colors min-h-[24px]">+7 (495) 123-45-67</a><a href="mailto:hello@atlet-fitness.ru" class="block hover:text-lime transition-colors min-h-[24px]">hello@atlet-fitness.ru</a></p>
+    </div>
+    <div>
+      <p class="font-display uppercase tracking-widest2 text-fog text-xs mb-3">Разделы</p>
+      <p class="space-y-2"><a href="#uslugi" class="block hover:text-lime transition-colors min-h-[24px]">Зал и направления</a><a href="#kalkulyator" class="block hover:text-lime transition-colors min-h-[24px]">Калькулятор абонемента</a><a href="#probnaya" class="block hover:text-lime transition-colors min-h-[24px]">Пробное занятие</a></p>
+    </div>
+  </div>
+  <div class="border-t border-line py-5 text-center text-xs text-fog px-4">
+    Демонстрационный сайт-пример. Все данные вымышленные. © 2026 Фитнес-клуб «Атлет»
+  </div>
+</footer>
+
+<!-- ТОСТ -->
+<div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-50 bg-lime text-ink font-medium text-sm px-6 py-4 clip-btn max-w-[calc(100vw-2rem)] shadow-2xl" role="status" aria-live="polite">
+  Демонстрационный режим: реальная заявка уйдёт владельцу студии
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Мобильное меню */
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var burgerIcon = document.getElementById('burger-icon');
+  function closeMenu() {
+    mobileMenu.classList.add('hidden');
+    burger.setAttribute('aria-expanded', 'false');
+    burgerIcon.setAttribute('d', 'M4 7h16M4 12h16M4 17h16');
+  }
+  burger.addEventListener('click', function () {
+    var isOpen = !mobileMenu.classList.contains('hidden');
+    if (isOpen) { closeMenu(); } else {
+      mobileMenu.classList.remove('hidden');
+      burger.setAttribute('aria-expanded', 'true');
+      burgerIcon.setAttribute('d', 'M6 6l12 12M18 6L6 18');
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mobile-link'), function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  /* Калькулятор абонемента */
+  var MONTH_PRICE = { 2: 2900, 3: 3900, 4: 4700, 5: 5400, 7: 6200 };
+  var DISCOUNT = { 1: 0, 3: 10, 6: 15, 12: 20 };
+  var PLURAL_MONTH = function (n) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return 'месяц';
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'месяца';
+    return 'месяцев';
+  };
+  var state = { period: 0, freq: 0 };
+  var periodBtns = document.querySelectorAll('.period-btn');
+  var freqBtns = document.querySelectorAll('.freq-btn');
+  var ACTIVE = ['border-lime', 'bg-lime', 'text-ink', 'font-semibold'];
+
+  function fmt(n) { return n.toLocaleString('ru-RU'); }
+
+  function render() {
+    if (!state.period || !state.freq) {
+      document.getElementById('calc-hint').textContent =
+        'Выбери ' + (state.period ? 'частоту тренировок' : 'срок абонемента') + ' — цена появится справа.';
+      return;
+    }
+    var monthBase = MONTH_PRICE[state.freq];
+    var discount = DISCOUNT[state.period];
+    var monthPrice = Math.round(monthBase * (1 - discount / 100));
+    var total = monthPrice * state.period;
+    var visits = state.freq * 4.33 * state.period;
+    document.getElementById('calc-price').textContent = fmt(total) + ' ₽';
+    document.getElementById('calc-price-note').textContent = 'за ' + state.period + ' ' + PLURAL_MONTH(state.period) + ' · оплата сразу или частями';
+    document.getElementById('calc-period-val').textContent = state.period + ' ' + PLURAL_MONTH(state.period);
+    document.getElementById('calc-freq-val').textContent = state.freq + ' в неделю';
+    document.getElementById('calc-month-val').textContent = fmt(monthPrice) + ' ₽';
+    document.getElementById('calc-discount-val').textContent = discount > 0 ? '−' + discount + '%' : 'без скидки';
+    document.getElementById('calc-per-visit').textContent = fmt(Math.round(total / visits)) + ' ₽';
+    document.getElementById('calc-hint').textContent = 'Тариф зафиксирован. Записаться — кнопка справа или форма ниже.';
+  }
+
+  function setPressed(btns, value, attr) {
+    Array.prototype.forEach.call(btns, function (btn) {
+      var on = btn.getAttribute(attr) === String(value);
+      ACTIVE.forEach(function (c) { btn.classList.toggle(c, on); });
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.forEach.call(periodBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      state.period = Number(btn.getAttribute('data-period'));
+      setPressed(periodBtns, state.period, 'data-period');
+      render();
+    });
+  });
+  Array.prototype.forEach.call(freqBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      state.freq = Number(btn.getAttribute('data-freq'));
+      setPressed(freqBtns, state.freq, 'data-freq');
+      render();
+    });
+  });
+
+  /* Табы расписания */
+  var SCHEDULE = {
+    weekdays: [
+      ['07:00 · Утренний цикл', 'Cycle-зал · Ирина Соколова', '45 мин'],
+      ['12:30 · Экспресс-сила', 'Зал свободных весов · Павел Дёмин', '40 мин'],
+      ['18:30 · Func-30', 'Функциональный зал · Артём Гусев', '55 мин'],
+      ['20:00 · Стретчинг', 'Йога-зал · Мария Ланская', '60 мин']
+    ],
+    weekends: [
+      ['10:00 · Long run club', 'Стадион у клуба · Павел Дёмин', '75 мин'],
+      ['11:30 · CrossFit WOD', 'CrossFit-бокс · Артём Гусев', '60 мин'],
+      ['13:00 · Family yoga', 'Йога-зал · Мария Ланская', '50 мин'],
+      ['16:00 · Баттл-цикл', 'Cycle-зал · Ирина Соколова', '45 мин']
+    ]
+  };
+  var tabWeekdays = document.getElementById('tab-weekdays');
+  var tabWeekends = document.getElementById('tab-weekends');
+  var panel = document.getElementById('panel-schedule');
+  var ON_TAB = ['border-lime', 'text-snow', 'bg-steel', 'font-semibold'];
+  var OFF_TAB = ['border-line', 'text-fog', 'bg-steel'];
+
+  function renderSchedule(key) {
+    var html = '';
+    SCHEDULE[key].forEach(function (row) {
+      html += '<div class="bg-ink p-5 flex items-baseline justify-between gap-4">' +
+        '<div><p class="font-display font-semibold uppercase text-lg">' + row[0] + '</p>' +
+        '<p class="text-fog text-sm mt-1">' + row[1] + '</p></div>' +
+        '<span class="text-lime font-display text-sm uppercase tracking-wider shrink-0">' + row[2] + '</span></div>';
+    });
+    panel.innerHTML = html;
+  }
+  function activateTab(which) {
+    var isWeekdays = which === 'weekdays';
+    [ON_TAB, OFF_TAB].forEach(function (set) {
+      tabWeekdays.classList.remove.apply(tabWeekdays.classList, set);
+      tabWeekends.classList.remove.apply(tabWeekends.classList, set);
+    });
+    (isWeekdays ? ON_TAB : OFF_TAB).forEach(function (c) { tabWeekdays.classList.add(c); });
+    (!isWeekdays ? ON_TAB : OFF_TAB).forEach(function (c) { tabWeekends.classList.add(c); });
+    tabWeekdays.setAttribute('aria-selected', isWeekdays ? 'true' : 'false');
+    tabWeekends.setAttribute('aria-selected', isWeekdays ? 'false' : 'true');
+    panel.setAttribute('aria-labelledby', isWeekdays ? 'tab-weekdays' : 'tab-weekends');
+    renderSchedule(which);
+  }
+  tabWeekdays.addEventListener('click', function () { activateTab('weekdays'); });
+  tabWeekends.addEventListener('click', function () { activateTab('weekends'); });
+
+  /* Форма пробного занятия */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast() {
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 4000);
+  }
+  var form = document.getElementById('trial-form');
+  var nameInput = document.getElementById('trial-name');
+  var phoneInput = document.getElementById('trial-phone');
+  var nameError = document.getElementById('trial-name-error');
+  var phoneError = document.getElementById('trial-phone-error');
+
+  function digits(s) { return s.replace(/\D/g, ''); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    if (nameInput.value.trim().length < 2) {
+      nameError.classList.remove('hidden');
+      nameInput.classList.add('border-red-400');
+      ok = false;
+    } else {
+      nameError.classList.add('hidden');
+      nameInput.classList.remove('border-red-400');
+    }
+    if (digits(phoneInput.value).length < 10) {
+      phoneError.classList.remove('hidden');
+      phoneInput.classList.add('border-red-400');
+      ok = false;
+    } else {
+      phoneError.classList.add('hidden');
+      phoneInput.classList.remove('border-red-400');
+    }
+    if (!ok) return;
+    showToast();
+    form.reset();
+  });
+  [nameInput, phoneInput].forEach(function (input) {
+    input.addEventListener('input', function () {
+      input.classList.remove('border-red-400');
+      if (input === nameInput) nameError.classList.add('hidden');
+      if (input === phoneInput) phoneError.classList.add('hidden');
+    });
+  });
+
+  /* FAQ-аккордеон */
+  var faqItems = document.querySelectorAll('.faq-item');
+  Array.prototype.forEach.call(faqItems, function (item) {
+    var trigger = item.querySelector('.faq-trigger');
+    trigger.addEventListener('click', function () {
+      var isOpen = item.getAttribute('data-open') === 'true';
+      Array.prototype.forEach.call(faqItems, function (other) {
+        other.setAttribute('data-open', 'false');
+        other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.setAttribute('data-open', 'true');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

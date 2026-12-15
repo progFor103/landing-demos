@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квартирные переезды по Москве — Переезд-Про | быстро, бережно, под ключ</title>
+<meta name="description" content="Переезд-Про — квартирные переезды по Москве и области под ключ: упаковка, погрузка, перевозка, сборка мебели. Фиксированная цена по калькулятору за 30 секунд.">
+<meta property="og:title" content="Квартирные переезды по Москве — Переезд-Про">
+<meta property="og:description" content="Упакуем, перевезём и расставим вещи по новым местам. Фиксированная цена, договор, бережные грузчики. Рассчитайте стоимость за 30 секунд.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M14 40h22l6-8h8v10h-4a5 5 0 0 1-10 0H26a5 5 0 0 1-10 0h-2z' fill='%23fde047'/%3E%3Cpath d='M14 24h26v8H14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: { DEFAULT: '#1d4ed8', dark: '#1e3a8a', deep: '#172554', light: '#3b82f6', soft: '#dbeafe' },
+        accent: { DEFAULT: '#fde047', dark: '#eab308', soft: '#fef9c3' }
+      },
+      fontFamily: {
+        head: ['Oswald', 'sans-serif'],
+        body: ['Rubik', 'sans-serif']
+      },
+      boxShadow: {
+        card: '0 10px 30px -12px rgba(23,37,84,.25)',
+        lift: '0 20px 40px -12px rgba(29,78,216,.35)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Rubik', sans-serif; }
+  .font-head { letter-spacing: .01em; }
+  .route-dash { stroke-dasharray: 10 8; animation: dashmove 2.2s linear infinite; }
+  @keyframes dashmove { to { stroke-dashoffset: -72; } }
+  .truck-move { animation: truckrun 9s ease-in-out infinite; }
+  @keyframes truckrun { 0%,8% { transform: translateX(0); } 92%,100% { transform: translateX(268px); } }
+  .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .faq-item.open .faq-body { grid-template-rows: 1fr; }
+  .faq-body > div { overflow: hidden; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-chevron { transition: transform .3s ease; }
+  #toast { transition: transform .35s ease, opacity .35s ease; transform: translateY(140%); opacity: 0; }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  input.field-error { border-color: #dc2626 !important; }
+  .range-room input[type=radio]:checked + span { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+  .range-room input[type=radio]:focus-visible + span { outline: 3px solid #fde047; outline-offset: 2px; }
+</style>
+</head>
+<body class="bg-white text-slate-800 font-body antialiased overflow-x-hidden">
+
+<!-- ХЕДЕР -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <a href="#top" class="flex items-center gap-2.5" aria-label="Переезд-Про — на главную">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M14 40h22l6-8h8v10h-4a5 5 0 0 1-10 0H26a5 5 0 0 1-10 0h-2z" fill="#fde047"/><path d="M14 24h26v8H14z" fill="#fff"/></svg>
+      <span class="font-head font-bold text-xl text-brand-deep uppercase leading-none">Переезд-<span class="text-brand">Про</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium" aria-label="Основная навигация">
+      <a href="#services" class="hover:text-brand transition-colors py-2">Услуги</a>
+      <a href="#calculator" class="hover:text-brand transition-colors py-2">Калькулятор</a>
+      <a href="#steps" class="hover:text-brand transition-colors py-2">Как работаем</a>
+      <a href="#reviews" class="hover:text-brand transition-colors py-2">Отзывы</a>
+      <a href="#faq" class="hover:text-brand transition-colors py-2">Вопросы</a>
+    </nav>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="tel:+74951234567" class="font-head font-semibold text-lg text-brand-deep hover:text-brand transition-colors">+7 (495) 123-45-67</a>
+      <a href="#order" class="bg-accent text-brand-deep font-head font-semibold uppercase tracking-wide px-5 py-2.5 rounded-lg hover:bg-accent-dark transition-colors min-h-[44px] inline-flex items-center">Заказать переезд</a>
+    </div>
+    <button id="burgerBtn" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 hover:border-brand transition-colors" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+      <svg id="burgerIconOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#172554" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg id="burgerIconClose" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#172554" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+    <nav class="px-4 py-3 flex flex-col text-[16px] font-medium" aria-label="Мобильная навигация">
+      <a href="#services" class="mobile-link py-3 border-b border-slate-100 hover:text-brand">Услуги</a>
+      <a href="#calculator" class="mobile-link py-3 border-b border-slate-100 hover:text-brand">Калькулятор</a>
+      <a href="#steps" class="mobile-link py-3 border-b border-slate-100 hover:text-brand">Как работаем</a>
+      <a href="#reviews" class="mobile-link py-3 border-b border-slate-100 hover:text-brand">Отзывы</a>
+      <a href="#faq" class="mobile-link py-3 border-b border-slate-100 hover:text-brand">Вопросы</a>
+      <a href="#order" class="mobile-link mt-3 mb-2 bg-accent text-brand-deep font-head font-semibold uppercase tracking-wide px-5 py-3 rounded-lg text-center">Заказать переезд</a>
+      <a href="tel:+74951234567" class="font-head font-semibold text-lg text-brand-deep pb-3">+7 (495) 123-45-67</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ГЕРОЙ: логистический маршрут -->
+<section class="relative bg-brand-deep text-white overflow-hidden">
+  <svg class="absolute inset-0 w-full h-full opacity-[0.07]" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#fff" stroke-width="1"/></pattern></defs>
+    <rect width="1200" height="600" fill="url(#grid)"/>
+  </svg>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10 lg:pt-20 lg:pb-16 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true"></span>
+        Работаем по Москве и области 24/7
+      </p>
+      <h1 class="font-head font-bold uppercase text-4xl sm:text-5xl xl:text-6xl leading-[1.05] mb-6">
+        Квартирный переезд по Москве — <span class="text-accent">без лишних звонков и доплат</span>
+      </h1>
+      <p class="text-lg text-blue-100 mb-8 max-w-xl">Упакуем вещи в фирменные коробки, бережно перевезём мебель и технику, соберём всё на новом месте. Цена фиксируется в договоре до начала работ.</p>
+      <div class="flex flex-wrap gap-4 mb-10">
+        <a href="#calculator" class="bg-accent text-brand-deep font-head font-semibold uppercase tracking-wide px-7 py-3.5 rounded-lg hover:bg-accent-dark transition-colors min-h-[48px] inline-flex items-center shadow-lift">Рассчитать переезд</a>
+        <a href="#order" class="border-2 border-white/40 hover:border-accent hover:text-accent font-head font-semibold uppercase tracking-wide px-7 py-3 rounded-lg transition-colors min-h-[48px] inline-flex items-center">Оставить заявку</a>
+      </div>
+      <dl class="grid grid-cols-3 gap-4 max-w-md">
+        <div><dt class="font-head font-bold text-3xl text-accent">9 лет</dt><dd class="text-sm text-blue-200">на рынке переездов</dd></div>
+        <div><dt class="font-head font-bold text-3xl text-accent">12 400+</dt><dd class="text-sm text-blue-200">переездов выполнено</dd></div>
+        <div><dt class="font-head font-bold text-3xl text-accent">0 ₽</dt><dd class="text-sm text-blue-200">доплат после оценки</dd></div>
+      </dl>
+    </div>
+    <!-- SVG: логистический маршрут -->
+    <div class="relative">
+      <svg viewBox="0 0 520 420" class="w-full max-w-lg mx-auto" role="img" aria-label="Схема маршрута переезда: от старой квартиры к новой">
+        <defs>
+          <linearGradient id="mapbg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#172554"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="520" height="420" rx="24" fill="url(#mapbg)" stroke="#3b82f6" stroke-opacity=".4"/>
+        <!-- кварталы карты -->
+        <g stroke="#3b82f6" stroke-opacity=".35" fill="none">
+          <path d="M40 90h130M40 150h90M300 60h170M340 130h140M60 330h120M330 340h150"/>
+          <path d="M90 40v200M200 70v110M410 40v140M150 280v110M380 260v130"/>
+        </g>
+        <g fill="#1d4ed8" fill-opacity=".5">
+          <rect x="100" y="100" width="60" height="34" rx="4"/><rect x="215" y="85" width="48" height="52" rx="4"/>
+          <rect x="330" y="70" width="55" height="38" rx="4"/><rect x="430" y="145" width="46" height="30" rx="4"/>
+          <rect x="75" y="300" width="52" height="40" rx="4"/><rect x="240" y="330" width="60" height="34" rx="4"/>
+        </g>
+        <!-- пунктирный маршрут -->
+        <path id="routePath" class="route-dash" d="M70 360 C 130 300, 150 240, 220 220 S 360 240, 400 160 S 440 80, 460 60" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+        <!-- точка отбытия -->
+        <g>
+          <circle cx="70" cy="360" r="14" fill="#fff"/>
+          <circle cx="70" cy="360" r="6" fill="#1d4ed8"/>
+          <text x="70" y="398" text-anchor="middle" fill="#dbeafe" font-family="Rubik,sans-serif" font-size="14" font-weight="500">Старая квартира</text>
+        </g>
+        <!-- точка прибытия -->
+        <g>
+          <path d="M460 28l16 20v26h-32V48z" fill="#fde047"/>
+          <rect x="452" y="56" width="16" height="18" fill="#172554"/>
+          <text x="446" y="100" text-anchor="middle" fill="#dbeafe" font-family="Rubik,sans-serif" font-size="14" font-weight="500">Новая квартира</text>
+        </g>
+        <!-- грузовик на маршруте -->
+        <g class="truck-move">
+          <g transform="translate(80,318)">
+            <rect x="0" y="0" width="46" height="24" rx="4" fill="#fde047"/>
+            <rect x="46" y="8" width="20" height="16" rx="3" fill="#fff"/>
+            <rect x="50" y="11" width="10" height="7" rx="1.5" fill="#172554"/>
+            <circle cx="12" cy="26" r="6" fill="#fff"/><circle cx="12" cy="26" r="2.5" fill="#172554"/>
+            <circle cx="54" cy="26" r="6" fill="#fff"/><circle cx="54" cy="26" r="2.5" fill="#172554"/>
+          </g>
+        </g>
+        <!-- бейдж времени -->
+        <g transform="translate(300,270)">
+          <rect width="150" height="52" rx="10" fill="#0f172a" fill-opacity=".85" stroke="#fde047" stroke-opacity=".6"/>
+          <text x="14" y="22" fill="#fde047" font-family="Oswald,sans-serif" font-weight="600" font-size="16">ПЕРЕЕЗД ПОД КЛЮЧ</text>
+          <text x="14" y="41" fill="#dbeafe" font-family="Rubik,sans-serif" font-size="13">от 4 часов по городу</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <!-- нижняя волна-маршрут -->
+  <svg class="block w-full" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" style="height:40px">
+    <path d="M0 40 L0 24 Q 360 0 720 20 T 1440 16 L1440 40 Z" fill="#ffffff"/>
+  </svg>
+</section>
+
+<!-- УСЛУГИ / ПАКЕТЫ -->
+<section id="services" class="py-16 lg:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl mb-12">
+      <p class="font-head font-semibold uppercase tracking-widest text-brand text-sm mb-3">Пакеты переезда</p>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl text-brand-deep leading-tight mb-4">Выберите формат — остальное возьмём на себя</h2>
+      <p class="text-slate-600">Каждый пакет включает бригаду, газель и фиксированную стоимость. Ничего не придётся доплачивать «по ходу».</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Карточка 1 -->
+      <article class="relative bg-slate-50 border border-slate-200 rounded-2xl p-7 flex flex-col hover:shadow-card hover:-translate-y-1 transition-all">
+        <svg width="56" height="56" viewBox="0 0 56 56" class="mb-5" aria-hidden="true">
+          <rect x="4" y="18" width="34" height="26" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+          <path d="M38 26h8l6 8v10H38z" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+          <circle cx="15" cy="46" r="4" fill="#1d4ed8"/><circle cx="44" cy="46" r="4" fill="#1d4ed8"/>
+          <path d="M10 18V10h16v8" fill="none" stroke="#fde047" stroke-width="3"/>
+        </svg>
+        <h3 class="font-head font-semibold uppercase text-xl text-brand-deep mb-2">Самостоятельный</h3>
+        <p class="text-sm text-slate-600 mb-5">Для тех, кто упаковал вещи сам: подаём машину и привозим на новое место.</p>
+        <ul class="text-sm space-y-2.5 mb-6 text-slate-700">
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/></svg>Газель или бычковка до 5 м³</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/></svg>2 грузчика на 2 часа</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/></svg>Перевозка по Москве в пределах МКАД</li>
+        </ul>
+        <div class="mt-auto">
+          <p class="font-head font-bold text-3xl text-brand mb-4">от 4 900 ₽</p>
+          <a href="#order" class="block text-center border-2 border-brand text-brand font-head font-semibold uppercase tracking-wide py-3 rounded-lg hover:bg-brand hover:text-white transition-colors min-h-[44px]">Выбрать пакет</a>
+        </div>
+      </article>
+      <!-- Карточка 2 (популярный) -->
+      <article class="relative bg-brand-deep text-white rounded-2xl p-7 flex flex-col shadow-lift md:-translate-y-3">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-accent text-brand-deep font-head font-semibold uppercase text-xs tracking-widest px-4 py-1.5 rounded-full">Чаще всего берут</span>
+        <svg width="56" height="56" viewBox="0 0 56 56" class="mb-5" aria-hidden="true">
+          <rect x="4" y="16" width="30" height="24" rx="3" fill="none" stroke="#fde047" stroke-width="2.5"/>
+          <path d="M34 24h9l7 8v8H34z" fill="#fde047"/>
+          <rect x="38" y="27" width="7" height="6" rx="1" fill="#172554"/>
+          <circle cx="14" cy="44" r="4" fill="#fff"/><circle cx="45" cy="44" r="4" fill="#fff"/>
+          <path d="M10 16l5-8h10l5 8" fill="none" stroke="#fff" stroke-width="2.5"/>
+        </svg>
+        <h3 class="font-head font-semibold uppercase text-xl mb-2">Стандарт под ключ</h3>
+        <p class="text-sm text-blue-200 mb-5">Бригада упаковывает вещи, вывозит и расставляет по комнатам. Вы только принимаете ключи.</p>
+        <ul class="text-sm space-y-2.5 mb-6 text-blue-50">
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>Упаковка: коробки, пупырка, стрейч</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>Бригада 3–4 человека</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>Разборка и сборка мебели</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>Договор и материальная ответственность</li>
+        </ul>
+        <div class="mt-auto">
+          <p class="font-head font-bold text-3xl text-accent mb-4">от 12 500 ₽</p>
+          <a href="#order" class="block text-center bg-accent text-brand-deep font-head font-semibold uppercase tracking-wide py-3 rounded-lg hover:bg-accent-dark transition-colors min-h-[44px]">Выбрать пакет</a>
+        </div>
+      </article>
+      <!-- Карточка 3 -->
+      <article class="relative bg-slate-50 border border-slate-200 rounded-2xl p-7 flex flex-col hover:shadow-card hover:-translate-y-1 transition-all">
+        <svg width="56" height="56" viewBox="0 0 56 56" class="mb-5" aria-hidden="true">
+          <path d="M8 44V20l14-10 14 10v24" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+          <path d="M36 44V26h12v18" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+          <rect x="16" y="28" width="12" height="10" fill="#fde047"/>
+          <path d="M4 44h48" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 8l8 6" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h3 class="font-head font-semibold uppercase text-xl text-brand-deep mb-2">Премиум + клининг</h3>
+        <p class="text-sm text-slate-600 mb-5">Переезд и генеральная уборка обеих квартир: сдаёте старую чистую, заезжаете в новую — готовую.</p>
+        <ul class="text-sm space-y-2.5 mb-6 text-slate-700">
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/></svg>Всё из пакета «Стандарт»</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/></svg>Упаковка хрупкого в деревянные ящики</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/></svg>Клининг после отъезда</li>
+          <li class="flex gap-2"><svg class="shrink-0 mt-0.5" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/></svg>Персональный логист переезда</li>
+        </ul>
+        <div class="mt-auto">
+          <p class="font-head font-bold text-3xl text-brand mb-4">от 24 900 ₽</p>
+          <a href="#order" class="block text-center border-2 border-brand text-brand font-head font-semibold uppercase tracking-wide py-3 rounded-lg hover:bg-brand hover:text-white transition-colors min-h-[44px]">Выбрать пакет</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section id="calculator" class="py-16 lg:py-24 bg-brand-soft/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-5 gap-10 items-start">
+    <div class="lg:col-span-2">
+      <p class="font-head font-semibold uppercase tracking-widest text-brand text-sm mb-3">Онлайн-расчёт</p>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl text-brand-deep leading-tight mb-4">Сколько будет стоить переезд</h2>
+      <p class="text-slate-600 mb-6">Отметьте количество комнат и объём вещей — калькулятор покажет вилку стоимости. Точную цену бригадир зафиксирует при осмотре, обычно это занимает 15 минут.</p>
+      <ul class="space-y-3 text-sm text-slate-700">
+        <li class="flex gap-3 items-start"><svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1d4ed8"/><path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>В цену включены бензин, toll-сборы и подъём на лифте</li>
+        <li class="flex gap-3 items-start"><svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1d4ed8"/><path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Расчёт бесплатный и ни к чему не обязывает</li>
+        <li class="flex gap-3 items-start"><svg class="shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1d4ed8"/><path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Скидка 10% при переезде в будни до 15:00</li>
+      </ul>
+    </div>
+    <div class="lg:col-span-3 bg-white rounded-2xl shadow-card border border-slate-200 p-6 sm:p-8">
+      <form id="calcForm" novalidate>
+        <fieldset class="mb-7">
+          <legend class="font-head font-semibold uppercase text-brand-deep text-lg mb-4">1. Сколько комнат переезжаете?</legend>
+          <div class="range-room grid grid-cols-4 gap-2 sm:gap-3" role="radiogroup" aria-label="Количество комнат">
+            <label><input type="radio" name="rooms" value="1" class="sr-only" checked><span class="block text-center border-2 border-slate-300 rounded-xl py-3 font-head font-semibold text-lg cursor-pointer hover:border-brand transition-colors min-h-[48px]">1</span></label>
+            <label><input type="radio" name="rooms" value="2" class="sr-only"><span class="block text-center border-2 border-slate-300 rounded-xl py-3 font-head font-semibold text-lg cursor-pointer hover:border-brand transition-colors min-h-[48px]">2</span></label>
+            <label><input type="radio" name="rooms" value="3" class="sr-only"><span class="block text-center border-2 border-slate-300 rounded-xl py-3 font-head font-semibold text-lg cursor-pointer hover:border-brand transition-colors min-h-[48px]">3</span></label>
+            <label><input type="radio" name="rooms" value="4" class="sr-only"><span class="block text-center border-2 border-slate-300 rounded-xl py-3 font-head font-semibold text-lg cursor-pointer hover:border-brand transition-colors min-h-[48px]">4+</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="mb-7">
+          <legend class="font-head font-semibold uppercase text-brand-deep text-lg mb-4">2. Объём вещей</legend>
+          <div class="range-room grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3" role="radiogroup" aria-label="Объём вещей">
+            <label><input type="radio" name="volume" value="s" class="sr-only"><span class="block text-center border-2 border-slate-300 rounded-xl px-3 py-3 cursor-pointer hover:border-brand transition-colors min-h-[48px]"><b class="block font-head">До 10 м³</b><small class="text-slate-500 font-body font-normal">студия / 1 комната</small></span></label>
+            <label><input type="radio" name="volume" value="m" class="sr-only" checked><span class="block text-center border-2 border-slate-300 rounded-xl px-3 py-3 cursor-pointer hover:border-brand transition-colors min-h-[48px]"><b class="block font-head">10–25 м³</b><small class="text-slate-500 font-body font-normal">2–3 комнаты</small></span></label>
+            <label><input type="radio" name="volume" value="l" class="sr-only"><span class="block text-center border-2 border-slate-300 rounded-xl px-3 py-3 cursor-pointer hover:border-brand transition-colors min-h-[48px]"><b class="block font-head">От 25 м³</b><small class="text-slate-500 font-body font-normal">квартира / дом</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="mb-8">
+          <legend class="font-head font-semibold uppercase text-brand-deep text-lg mb-4">3. Дополнительные услуги</legend>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <label class="flex items-center gap-3 border-2 border-slate-300 rounded-xl px-4 py-3 cursor-pointer hover:border-brand transition-colors min-h-[48px]">
+              <input type="checkbox" id="optPacking" class="w-5 h-5 accent-[#1d4ed8]">
+              <span class="text-sm">Упаковка <b class="block font-medium">+3 900 ₽</b></span>
+            </label>
+            <label class="flex items-center gap-3 border-2 border-slate-300 rounded-xl px-4 py-3 cursor-pointer hover:border-brand transition-colors min-h-[48px]">
+              <input type="checkbox" id="optFurniture" class="w-5 h-5 accent-[#1d4ed8]">
+              <span class="text-sm">Разбор/сборка <b class="block font-medium">+2 900 ₽</b></span>
+            </label>
+            <label class="flex items-center gap-3 border-2 border-slate-300 rounded-xl px-4 py-3 cursor-pointer hover:border-brand transition-colors min-h-[48px]">
+              <input type="checkbox" id="optStorage" class="w-5 h-5 accent-[#1d4ed8]">
+              <span class="text-sm">Хранение <b class="block font-medium">+4 900 ₽</b></span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="bg-brand-deep text-white rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 justify-between">
+          <div>
+            <p class="text-blue-200 text-sm mb-1">Ориентировочная стоимость переезда</p>
+            <p id="calcResult" class="font-head font-bold text-3xl sm:text-4xl text-accent" aria-live="polite">15 300 – 18 700 ₽</p>
+          </div>
+          <a href="#order" class="shrink-0 bg-accent text-brand-deep font-head font-semibold uppercase tracking-wide px-6 py-3 rounded-lg hover:bg-accent-dark transition-colors min-h-[44px] inline-flex items-center">Зафиксировать цену</a>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">Расчёт предварительный: итоговая смета зависит от этажа, наличия лифта и состояния вещей.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ЭТАПЫ -->
+<section id="steps" class="py-16 lg:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl mb-12">
+      <p class="font-head font-semibold uppercase tracking-widest text-brand text-sm mb-3">Маршрут переезда</p>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl text-brand-deep leading-tight">Пять этапов — от звонка до новоселья</h2>
+    </div>
+    <ol class="relative grid md:grid-cols-5 gap-8 md:gap-4">
+      <svg class="hidden md:block absolute top-7 left-[8%] right-[8%] w-[84%] h-2" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 4 H100" stroke="#dbeafe" stroke-width="3" stroke-dasharray="4 3" fill="none"/>
+      </svg>
+      <li class="relative">
+        <span class="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-brand text-white font-head font-bold text-xl mb-4 shadow-card">1</span>
+        <h3 class="font-head font-semibold text-brand-deep text-lg mb-2 uppercase">Заявка</h3>
+        <p class="text-sm text-slate-600">Отвечаем в течение 10 минут, уточняем адреса и дату.</p>
+      </li>
+      <li class="relative">
+        <span class="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-brand text-white font-head font-bold text-xl mb-4 shadow-card">2</span>
+        <h3 class="font-head font-semibold text-brand-deep text-lg mb-2 uppercase">Оценка</h3>
+        <p class="text-sm text-slate-600">Бригадир или видеообход: фиксируем смету и объём работ.</p>
+      </li>
+      <li class="relative">
+        <span class="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-accent text-brand-deep font-head font-bold text-xl mb-4 shadow-card">3</span>
+        <h3 class="font-head font-semibold text-brand-deep text-lg mb-2 uppercase">Упаковка</h3>
+        <p class="text-sm text-slate-600">Фирменные коробки, пупырка, подписи по комнатам.</p>
+      </li>
+      <li class="relative">
+        <span class="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-brand text-white font-head font-bold text-xl mb-4 shadow-card">4</span>
+        <h3 class="font-head font-semibold text-brand-deep text-lg mb-2 uppercase">Перевозка</h3>
+        <p class="text-sm text-slate-600">Отдельная машина без «догруза» чужих вещей.</p>
+      </li>
+      <li class="relative">
+        <span class="relative z-10 flex items-center justify-center w-14 h-14 rounded-full bg-accent text-brand-deep font-head font-bold text-xl mb-4 shadow-card">5</span>
+        <h3 class="font-head font-semibold text-brand-deep text-lg mb-2 uppercase">Расстановка</h3>
+        <p class="text-sm text-slate-600">Собираем мебель, раскладываем вещи по вашим полкам.</p>
+      </li>
+    </ol>
+    <div class="mt-14 grid sm:grid-cols-3 gap-6">
+      <div class="flex gap-4 items-start bg-slate-50 rounded-xl p-5">
+        <svg class="shrink-0" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="6" width="28" height="24" rx="3" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><path d="M11 15h14M11 21h9" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/><circle cx="27" cy="26" r="7" fill="#1d4ed8"/><path d="M24.5 26l1.8 1.8 3.2-3.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><h3 class="font-head font-semibold text-brand-deep uppercase mb-1">Договор и чек</h3><p class="text-sm text-slate-600">Официально, с материальной ответственностью за вещи.</p></div>
+      </div>
+      <div class="flex gap-4 items-start bg-slate-50 rounded-xl p-5">
+        <svg class="shrink-0" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l12 5v9c0 8-5.5 13.5-12 16C11.5 30.5 6 25 6 17V8z" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><path d="M12.5 17.5l3.5 3.5 7.5-8" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><h3 class="font-head font-semibold text-brand-deep uppercase mb-1">Бригада из штата</h3><p class="text-sm text-slate-600">Без случайных «шабашников»: все грузчики в форме.</p></div>
+      </div>
+      <div class="flex gap-4 items-start bg-slate-50 rounded-xl p-5">
+        <svg class="shrink-0" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><path d="M18 10v8l6 4" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><h3 class="font-head font-semibold text-brand-deep uppercase mb-1">Точно в срок</h3><p class="text-sm text-slate-600">Опаздываем на 15 минут — скидка 5% от сметы.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section id="reviews" class="py-16 lg:py-24 bg-brand-deep text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl mb-12">
+      <p class="font-head font-semibold uppercase tracking-widest text-accent text-sm mb-3">Отзывы клиентов</p>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl leading-tight">Что говорят те, кто уже переехал</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <figure class="bg-white/5 border border-white/15 rounded-2xl p-6">
+        <svg width="28" height="22" viewBox="0 0 28 22" class="mb-4" aria-hidden="true"><path d="M0 22V13C0 5 4 1 11 0l1 4C8 5 6 7 6 10h5v12zm16 0V13C16 5 20 1 27 0l1 4c-4 1-6 3-6 6h5v12z" fill="#fde047"/></svg>
+        <blockquote class="text-blue-100 text-sm mb-5">Переезжали из двушки на Соколе в Новую Купчину. Приехали ровно вовремя, упаковали даже посуду так, что ни одна не сколота. Сборка шкафа — вообще на уровне.</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-accent text-brand-deep font-head font-bold flex items-center justify-center" aria-hidden="true">АК</span>
+          <span><b class="block text-sm">Анна Ковалёва</b><span class="text-xs text-blue-300">переезд 2 комнаты, август</span></span>
+        </figcaption>
+      </figure>
+      <figure class="bg-white/5 border border-white/15 rounded-2xl p-6">
+        <svg width="28" height="22" viewBox="0 0 28 22" class="mb-4" aria-hidden="true"><path d="M0 22V13C0 5 4 1 11 0l1 4C8 5 6 7 6 10h5v12zm16 0V13C16 5 20 1 27 0l1 4c-4 1-6 3-6 6h5v12z" fill="#fde047"/></svg>
+        <blockquote class="text-blue-100 text-sm mb-5">Смета по калькулятору совпала с итоговой до рубля — редкость для переездов. Понравилось, что машина была отдельная, а не попутный груз.</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-accent text-brand-deep font-head font-bold flex items-center justify-center" aria-hidden="true">ДС</span>
+          <span><b class="block text-sm">Дмитрий Соловьёв</b><span class="text-xs text-blue-300">переезд 3 комнаты, сентябрь</span></span>
+        </figcaption>
+      </figure>
+      <figure class="bg-white/5 border border-white/15 rounded-2xl p-6">
+        <svg width="28" height="22" viewBox="0 0 28 22" class="mb-4" aria-hidden="true"><path d="M0 22V13C0 5 4 1 11 0l1 4C8 5 6 7 6 10h5v12zm16 0V13C16 5 20 1 27 0l1 4c-4 1-6 3-6 6h5v12z" fill="#fde047"/></svg>
+        <blockquote class="text-blue-100 text-sm mb-5">С пакетом «Премиум» сняла все забот: бригада упаковала, увезла, а в новой квартире вещи уже стояли по местам. Уборка — отдельный респект.</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-accent text-brand-deep font-head font-bold flex items-center justify-center" aria-hidden="true">МГ</span>
+          <span><b class="block text-sm">Марина Гришина</b><span class="text-xs text-blue-300">переезд из студии, октябрь</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-16 lg:py-24 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <p class="font-head font-semibold uppercase tracking-widest text-brand text-sm mb-3">Частые вопросы</p>
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl text-brand-deep leading-tight">Отвечаем до того, как спросите</h2>
+    </div>
+    <div class="space-y-4">
+      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 min-h-[48px] hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="faqBody1">
+          <span class="font-head font-semibold text-brand-deep text-lg">Цена вырастет в процессе переезда?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faqBody1" class="faq-body"><div><p class="px-5 sm:px-6 pb-5 text-slate-600 text-sm leading-relaxed">Нет. Смета фиксируется в договоре до начала работ. Если по ходу найдётся дополнительная мебель — пересчитаем только её и только с вашего согласия. Стоимость из калькулятора — вилка, итог определяется после осмотра или видеообхода.</p></div></div>
+      </div>
+      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 min-h-[48px] hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="faqBody2">
+          <span class="font-head font-semibold text-brand-deep text-lg">Что с хрупкими вещами: пианино,зеркала, картины?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faqBody2" class="faq-body"><div><p class="px-5 sm:px-6 pb-5 text-slate-600 text-sm leading-relaxed">Переезжаем их штатно: зеркала и картины — в рамном дереве с амортизацией, пианино и бильярд — отдельная бригада с подъёмником. Каждый предмет застрахован, ответственность прописана в договоре.</p></div></div>
+      </div>
+      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 min-h-[48px] hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="faqBody3">
+          <span class="font-head font-semibold text-brand-deep text-lg">Нужно ли выносить мусор после переезда?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faqBody3" class="faq-body"><div><p class="px-5 sm:px-6 pb-5 text-slate-600 text-sm leading-relaxed">Картон и пупырку от упаковки увозим с собой и сдаём на переработку — за это отдельной платы нет. Мусор от ремонта или крупную старую мебель, которую вы решили выбросить, вывозим по договорённости (+от 2 500 ₽).</p></div></div>
+      </div>
+      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 min-h-[48px] hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="faqBody4">
+          <span class="font-head font-semibold text-brand-deep text-lg">Как быстро сможете приехать?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faqBody4" class="faq-body"><div><p class="px-5 sm:px-6 pb-5 text-slate-600 text-sm leading-relaxed">Ближайшие свободные окна обычно есть на 2–3 дня вперёд. В будни до 15:00 действуют скидка 10% — это выгодно и нам, и вам. Срочные переезды «на завтра» тоже выполняем, но по повышенному тарифу.</p></div></div>
+      </div>
+      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 min-h-[48px] hover:bg-slate-50 transition-colors" aria-expanded="false" aria-controls="faqBody5">
+          <span class="font-head font-semibold text-brand-deep text-lg">Работаете ли вы за МКАД и по области?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="faqBody5" class="faq-body"><div><p class="px-5 sm:px-6 pb-5 text-slate-600 text-sm leading-relaxed">Да. Переезды по Московской области считаем по километражу: 45 ₽/км после 20-го километра от МКАД. В стоимость всегда включены водитель и грузчики, ожидание на месте — первые 60 минут бесплатно.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA-БАННЕР + ФОРМА -->
+<section id="order" class="py-16 lg:py-24 bg-brand relative overflow-hidden">
+  <svg class="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="route-dash" d="M-20 320 C 200 200, 420 360, 640 220 S 1000 120, 1240 200" fill="none" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="text-white">
+      <h2 class="font-head font-bold uppercase text-3xl sm:text-4xl leading-tight mb-5">Переезд без стресса — уже в эти выходные</h2>
+      <p class="text-blue-100 mb-7 max-w-lg">Оставьте номер телефона: перезвоним в течение 10 минут, посчитаем точную смету и подберём удобное время. Или просто проговорим план переезда — это бесплатно.</p>
+      <ul class="space-y-3 text-sm">
+        <li class="flex items-center gap-3"><svg class="shrink-0" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#fde047"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#172554" stroke-width="2.2" stroke-linecap="round"/></svg>Фиксированная цена в договоре</li>
+        <li class="flex items-center gap-3"><svg class="shrink-0" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#fde047"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#172554" stroke-width="2.2" stroke-linecap="round"/></svg>Ответим за 10 минут, без спама</li>
+        <li class="flex items-center gap-3"><svg class="shrink-0" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#fde047"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#172554" stroke-width="2.2" stroke-linecap="round"/></svg>Отмена заявки — в один клик</li>
+      </ul>
+    </div>
+    <div class="bg-white rounded-2xl shadow-lift p-6 sm:p-8">
+      <h3 class="font-head font-semibold uppercase text-xl text-brand-deep mb-1">Заявка на расчёт</h3>
+      <p class="text-sm text-slate-500 mb-6">Перезвоним и назовём точную стоимость переезда.</p>
+      <form id="orderForm" novalidate>
+        <div class="space-y-4">
+          <div>
+            <label for="orderName" class="block text-sm font-medium mb-1.5 text-slate-700">Ваше имя</label>
+            <input type="text" id="orderName" name="name" autocomplete="name" placeholder="Например, Алексей" class="w-full border-2 border-slate-300 rounded-lg px-4 py-3 text-sm focus:border-brand focus:outline-none transition-colors min-h-[44px]">
+            <p class="err-msg hidden text-xs text-red-600 mt-1.5" data-for="orderName">Укажите имя — хотя бы пара букв.</p>
+          </div>
+          <div>
+            <label for="orderPhone" class="block text-sm font-medium mb-1.5 text-slate-700">Телефон <span class="text-red-500" aria-hidden="true">*</span></label>
+            <input type="tel" id="orderPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required class="w-full border-2 border-slate-300 rounded-lg px-4 py-3 text-sm focus:border-brand focus:outline-none transition-colors min-h-[44px]">
+            <p class="err-msg hidden text-xs text-red-600 mt-1.5" data-for="orderPhone">Введите телефон не короче 10 цифр.</p>
+          </div>
+          <div>
+            <label for="orderDate" class="block text-sm font-medium mb-1.5 text-slate-700">Дата переезда <span class="text-slate-400 font-normal">(необязательно)</span></label>
+            <input type="date" id="orderDate" name="date" class="w-full border-2 border-slate-300 rounded-lg px-4 py-3 text-sm focus:border-brand focus:outline-none transition-colors min-h-[44px]">
+          </div>
+        </div>
+        <button type="submit" class="mt-6 w-full bg-brand text-white font-head font-semibold uppercase tracking-wide py-3.5 rounded-lg hover:bg-brand-dark transition-colors min-h-[48px]">Получить расчёт</button>
+        <p class="text-xs text-slate-400 mt-3 text-center">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer class="bg-brand-deep text-blue-200 pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+    <div>
+      <a href="#top" class="flex items-center gap-2.5 mb-4">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><path d="M14 40h22l6-8h8v10h-4a5 5 0 0 1-10 0H26a5 5 0 0 1-10 0h-2z" fill="#fde047"/><path d="M14 24h26v8H14z" fill="#fff"/></svg>
+        <span class="font-head font-bold text-lg text-white uppercase">Переезд-<span class="text-accent">Про</span></span>
+      </a>
+      <p class="text-sm leading-relaxed">Квартирные переезды по Москве и области. Упаковка, перевозка, сборка — под ключ, с 2017 года.</p>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <h3 class="font-head font-semibold uppercase text-white text-sm tracking-widest mb-4">Разделы</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="#services" class="hover:text-accent transition-colors py-1 inline-block">Пакеты переезда</a></li>
+        <li><a href="#calculator" class="hover:text-accent transition-colors py-1 inline-block">Калькулятор</a></li>
+        <li><a href="#steps" class="hover:text-accent transition-colors py-1 inline-block">Как работаем</a></li>
+        <li><a href="#faq" class="hover:text-accent transition-colors py-1 inline-block">Вопросы и ответы</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3 class="font-head font-semibold uppercase text-white text-sm tracking-widest mb-4">Контакты</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="tel:+74951234567" class="hover:text-accent transition-colors py-1 inline-block">+7 (495) 123-45-67</a></li>
+        <li><a href="mailto:zapros=pereezd-pro.ru" class="hover:text-accent transition-colors py-1 inline-block">zapros@pereezd-pro.ru</a></li>
+        <li class="py-1">Москва, ул. Складочная, 1с18</li>
+        <li class="py-1">Ежедневно с 7:00 до 23:00</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-head font-semibold uppercase text-white text-sm tracking-widest mb-4">Гарантируем</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex gap-2 items-start"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>Договор с ответственностью</li>
+        <li class="flex gap-2 items-start"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>Фиксированная смета</li>
+        <li class="flex gap-2 items-start"><svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 4" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/></svg>Опытные бригады</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300">
+    <p>© 2026 Переезд-Про. Демонстрационный сайт-пример. Все данные вымышленные.</p>
+    <p>Дизайн и вёрстка: студия портфолио</p>
+  </div>
+</footer>
+
+<!-- ТОСТ -->
+<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-brand-deep text-white border border-accent/50 rounded-xl px-5 py-4 shadow-lift flex items-center gap-3 max-w-[92vw] sm:max-w-md">
+  <svg class="shrink-0" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fde047"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#172554" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <p id="toastText" class="text-sm">Демонстрационный режим: реальная заявка уйдёт владельцу студии</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Бургер-меню ===== */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var iconOpen = document.getElementById('burgerIconOpen');
+  var iconClose = document.getElementById('burgerIconClose');
+
+  function setMenu(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+  burgerBtn.addEventListener('click', function () {
+    setMenu(mobileMenu.classList.contains('hidden'));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mobile-link'), function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+
+  /* ===== Калькулятор ===== */
+  var calcForm = document.getElementById('calcForm');
+  var calcResult = document.getElementById('calcResult');
+  var optPacking = document.getElementById('optPacking');
+  var optFurniture = document.getElementById('optFurniture');
+  var optStorage = document.getElementById('optStorage');
+
+  var ROOM_BASE = { '1': 4500, '2': 7500, '3': 10500, '4': 14500 };
+  var VOL_K = { s: 1, m: 1.25, l: 1.55 };
+
+  function formatRub(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  }
+
+  function calc() {
+    var rooms = calcForm.querySelector('input[name="rooms"]:checked').value;
+    var volume = calcForm.querySelector('input[name="volume"]:checked').value;
+    var total = Number(ROOM_BASE[rooms]) * VOL_K[volume];
+    if (optPacking.checked) total += 3900;
+    if (optFurniture.checked) total += 2900;
+    if (optStorage.checked) total += 4900;
+    var min = Math.round(total * 0.93 / 100) * 100;
+    var max = Math.round(total * 1.12 / 100) * 100;
+    calcResult.textContent = formatRub(min) + ' – ' + formatRub(max);
+  }
+  calcForm.addEventListener('change', calc);
+  calc();
+
+  /* ===== FAQ-аккордеон ===== */
+  var faqToggles = document.querySelectorAll('.faq-toggle');
+  Array.prototype.forEach.call(faqToggles, function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      Array.prototype.forEach.call(faqToggles, function (other) {
+        other.closest('.faq-item').classList.remove('open');
+        other.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ===== Тост ===== */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(message) {
+    document.getElementById('toastText').textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4500);
+  }
+
+  /* ===== Форма заявки ===== */
+  var orderForm = document.getElementById('orderForm');
+  var nameInput = document.getElementById('orderName');
+  var phoneInput = document.getElementById('orderPhone');
+
+  function setError(input, show) {
+    var msg = document.querySelector('.err-msg[data-for="' + input.id + '"]');
+    input.classList.toggle('field-error', show);
+    input.setAttribute('aria-invalid', String(show));
+    if (msg) msg.classList.toggle('hidden', !show);
+  }
+
+  function phoneDigits() {
+    return phoneInput.value.replace(/\D/g, '');
+  }
+
+  phoneInput.addEventListener('input', function () {
+    if (phoneInput.classList.contains('field-error') && phoneDigits().length >= 10) {
+      setError(phoneInput, false);
+    }
+  });
+  nameInput.addEventListener('input', function () {
+    if (nameInput.classList.contains('field-error') && nameInput.value.trim().length >= 2) {
+      setError(nameInput, false);
+    }
+  });
+
+  orderForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+    if (nameInput.value.trim().length < 2) {
+      setError(nameInput, true);
+      valid = false;
+    } else {
+      setError(nameInput, false);
+    }
+    if (phoneDigits().length < 10) {
+      setError(phoneInput, true);
+      valid = false;
+    } else {
+      setError(phoneInput, false);
+    }
+    if (!valid) {
+      var firstErr = orderForm.querySelector('.field-error');
+      if (firstErr) firstErr.focus();
+      return;
+    }
+    showToast('Демонстрационный режим: реальная заявка уйдёт владельцу студии');
+    orderForm.reset();
+    setError(nameInput, false);
+    setError(phoneInput, false);
+  });
+})();
+</script>
+</body>
+</html>

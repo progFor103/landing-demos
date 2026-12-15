@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Агентство недвижимости «Ключ» — купить и снять квартиру в Москве</title>
+<meta name="description" content="«Ключ» — агентство недвижимости в Москве: продажа и аренда квартир, проверка чистоты сделки, ипотека от 11,9%. Подбор квартиры за 3 дня. Демонстрационный сайт-пример.">
+<meta property="og:title" content="Агентство недвижимости «Ключ» — квартиры в Москве">
+<meta property="og:description" content="Покупка и аренда квартир в Москве с сопровождением под ключ. Ипотечный калькулятор и подбор за 3 дня.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#065f46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23065f46'/%3E%3Cpath d='M9 22V13l7-5 7 5v9h-5v-6h-4v6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        key: {
+          50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',
+          600:'#047857',700:'#065f46',800:'#064e3b',900:'#043d2d'
+        },
+        sand: {
+          50:'#faf9f7',100:'#f4f2ee',200:'#e8e4dd',300:'#d6d0c6',
+          600:'#6b655b',700:'#4f4a42',800:'#37332d'
+        }
+      },
+      fontFamily: {
+        display: ['Rubik','sans-serif'],
+        body: ['Inter','sans-serif']
+      },
+      borderRadius: { card: '1.25rem' }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, sans-serif; }
+  .chip-active { background:#065f46; color:#fff; border-color:#065f46; }
+  .deal-active { background:#065f46; color:#fff; }
+  input[type=range] { accent-color:#065f46; }
+  details summary::-webkit-details-marker { display:none; }
+</style>
+</head>
+<body class="bg-sand-100 text-sand-800 antialiased">
+
+<!-- ШАПКА -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sand-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2.5 shrink-0">
+      <svg viewBox="0 0 32 32" class="w-9 h-9" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#065f46"/><path d="M9 22V13l7-5 7 5v9h-5v-6h-4v6z" fill="#fff"/></svg>
+      <span class="font-display text-lg leading-none font-bold text-key-800">Агентство<br class="sm:hidden"><span class="hidden sm:inline"> </span><span class="text-sand-600 font-medium text-sm align-middle">«Ключ»</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Основная навигация">
+      <a href="#catalog" class="hover:text-key-700">Каталог</a>
+      <a href="#services" class="hover:text-key-700">Услуги</a>
+      <a href="#calc" class="hover:text-key-700">Калькулятор</a>
+      <a href="#faq" class="hover:text-key-700">Вопросы</a>
+      <a href="#request" class="hover:text-key-700">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+74950000000" class="hidden md:block text-sm font-semibold text-key-700 hover:text-key-800">+7 (495) 000-00-00</a>
+      <a href="#request" class="hidden sm:inline-flex min-h-[44px] items-center px-5 rounded-full bg-key-700 text-white text-sm font-semibold hover:bg-key-800 transition">Подобрать квартиру</a>
+      <button id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-sand-300 hover:border-key-700 transition" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-sand-200 bg-white">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 text-[15px] font-medium" aria-label="Мобильная навигация">
+      <a href="#catalog" class="py-2.5 px-2 rounded-lg hover:bg-sand-100">Каталог</a>
+      <a href="#services" class="py-2.5 px-2 rounded-lg hover:bg-sand-100">Услуги</a>
+      <a href="#calc" class="py-2.5 px-2 rounded-lg hover:bg-sand-100">Калькулятор</a>
+      <a href="#faq" class="py-2.5 px-2 rounded-lg hover:bg-sand-100">Вопросы</a>
+      <a href="#request" class="py-2.5 px-2 rounded-lg hover:bg-sand-100">Контакты</a>
+      <a href="tel:+74950000000" class="py-2.5 px-2 text-key-700 font-semibold">+7 (495) 000-00-00</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="relative overflow-hidden bg-key-800 text-white">
+  <svg class="absolute inset-0 w-full h-full opacity-[0.07]" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="2">
+      <path d="M0 600V380h90v-70h60v70h70V300h100v300M320 600V250h120v350M440 600V330h80v-60h90v60h70v270M680 600V200h130v400M810 600V360h90v-90h110v90h60v240M1070 600V280h130v320"/>
+      <path d="M340 280h80M340 320h80M340 360h80M340 400h80M340 440h80M700 240h90M700 290h90M700 340h90M700 390h90M1090 320h90M1090 370h90M1090 420h90"/>
+    </g>
+  </svg>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 text-sm font-medium bg-white/10 rounded-full px-4 py-1.5 mb-5">
+        <span class="w-2 h-2 rounded-full bg-key-300" aria-hidden="true"></span>Работаем по Москве и области с 2011 года
+      </p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl leading-tight mb-5">Квартира в Москве —<br>от «первого ключа»<br>до <span class="text-key-300">ключей от ваших</span></h1>
+      <p class="text-white/80 text-base sm:text-lg mb-8 max-w-lg">Подбираем, проверяем и проводем сделку под ключ: покупка, продажа и аренда. Более 2 400 довольных семей — без сюрпризов и лишних комиссий.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#request" class="min-h-[48px] inline-flex items-center px-7 rounded-full bg-white text-key-800 font-semibold text-sm hover:bg-key-50 transition">Подобрать квартиру</a>
+        <a href="#catalog" class="min-h-[48px] inline-flex items-center px-7 rounded-full border border-white/40 font-semibold text-sm hover:bg-white/10 transition">Смотреть объекты</a>
+      </div>
+      <dl class="grid grid-cols-3 gap-4 mt-10 max-w-md">
+        <div><dt class="text-white/60 text-xs mb-1">объектов в базе</dt><dd class="font-display font-bold text-2xl">14 800+</dd></div>
+        <div><dt class="text-white/60 text-xs mb-1">средний срок подбора</dt><dd class="font-display font-bold text-2xl">3 дня</dd></div>
+        <div><dt class="text-white/60 text-xs mb-1">лет на рынке</dt><dd class="font-display font-bold text-2xl">14</dd></div>
+      </dl>
+    </div>
+    <div class="hidden lg:block">
+      <svg viewBox="0 0 420 360" class="w-full max-w-md ml-auto" role="img" aria-label="Иллюстрация: дом с ключом">
+        <rect x="60" y="120" width="180" height="220" rx="6" fill="#047857"/>
+        <rect x="80" y="150" width="30" height="24" rx="3" fill="#d1fae5"/><rect x="125" y="150" width="30" height="24" rx="3" fill="#a7f3d0"/><rect x="170" y="150" width="30" height="24" rx="3" fill="#d1fae5"/>
+        <rect x="80" y="195" width="30" height="24" rx="3" fill="#a7f3d0"/><rect x="125" y="195" width="30" height="24" rx="3" fill="#d1fae5"/><rect x="170" y="195" width="30" height="24" rx="3" fill="#a7f3d0"/>
+        <rect x="80" y="240" width="30" height="24" rx="3" fill="#d1fae5"/><rect x="125" y="240" width="30" height="24" rx="3" fill="#a7f3d0"/><rect x="170" y="240" width="30" height="24" rx="3" fill="#d1fae5"/>
+        <rect x="260" y="180" width="120" height="160" rx="6" fill="#064e3b"/>
+        <rect x="278" y="200" width="24" height="20" rx="3" fill="#6ee7b7"/><rect x="318" y="200" width="24" height="20" rx="3" fill="#d1fae5"/><rect x="278" y="240" width="24" height="20" rx="3" fill="#d1fae5"/><rect x="318" y="240" width="24" height="20" rx="3" fill="#6ee7b7"/>
+        <path d="M150 340v-40a25 25 0 0 1 50 0v40" fill="#043d2d"/>
+        <circle cx="330" cy="90" r="34" fill="none" stroke="#6ee7b7" stroke-width="10"/>
+        <path d="M352 114l40 40m-14-14 12-12m-24 0 12 12" stroke="#6ee7b7" stroke-width="10" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <h2 class="font-display font-bold text-3xl sm:text-4xl text-key-900 mb-3">Что мы делаем</h2>
+  <p class="text-sand-600 mb-10 max-w-xl">Три направления — и один принцип: вы платите только когда результат на руках.</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <article class="bg-white rounded-card p-6 border border-sand-200 hover:border-key-300 hover:shadow-lg hover:shadow-key-900/5 transition">
+      <svg viewBox="0 0 48 48" class="w-12 h-12 mb-4" aria-hidden="true"><rect x="8" y="20" width="32" height="22" rx="3" fill="none" stroke="#065f46" stroke-width="3"/><path d="M6 22 24 8l18 14" fill="none" stroke="#065f46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 42V32h8v10" fill="none" stroke="#065f46" stroke-width="3"/></svg>
+      <h3 class="font-display font-semibold text-lg mb-2 text-key-900">Покупка квартиры</h3>
+      <p class="text-sm text-sand-600 leading-relaxed">Подбор под ваш бюджет, торг с продавцом, юридическая проверка и безопасные расчёты. Комиссия — только за успешную сделку.</p>
+    </article>
+    <article class="bg-white rounded-card p-6 border border-sand-200 hover:border-key-300 hover:shadow-lg hover:shadow-key-900/5 transition">
+      <svg viewBox="0 0 48 48" class="w-12 h-12 mb-4" aria-hidden="true"><circle cx="24" cy="18" r="10" fill="none" stroke="#065f46" stroke-width="3"/><path d="M24 28v14m0-8 6-6" fill="none" stroke="#065f46" stroke-width="3" stroke-linecap="round"/><path d="M12 42h24" stroke="#065f46" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3 class="font-display font-semibold text-lg mb-2 text-key-900">Продажа и оценка</h3>
+      <p class="text-sm text-sand-600 leading-relaxed">Определим реальную цену рынка, упакуем объявление и покажем вашу квартиру первым. Средний срок продажи — 26 дней.</p>
+    </article>
+    <article class="bg-white rounded-card p-6 border border-sand-200 hover:border-key-300 hover:shadow-lg hover:shadow-key-900/5 transition sm:col-span-2 lg:col-span-1">
+      <svg viewBox="0 0 48 48" class="w-12 h-12 mb-4" aria-hidden="true"><rect x="10" y="10" width="28" height="32" rx="3" fill="none" stroke="#065f46" stroke-width="3"/><path d="M17 18h14M17 25h14M17 32h8" stroke="#065f46" stroke-width="3" stroke-linecap="round"/><path d="m30 40 4 4 8-9" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 class="font-display font-semibold text-lg mb-2 text-key-900">Аренда без рисков</h3>
+      <p class="text-sm text-sand-600 leading-relaxed">Проверяем документы и собственников, составляем договор, страхуем ответственность. Для арендодателей — поиск надёжных жильцов.</p>
+    </article>
+  </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section id="catalog" class="bg-white border-y border-sand-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-key-900 mb-2">Объекты недели</h2>
+        <p class="text-sand-600">Живые примеры из нашей базы. Полная выдача — после короткого брифинга.</p>
+      </div>
+      <!-- Табы -->
+      <div id="dealTabs" class="inline-flex rounded-full bg-sand-100 p-1 gap-1" role="tablist" aria-label="Тип сделки">
+        <button type="button" role="tab" data-deal="buy" aria-selected="true" class="deal-tab deal-active min-h-[44px] px-5 sm:px-7 rounded-full text-sm font-semibold transition">Купить</button>
+        <button type="button" role="tab" data-deal="rent" aria-selected="false" class="deal-tab min-h-[44px] px-5 sm:px-7 rounded-full text-sm font-semibold text-sand-700 transition">Снять</button>
+      </div>
+    </div>
+    <!-- Чипы-фильтры -->
+    <div id="typeChips" class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Фильтр по типу жилья">
+      <button type="button" data-type="all" class="chip chip-active min-h-[44px] px-5 rounded-full border border-sand-300 text-sm font-medium transition">Все варианты</button>
+      <button type="button" data-type="resale" class="chip min-h-[44px] px-5 rounded-full border border-sand-300 text-sm font-medium transition">Вторичка</button>
+      <button type="button" data-type="new" class="chip min-h-[44px] px-5 rounded-full border border-sand-300 text-sm font-medium transition">Новостройка</button>
+    </div>
+
+    <div id="cardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <article class="flat-card bg-sand-50 rounded-card border border-sand-200 overflow-hidden flex flex-col" data-deal="buy" data-type="resale">
+        <div class="h-40 bg-key-700 relative" aria-hidden="true">
+          <svg viewBox="0 0 300 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax slice"><rect x="30" y="40" width="70" height="120" fill="#047857"/><rect x="110" y="20" width="80" height="140" fill="#065f46"/><rect x="200" y="60" width="70" height="100" fill="#047857"/><g fill="#a7f3d0"><rect x="42" y="55" width="14" height="12"/><rect x="70" y="55" width="14" height="12"/><rect x="42" y="85" width="14" height="12"/><rect x="125" y="35" width="14" height="12"/><rect x="155" y="35" width="14" height="12"/><rect x="125" y="70" width="14" height="12"/><rect x="212" y="75" width="14" height="12"/><rect x="240" y="75" width="14" height="12"/></g></svg>
+          <span class="absolute top-3 left-3 bg-white/90 text-key-800 text-xs font-semibold px-3 py-1.5 rounded-full">Вторичка</span>
+        </div>
+        <div class="p-5 flex flex-col grow">
+          <h3 class="font-display font-semibold text-key-900 mb-1">2-комн., 64 м²</h3>
+          <p class="text-sm text-sand-600 mb-3">Марьино, 12 мин. до метро</p>
+          <p class="font-display font-bold text-xl text-key-700 mb-4">11 900 000 ₽</p>
+          <a href="#request" class="mt-auto min-h-[44px] inline-flex items-center justify-center rounded-full border border-key-700 text-key-700 text-sm font-semibold hover:bg-key-700 hover:text-white transition">О квартире</a>
+        </div>
+      </article>
+
+      <article class="flat-card bg-sand-50 rounded-card border border-sand-200 overflow-hidden flex flex-col" data-deal="buy" data-type="new">
+        <div class="h-40 bg-key-600 relative" aria-hidden="true">
+          <svg viewBox="0 0 300 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax slice"><path d="M0 160V90l60-30 60 30v70z" fill="#047857"/><rect x="140" y="30" width="60" height="130" fill="#065f46"/><rect x="220" y="60" width="80" height="100" fill="#047857"/><g fill="#d1fae5"><rect x="152" y="45" width="12" height="10"/><rect x="176" y="45" width="12" height="10"/><rect x="152" y="70" width="12" height="10"/><rect x="176" y="70" width="12" height="10"/><rect x="235" y="75" width="12" height="10"/><rect x="265" y="75" width="12" height="10"/></g><circle cx="60" cy="95" r="10" fill="#d1fae5"/></svg>
+          <span class="absolute top-3 left-3 bg-white/90 text-key-800 text-xs font-semibold px-3 py-1.5 rounded-full">Новостройка</span>
+        </div>
+        <div class="p-5 flex flex-col grow">
+          <h3 class="font-display font-semibold text-key-900 mb-1">Студия, 28 м²</h3>
+          <p class="text-sm text-sand-600 mb-3">Кужминский квартал, сдача 2026</p>
+          <p class="font-display font-bold text-xl text-key-700 mb-4">8 450 000 ₽</p>
+          <a href="#request" class="mt-auto min-h-[44px] inline-flex items-center justify-center rounded-full border border-key-700 text-key-700 text-sm font-semibold hover:bg-key-700 hover:text-white transition">О квартире</a>
+        </div>
+      </article>
+
+      <article class="flat-card bg-sand-50 rounded-card border border-sand-200 overflow-hidden flex flex-col" data-deal="buy" data-type="resale">
+        <div class="h-40 bg-key-900 relative" aria-hidden="true">
+          <svg viewBox="0 0 300 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax slice"><path d="M20 160V70l50-35 50 35v90z" fill="#047857"/><rect x="140" y="50" width="140" height="110" fill="#065f46"/><path d="M45 160v-35a20 20 0 0 1 40 0v35z" fill="#043d2d"/><g fill="#6ee7b7"><rect x="155" y="65" width="16" height="12"/><rect x="190" y="65" width="16" height="12"/><rect x="225" y="65" width="16" height="12"/><rect x="155" y="95" width="16" height="12"/><rect x="190" y="95" width="16" height="12"/><rect x="225" y="95" width="16" height="12"/></g></svg>
+          <span class="absolute top-3 left-3 bg-white/90 text-key-800 text-xs font-semibold px-3 py-1.5 rounded-full">Вторичка</span>
+        </div>
+        <div class="p-5 flex flex-col grow">
+          <h3 class="font-display font-semibold text-key-900 mb-1">3-комн., 78 м²</h3>
+          <p class="text-sm text-sand-600 mb-3">Отрадное, сталинский дом</p>
+          <p class="font-display font-bold text-xl text-key-700 mb-4">19 700 000 ₽</p>
+          <a href="#request" class="mt-auto min-h-[44px] inline-flex items-center justify-center rounded-full border border-key-700 text-key-700 text-sm font-semibold hover:bg-key-700 hover:text-white transition">О квартире</a>
+        </div>
+      </article>
+
+      <article class="flat-card bg-sand-50 rounded-card border border-sand-200 overflow-hidden flex flex-col" data-deal="rent" data-type="resale">
+        <div class="h-40 bg-key-600 relative" aria-hidden="true">
+          <svg viewBox="0 0 300 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax slice"><rect x="40" y="30" width="90" height="130" fill="#047857"/><rect x="150" y="70" width="110" height="90" fill="#065f46"/><g fill="#d1fae5"><rect x="55" y="45" width="16" height="12"/><rect x="95" y="45" width="16" height="12"/><rect x="55" y="80" width="16" height="12"/><rect x="95" y="80" width="16" height="12"/><rect x="165" y="85" width="16" height="12"/><rect x="215" y="85" width="16" height="12"/><rect x="165" y="115" width="16" height="12"/></g><path d="m120 55 22-16v32z" fill="#a7f3d0"/></svg>
+          <span class="absolute top-3 left-3 bg-white/90 text-key-800 text-xs font-semibold px-3 py-1.5 rounded-full">Вторичка</span>
+        </div>
+        <div class="p-5 flex flex-col grow">
+          <h3 class="font-display font-semibold text-key-900 mb-1">1-комн., 38 м²</h3>
+          <p class="text-sm text-sand-600 mb-3">Сокол, после ремонта, техника</p>
+          <p class="font-display font-bold text-xl text-key-700 mb-4">78 000 ₽<span class="text-sm font-medium text-sand-600"> /мес</span></p>
+          <a href="#request" class="mt-auto min-h-[44px] inline-flex items-center justify-center rounded-full border border-key-700 text-key-700 text-sm font-semibold hover:bg-key-700 hover:text-white transition">О квартире</a>
+        </div>
+      </article>
+
+      <article class="flat-card bg-sand-50 rounded-card border border-sand-200 overflow-hidden flex flex-col" data-deal="rent" data-type="new">
+        <div class="h-40 bg-key-700 relative" aria-hidden="true">
+          <svg viewBox="0 0 300 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax slice"><rect x="20" y="50" width="260" height="110" fill="#065f46"/><g fill="#a7f3d0"><rect x="35" y="65" width="18" height="14"/><rect x="75" y="65" width="18" height="14"/><rect x="115" y="65" width="18" height="14"/><rect x="155" y="65" width="18" height="14"/><rect x="195" y="65" width="18" height="14"/><rect x="235" y="65" width="18" height="14"/><rect x="35" y="100" width="18" height="14"/><rect x="75" y="100" width="18" height="14"/><rect x="155" y="100" width="18" height="14"/><rect x="235" y="100" width="18" height="14"/></g><path d="M125 160v-45h50v45" fill="#043d2d"/></svg>
+          <span class="absolute top-3 left-3 bg-white/90 text-key-800 text-xs font-semibold px-3 py-1.5 rounded-full">Новостройка</span>
+        </div>
+        <div class="p-5 flex flex-col grow">
+          <h3 class="font-display font-semibold text-key-900 mb-1">2-комн., 56 м²</h3>
+          <p class="text-sm text-sand-600 mb-3">Шоколадка, вид на реку</p>
+          <p class="font-display font-bold text-xl text-key-700 mb-4">145 000 ₽<span class="text-sm font-medium text-sand-600"> /мес</span></p>
+          <a href="#request" class="mt-auto min-h-[44px] inline-flex items-center justify-center rounded-full border border-key-700 text-key-700 text-sm font-semibold hover:bg-key-700 hover:text-white transition">О квартире</a>
+        </div>
+      </article>
+
+      <article class="flat-card bg-sand-50 rounded-card border border-sand-200 overflow-hidden flex flex-col" data-deal="rent" data-type="resale">
+        <div class="h-40 bg-key-800 relative" aria-hidden="true">
+          <svg viewBox="0 0 300 160" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax slice"><path d="M0 160V80l70-40 70 40v80z" fill="#047857"/><rect x="160" y="40" width="120" height="120" fill="#065f46"/><path d="M95 160v-30a20 20 0 0 1 40 0v30z" fill="#043d2d"/><g fill="#d1fae5"><rect x="175" y="55" width="16" height="12"/><rect x="210" y="55" width="16" height="12"/><rect x="245" y="55" width="16" height="12"/><rect x="175" y="85" width="16" height="12"/><rect x="245" y="85" width="16" height="12"/></g></svg>
+          <span class="absolute top-3 left-3 bg-white/90 text-key-800 text-xs font-semibold px-3 py-1.5 rounded-full">Вторичка</span>
+        </div>
+        <div class="p-5 flex flex-col grow">
+          <h3 class="font-display font-semibold text-key-900 mb-1">3-комн., 72 м²</h3>
+          <p class="text-sm text-sand-600 mb-3">Кузьминки, тихий двор-парк</p>
+          <p class="font-display font-bold text-xl text-key-700 mb-4">110 000 ₽<span class="text-sm font-medium text-sand-600"> /мес</span></p>
+          <a href="#request" class="mt-auto min-h-[44px] inline-flex items-center justify-center rounded-full border border-key-700 text-key-700 text-sm font-semibold hover:bg-key-700 hover:text-white transition">О квартире</a>
+        </div>
+      </article>
+
+    </div>
+    <p id="emptyNote" class="hidden text-sand-600 text-sm mt-6">По этим фильтрам сейчас нет свободных объектов — оставьте заявку, подберём похожие за 3 дня.</p>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section id="calc" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <div class="grid lg:grid-cols-2 gap-8 items-start">
+    <div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-key-900 mb-3">Ипотечный калькулятор</h2>
+      <p class="text-sand-600 mb-6 max-w-md">Посчитайте платёж по базовой ставке <span class="font-semibold text-key-700">11,9%</span> — условия одобрения подскажем после брифинга. Расчёт предварительный.</p>
+      <svg viewBox="0 0 240 160" class="w-56 mb-6" aria-hidden="true">
+        <rect x="10" y="30" width="90" height="120" rx="4" fill="#065f46"/><rect x="110" y="60" width="120" height="90" rx="4" fill="#047857"/>
+        <g fill="#a7f3d0"><rect x="24" y="45" width="14" height="10"/><rect x="52" y="45" width="14" height="10"/><rect x="24" y="70" width="14" height="10"/><rect x="52" y="70" width="14" height="10"/><rect x="125" y="75" width="14" height="10"/><rect x="155" y="75" width="14" height="10"/><rect x="185" y="75" width="14" height="10"/></g>
+        <circle cx="185" cy="30" r="18" fill="none" stroke="#065f46" stroke-width="6"/><path d="M198 42l14 14" stroke="#065f46" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <form id="calcForm" class="bg-white rounded-card border border-sand-200 p-6 sm:p-8" novalidate>
+      <div class="mb-6">
+        <label for="calcPrice" class="block text-sm font-medium mb-2">Стоимость квартиры: <output id="calcPriceOut" class="font-semibold text-key-700"></output></label>
+        <input id="calcPrice" type="range" min="3000000" max="40000000" step="100000" value="12000000" class="w-full min-h-[24px]">
+      </div>
+      <div class="mb-6">
+        <label for="calcDown" class="block text-sm font-medium mb-2">Первоначальный взнос: <output id="calcDownOut" class="font-semibold text-key-700"></output></label>
+        <input id="calcDown" type="range" min="300000" max="30000000" step="100000" value="3000000" class="w-full min-h-[24px]">
+        <p id="calcDownErr" class="hidden text-sm text-red-700 mt-1.5">Взнос не может превышать стоимость квартиры</p>
+      </div>
+      <div class="mb-8">
+        <span class="block text-sm font-medium mb-2">Срок кредита: <output id="calcTermOut" class="font-semibold text-key-700"></output></span>
+        <div id="termBtns" class="grid grid-cols-4 gap-2" role="group" aria-label="Срок кредита в годах">
+          <button type="button" data-term="10" class="min-h-[44px] rounded-xl border border-sand-300 text-sm font-medium transition">10 лет</button>
+          <button type="button" data-term="15" class="min-h-[44px] rounded-xl border border-sand-300 text-sm font-medium transition">15 лет</button>
+          <button type="button" data-term="20" class="min-h-[44px] rounded-xl border border-sand-300 text-sm font-medium transition">20 лет</button>
+          <button type="button" data-term="30" class="term-active min-h-[44px] rounded-xl border border-key-700 bg-key-700 text-white text-sm font-medium transition">30 лет</button>
+        </div>
+      </div>
+      <div class="bg-key-50 rounded-2xl p-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-sm text-sand-600 mb-1">Ежемесячный платёж</p>
+          <p id="calcResult" class="font-display font-bold text-3xl text-key-800">—</p>
+        </div>
+        <div class="text-right">
+          <p class="text-sm text-sand-600 mb-1">Сумма кредита</p>
+          <p id="calcLoan" class="font-display font-semibold text-lg text-key-800">—</p>
+        </div>
+      </div>
+      <a href="#request" class="mt-6 min-h-[48px] w-full inline-flex items-center justify-center rounded-full bg-key-700 text-white text-sm font-semibold hover:bg-key-800 transition">Одобрить ипотеку с агентом</a>
+    </form>
+  </div>
+</section>
+
+<!-- ЭТАПЫ -->
+<section class="bg-white border-y border-sand-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <h2 class="font-display font-bold text-3xl sm:text-4xl text-key-900 mb-10">Как проходит сделка</h2>
+    <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <li class="relative bg-sand-50 rounded-card border border-sand-200 p-6">
+        <span class="font-display font-bold text-4xl text-key-200 absolute top-4 right-5" aria-hidden="true">01</span>
+        <h3 class="font-display font-semibold text-key-900 mb-2">Брифинг</h3>
+        <p class="text-sm text-sand-600">Встречаемся в офисе или онлайн, фиксируем требования и бюджет. 30 минут — и мы в работе.</p>
+      </li>
+      <li class="relative bg-sand-50 rounded-card border border-sand-200 p-6">
+        <span class="font-display font-bold text-4xl text-key-200 absolute top-4 right-5" aria-hidden="true">02</span>
+        <h3 class="font-display font-semibold text-key-900 mb-2">Показы</h3>
+        <p class="text-sm text-sand-600">Возим вас только на подходящие варианты, отбираем «неваше» ещё до порога.</p>
+      </li>
+      <li class="relative bg-sand-50 rounded-card border border-sand-200 p-6">
+        <span class="font-display font-bold text-4xl text-key-200 absolute top-4 right-5" aria-hidden="true">03</span>
+        <h3 class="font-display font-semibold text-key-900 mb-2">Проверка</h3>
+        <p class="text-sm text-sand-600">Юристы проверяют собственников, обременения и историю квартиры по 14 пунктам.</p>
+      </li>
+      <li class="relative bg-sand-50 rounded-card border border-sand-200 p-6">
+        <span class="font-display font-bold text-4xl text-key-200 absolute top-4 right-5" aria-hidden="true">04</span>
+        <h3 class="font-display font-semibold text-key-900 mb-2">Ключи</h3>
+        <p class="text-sm text-sand-600">Безопасные расчёты, регистрация в Росреестре и передача по акту. Вы — хозяин.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ + FAQ -->
+<section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 grid lg:grid-cols-2 gap-10">
+  <div>
+    <h2 class="font-display font-bold text-3xl sm:text-4xl text-key-900 mb-8">Говорят клиенты</h2>
+    <div class="space-y-4">
+      <figure class="bg-white rounded-card border border-sand-200 p-6">
+        <blockquote class="text-sm leading-relaxed mb-4">«Продали мою двушку на Озерной за 23 дня по цене выше оценки — агент сам нашёл покупателей и провёл торг. Второй раз обращаюсь только к "Ключу".</blockquote>
+        <figcaption class="text-sm font-semibold text-key-700">Ольга М., Продавец, Озерная</figcaption>
+      </figure>
+      <figure class="bg-white rounded-card border border-sand-200 p-6">
+        <blockquote class="text-sm leading-relaxed mb-4">«Искали трёшку для родителей с ребёнком. За неделю — 9 вариантов, через 2 недели уже ключи. Отдельное спасибо за проверку дома: экономит кучу нервов.»</blockquote>
+        <figcaption class="text-sm font-semibold text-key-700">Дмитрий К., Покупатель, Люблино</figcaption>
+      </figure>
+      <figure class="bg-white rounded-card border border-sand-200 p-6">
+        <blockquote class="text-sm leading-relaxed mb-4">«Сдавала квартиру впервые — боялась мошенников. "Ключ" проверил жильцов, составил договор и теперь просто раз в квартал напоминает про оплату.»</blockquote>
+        <figcaption class="text-sm font-semibold text-key-700">Ирина В., Арендодатель, Хамовники</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div>
+    <h2 class="font-display font-bold text-3xl sm:text-4xl text-key-900 mb-8">Частые вопросы</h2>
+    <div class="space-y-3" id="faqList">
+      <details class="bg-white rounded-card border border-sand-200 overflow-hidden">
+        <summary class="faq-btn flex items-center justify-between gap-4 cursor-pointer select-none px-6 py-4 font-medium text-key-900 min-h-[44px]" aria-expanded="false">Сколько стоит ваша услуга?<span class="shrink-0 w-6 h-6 text-key-700 transition-transform duration-200" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="px-6 pb-5 text-sm text-sand-600 leading-relaxed">При покупке — 2% от стоимости, но не менее 90 000 ₽. При аренде — 50% месячной платы. Никаких предоплат: оплата после регистрации сделки.</p>
+      </details>
+      <details class="bg-white rounded-card border border-sand-200 overflow-hidden">
+        <summary class="faq-btn flex items-center justify-between gap-4 cursor-pointer select-none px-6 py-4 font-medium text-key-900 min-h-[44px]" aria-expanded="false">Вы проверяете юридическую чистоту объекта?<span class="shrink-0 w-6 h-6 text-key-700 transition-transform duration-200" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="px-6 pb-5 text-sm text-sand-600 leading-relaxed">Да, по 14 пунктам: собственники, дееспособность, обременения, долги по ЖКХ, перепланировки, история переходов прав. Отчёт передаём до внесения аванса.</p>
+      </details>
+      <details class="bg-white rounded-card border border-sand-200 overflow-hidden">
+        <summary class="faq-btn flex items-center justify-between gap-4 cursor-pointer select-none px-6 py-4 font-medium text-key-900 min-h-[44px]" aria-expanded="false">Можно ли купить квартиру с семейной ипотекой?<span class="shrink-0 w-6 h-6 text-key-700 transition-transform duration-200" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="px-6 pb-5 text-sm text-sand-600 leading-relaxed">Да. Работаем с программами семейной, IT и suburban-ипотеки, подаём заявку в 6 банков-партнёров и выбираем лучшую ставку для вас.</p>
+      </details>
+      <details class="bg-white rounded-card border border-sand-200 overflow-hidden">
+        <summary class="faq-btn flex items-center justify-between gap-4 cursor-pointer select-none px-6 py-4 font-medium text-key-900 min-h-[44px]" aria-expanded="false">Что входит в безопасные расчёты?<span class="shrink-0 w-6 h-6 text-key-700 transition-transform duration-200" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="px-6 pb-5 text-sm text-sand-600 leading-relaxed">Аккредитив или ячейка в банке, расчёт привязан к регистрации перехода права. Деньги уходят продавцу только когда вы уже собственник.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA-БАННЕР + ФОРМА -->
+<section id="request" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
+  <div class="relative overflow-hidden rounded-card bg-key-800 text-white p-6 sm:p-10 lg:p-14 grid lg:grid-cols-2 gap-10 items-center">
+    <svg class="absolute -right-10 -bottom-10 w-64 h-64 opacity-10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7m0-4 3-3"/></svg>
+    <div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl mb-4">Расскажите — подберём за 3 дня</h2>
+      <p class="text-white/80 mb-6 max-w-md">Оставьте заявку: агент перезвонит в течение 15 минут, уточнит пожелания и пришлёт подборку с ценами и адресами. Бесплатно и без обязательств.</p>
+      <ul class="space-y-2.5 text-sm text-white/90">
+        <li class="flex items-start gap-2.5"><svg viewBox="0 0 20 20" class="w-5 h-5 mt-0.5 shrink-0" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6ee7b7" stroke-width="2"/><path d="m6 10 3 3 5-6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Персональный агент, а не колл-центр</li>
+        <li class="flex items-start gap-2.5"><svg viewBox="0 0 20 20" class="w-5 h-5 mt-0.5 shrink-0" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6ee7b7" stroke-width="2"/><path d="m6 10 3 3 5-6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Подборка с аналитикой цен по каждому варианту</li>
+        <li class="flex items-start gap-2.5"><svg viewBox="0 0 20 20" class="w-5 h-5 mt-0.5 shrink-0" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6ee7b7" stroke-width="2"/><path d="m6 10 3 3 5-6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Заявка ни к чему не обязывает</li>
+      </ul>
+    </div>
+    <form id="flatForm" class="bg-white text-sand-800 rounded-card p-6 sm:p-8" novalidate>
+      <h3 class="font-display font-semibold text-xl text-key-900 mb-5">Подбор квартиры</h3>
+      <div class="space-y-4">
+        <div>
+          <label for="fName" class="block text-sm font-medium mb-1.5">Ваше имя</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Например, Анна" class="w-full min-h-[48px] rounded-xl border border-sand-300 px-4 text-sm focus:outline-none focus:border-key-700 focus:ring-2 focus:ring-key-100">
+          <p id="fNameErr" class="hidden text-sm text-red-700 mt-1.5">Укажите имя — хотя бы 2 символа</p>
+        </div>
+        <div>
+          <label for="fPhone" class="block text-sm font-medium mb-1.5">Телефон</label>
+          <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="w-full min-h-[48px] rounded-xl border border-sand-300 px-4 text-sm focus:outline-none focus:border-key-700 focus:ring-2 focus:ring-key-100" aria-describedby="fPhoneErr">
+          <p id="fPhoneErr" class="hidden text-sm text-red-700 mt-1.5">Введите номер: не менее 10 цифр</p>
+        </div>
+        <div>
+          <label for="fGoal" class="block text-sm font-medium mb-1.5">Что планируете?</label>
+          <select id="fGoal" name="goal" class="w-full min-h-[48px] rounded-xl border border-sand-300 px-4 text-sm bg-white focus:outline-none focus:border-key-700 focus:ring-2 focus:ring-key-100">
+            <option value="buy">Купить квартиру</option>
+            <option value="sell">Продать квартиру</option>
+            <option value="rent">Снять жильё</option>
+            <option value="landlord">Сдать квартиру</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="mt-6 min-h-[48px] w-full inline-flex items-center justify-center rounded-full bg-key-700 text-white text-sm font-semibold hover:bg-key-800 transition">Получить подборку</button>
+      <p class="text-xs text-sand-600 mt-3">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer class="bg-key-900 text-white/80">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+    <div>
+      <p class="flex items-center gap-2.5 mb-3">
+        <svg viewBox="0 0 32 32" class="w-8 h-8" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#047857"/><path d="M9 22V13l7-5 7 5v9h-5v-6h-4v6z" fill="#fff"/></svg>
+        <span class="font-display font-semibold text-white">Агентство «Ключ»</span>
+      </p>
+      <p class="text-white/60 leading-relaxed">Подбираем квартиры в Москве с 2011 года. Покупка, продажа, аренда и ипотека.</p>
+    </div>
+    <div>
+      <p class="font-display font-semibold text-white mb-3">Разделы</p>
+      <ul class="space-y-2">
+        <li><a href="#catalog" class="hover:text-white transition">Каталог</a></li>
+        <li><a href="#services" class="hover:text-white transition">Услуги</a></li>
+        <li><a href="#calc" class="hover:text-white transition">Калькулятор</a></li>
+        <li><a href="#faq" class="hover:text-white transition">Вопросы</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-display font-semibold text-white mb-3">Контакты</p>
+      <ul class="space-y-2">
+        <li><a href="tel:+74950000000" class="hover:text-white transition">+7 (495) 000-00-00</a></li>
+        <li><a href="mailto:hello@key-realty.demo" class="hover:text-white transition">hello@key-realty.demo</a></li>
+        <li>Москва, ул. Примерная, 15, офис 302</li>
+        <li>Ежедневно 9:00–21:00</li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-display font-semibold text-white mb-3">Реквизиты</p>
+      <p class="text-white/60 leading-relaxed">ООО «Ключ-Недвижимость»<br>ИНН 7700000000</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-white/50">Демонстрационный сайт-пример. Все данные вымышленные.</p>
+  </div>
+</footer>
+
+<!-- ТОСТ -->
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md bg-key-800 text-white text-sm font-medium rounded-2xl px-5 py-4 shadow-xl shadow-key-900/30 flex items-start gap-3" role="status" aria-live="polite">
+  <svg viewBox="0 0 20 20" class="w-5 h-5 mt-0.5 shrink-0" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6ee7b7" stroke-width="2"/><path d="m6 10 3 3 5-6" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Демонстрационный режим: реальная заявка уйдёт владельцу студии</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Бургер-меню ---------- */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('hidden') === false;
+    burgerBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      mobileMenu.classList.add('hidden');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- Каталог: табы + чипы ---------- */
+  var deal = 'buy';
+  var type = 'all';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.flat-card'));
+  var emptyNote = document.getElementById('emptyNote');
+
+  function applyFilters() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = (card.dataset.deal === deal) && (type === 'all' || card.dataset.type === type);
+      card.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    emptyNote.classList.toggle('hidden', shown > 0);
+  }
+
+  document.querySelectorAll('.deal-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      deal = tab.dataset.deal;
+      document.querySelectorAll('.deal-tab').forEach(function (t) {
+        var active = t === tab;
+        t.classList.toggle('deal-active', active);
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('text-sand-700', !active);
+      });
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('#typeChips .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      type = chip.dataset.type;
+      document.querySelectorAll('#typeChips .chip').forEach(function (c) {
+        c.classList.toggle('chip-active', c === chip);
+      });
+      applyFilters();
+    });
+  });
+  applyFilters();
+
+  /* ---------- Ипотечный калькулятор ---------- */
+  var RATE = 0.119 / 12;
+  var calcPrice = document.getElementById('calcPrice');
+  var calcDown = document.getElementById('calcDown');
+  var calcPriceOut = document.getElementById('calcPriceOut');
+  var calcDownOut = document.getElementById('calcDownOut');
+  var calcDownErr = document.getElementById('calcDownErr');
+  var calcResult = document.getElementById('calcResult');
+  var calcLoan = document.getElementById('calcLoan');
+  var term = 30;
+  var termBtns = document.querySelectorAll('#termBtns button');
+
+  function fmt(n) {
+    return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(n) + ' ₽';
+  }
+
+  function recalc() {
+    var price = Number(calcPrice.value);
+    var down = Number(calcDown.value);
+    var err = down > price;
+    calcDownErr.classList.toggle('hidden', !err);
+    if (err) down = price;
+    calcPriceOut.textContent = fmt(price);
+    calcDownOut.textContent = fmt(down) + ' (' + Math.round(down / price * 100) + '%)';
+    var loan = price - down;
+    var n = term * 12;
+    var monthly = loan > 0 ? loan * RATE / (1 - Math.pow(1 + RATE, -n)) : 0;
+    calcLoan.textContent = fmt(loan);
+    calcResult.textContent = fmt(Math.round(monthly));
+  }
+
+  calcPrice.addEventListener('input', recalc);
+  calcDown.addEventListener('input', recalc);
+  termBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      term = Number(btn.dataset.term);
+      termBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('term-active', active);
+        b.classList.toggle('bg-key-700', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-key-700', active);
+        b.classList.toggle('border-sand-300', !active);
+      });
+      recalc();
+    });
+  });
+  recalc();
+
+  /* ---------- Форма подбора квартиры ---------- */
+  var flatForm = document.getElementById('flatForm');
+  var fName = document.getElementById('fName');
+  var fPhone = document.getElementById('fPhone');
+  var fNameErr = document.getElementById('fNameErr');
+  var fPhoneErr = document.getElementById('fPhoneErr');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function showToast() {
+    toast.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 5000);
+  }
+
+  flatForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    var nameOk = fName.value.trim().length >= 2;
+    fNameErr.classList.toggle('hidden', nameOk);
+    if (!nameOk) ok = false;
+    var digits = fPhone.value.replace(/\D/g, '');
+    var phoneOk = digits.length >= 10;
+    fPhoneErr.classList.toggle('hidden', phoneOk);
+    if (!phoneOk) ok = false;
+    if (!ok) return;
+    flatForm.reset();
+    showToast();
+  });
+
+  [fName, fPhone].forEach(function (input) {
+    input.addEventListener('input', function () {
+      if (input === fName) fNameErr.classList.add('hidden');
+      else fPhoneErr.classList.add('hidden');
+    });
+  });
+
+  /* ---------- FAQ-аккордеон (aria-expanded) ---------- */
+  document.querySelectorAll('.faq-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.parentElement.open;
+      btn.setAttribute('aria-expanded', String(open));
+      var icon = btn.querySelector('span');
+      if (icon) icon.style.transform = open ? 'rotate(45deg)' : 'rotate(0deg)';
+    });
+  });
+})();
+</script>
+</body>
+</html>
